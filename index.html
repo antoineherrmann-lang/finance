@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v4.0.0
+  COCKPIT — v4.0.1
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -450,25 +450,6 @@
   .sw input:focus-visible + .sw-track{outline:2px solid var(--brass);outline-offset:2px}
   .settings-row.inline{flex-direction:row;align-items:center;gap:16px}
 
-  /* lueur d'ambiance : ce que le verre réfracte (un verre sur fond uni ne se voit pas) */
-  html[data-dg] body::before{
-    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background:
-      radial-gradient(48% 40% at 6% 2%, rgba(0,122,255,0.20), transparent 72%),
-      radial-gradient(42% 36% at 98% 8%, rgba(175,82,222,0.13), transparent 72%),
-      radial-gradient(54% 42% at 82% 104%, rgba(52,199,189,0.15), transparent 74%),
-      radial-gradient(46% 38% at -4% 96%, rgba(255,149,0,0.09), transparent 74%);
-    animation:glassAmbientIn 1.2s ease both;
-  }
-  html[data-dg][data-theme="dark"] body::before{
-    background:
-      radial-gradient(48% 40% at 6% 2%, rgba(10,132,255,0.30), transparent 72%),
-      radial-gradient(42% 36% at 98% 8%, rgba(191,90,242,0.22), transparent 72%),
-      radial-gradient(54% 42% at 82% 104%, rgba(48,209,188,0.20), transparent 74%),
-      radial-gradient(46% 38% at -4% 96%, rgba(255,159,10,0.12), transparent 74%);
-  }
-  @keyframes glassAmbientIn{from{opacity:0}to{opacity:1}}
-
   /* cartes et fenêtres : même matériau (fond translucide + reflet de bord en haut) */
   html[data-dg] .card,html[data-dg] .empty-state{
     background:rgba(var(--card-rgb),0.62);
@@ -667,7 +648,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "4.0.0";
+const APP_VERSION = "4.0.1";
 
 async function checkForUpdate(manual){
   try{
@@ -771,7 +752,8 @@ const CHANGELOG = [
   { version: "3.8.1", date: "2026-08-20", notes: "Correction du bouton Face ID / Touch ID sur mobile : le texte passait sur deux lignes et l'icône se retrouvait mal alignée. Texte raccourci pour tenir sur une seule ligne, et nouvelle icône plus lisible (cadre de scan avec un visage stylisé)." },
   { version: "3.9.0", date: "2026-08-20", notes: "Réglages entièrement réorganisés en sections claires (Apparence, Sécurité, Données, Application, Zone sensible) au lieu d'une longue liste plate de onze cartes sans distinction. \"Mises à jour\" et \"Poids de l'app\" fusionnés en une seule carte \"Version\"." },
   { version: "3.9.1", date: "2026-08-20", notes: "Ajout d'un bouton pour afficher/masquer le token de synchronisation en clair (utile pour vérifier ce qu'on a réellement collé, notamment sur mobile). Le token est aussi débarrassé de tout espace invisible avant d'être utilisé, pas seulement en début et fin — une source d'échecs de connexion difficile à repérer à l'œil." },
-  { version: "4.0.0", date: "2026-11-03", notes: "Nouveau design « Verre liquide » (kit repris de Dessiner) : boutons, sélecteur de thème et interrupteurs en verre translucide à la iOS 26, lueur d'ambiance douce derrière la page, cartes et fenêtres en verre dépoli. Réglages → Apparence → Verre liquide pour le couper : retour exact à l'ancien rendu. Nouveau fichier à déposer à côté d'index.html : glass-kit.js (sans lui, l'app garde son style habituel)." }
+  { version: "4.0.0", date: "2026-11-03", notes: "Nouveau design « Verre liquide » (kit repris de Dessiner) : boutons, sélecteur de thème et interrupteurs en verre translucide à la iOS 26, lueur d'ambiance douce derrière la page, cartes et fenêtres en verre dépoli. Réglages → Apparence → Verre liquide pour le couper : retour exact à l'ancien rendu. Nouveau fichier à déposer à côté d'index.html : glass-kit.js (sans lui, l'app garde son style habituel)." },
+  { version: "4.0.1", date: "2026-11-03", notes: "Retrait de la lueur d'ambiance derrière la page (le verre garde ses boutons, sélecteurs, cartes et fenêtres translucides)." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
