@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v3.9.1
+  COCKPIT — v4.0.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -43,6 +43,7 @@
     --brass-text:#0060DF;
     --brass-hover:#0068D6;
     --brass-active:#0058B8;
+    --accent:var(--brass);
     --green:#248A3D;
     --green-soft:rgba(52,199,89,0.14);
     --brick:#D70015;
@@ -373,7 +374,7 @@
   .settings-section-title:first-of-type{margin-top:0}
   .settings-row{display:flex;justify-content:space-between;align-items:center}
   .settings-row .desc{font-size:12.5px;color:var(--muted);margin-top:2px}
-  .segmented{display:flex;background:var(--paper-alt);border-radius:9px;padding:2px;gap:2px}
+  .segmented{display:inline-flex;background:var(--paper-alt);border-radius:9px;padding:2px;gap:2px}
   .segment{border:none;background:none;padding:6px 12px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .15s ease,color .15s ease,transform .1s ease}
   .segment:hover{color:var(--ink)}
   .segment.selected{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,0.1)}
@@ -403,6 +404,115 @@
   .auth-forgot:hover{color:var(--brass-text)}
   .shake{animation:shake .35s ease}
   @keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+
+
+  /* ====================================================================
+     VERRE LIQUIDE (v4.0) : kit « Liquid Glass » (glass-kit.js), chargé après le premier rendu.
+     Tout ce bloc n'agit que si le kit est actif (html[data-dg]) : « Verre liquide » coupé,
+     ou fichier absent = l'apparence 3.9.1 à l'identique.
+     ==================================================================== */
+
+  /* ---- habillage de base du kit (contenu de glass-kit.css, étape 3 de la documentation) ---- */
+  /* glass-kit.css — habillage minimal des composants Liquid Glass Kit (à inclure dans la page ou à recopier dans ton CSS).
+     Ne s'applique que quand le kit est actif (attribut html[data-dg] posé par LiquidGlassKit.start). */
+
+  /* les éléments d'origine restent dans la page (ils reçoivent les actions) mais ne s'affichent plus */
+  html[data-dg] .dg-orig{display:none!important}
+
+  /* emplacement des composants qui les remplacent */
+  .dg-host{display:inline-flex;align-items:center;vertical-align:middle;max-width:100%}
+  .dg-host.dg-sw{flex:none}
+  .dg-host.dg-range{display:block;flex:1;min-width:0;width:100%}
+  .dg-host.dg-seg{min-width:0}
+  .dg-host.dg-seg.dg-full{display:flex;width:100%}                 /* l'original était en display:flex ou portait data-glass-full */
+  .dg-host.dg-icons .lg-nav__label{display:none}                   /* étroit : icônes seules (les libellés d'origine sont masqués par ta media query) */
+  .dg-svg{display:inline-grid;place-items:center}
+  .dg-svg svg{width:19px;height:19px;flex:none}
+
+  /* boutons greffés : on garde la police, la graisse et les marges de TON bouton (relevées à l'adoption) */
+  html[data-dg] .lg-button{font-size:var(--dg-fs,16px);font-weight:var(--dg-fw,500);letter-spacing:0}
+  html[data-dg] .lg-button:not([data-icon-only]){padding-inline:var(--dg-pad,18px)}
+  .lg-button[disabled]{opacity:.5}
+
+  /* segments étroits (panneaux, barres) : largeur minimale d'un choix, 64 px par défaut */
+  /* .mon-panneau .dg-seg .lg-track{--lg-item-w:40px} */
+
+  /* mode sombre : reflets blancs adoucis (valeurs de Dessiner ; la bibliothèque est plus vive par défaut) */
+  html[data-theme="dark"]{--lg-rim-opacity:.3;--lg-glow:rgb(255 255 255 / .06);--lg-lens-ring:rgb(255 255 255 / .14);--lg-lens-edge:rgb(255 255 255 / .06);--lg-selection-lens-edge:rgb(255 255 255 / .13);--lg-edge:rgb(255 255 255 / .05)}
+
+  /* interrupteur de repli : visible tant que le kit n'est pas actif (le kit le masque et met son composant à la place) */
+  .sw{position:relative;display:inline-block;width:51px;height:31px;flex:none;vertical-align:middle;cursor:pointer}
+  .sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+  .sw-track{position:absolute;inset:0;border-radius:999px;background:rgba(120,120,128,0.32);transition:background .2s ease}
+  .sw-track::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.25);transition:transform .22s cubic-bezier(.3,1.3,.5,1)}
+  .sw input:checked + .sw-track{background:var(--brass)}
+  .sw input:checked + .sw-track::after{transform:translateX(20px)}
+  .sw input:focus-visible + .sw-track{outline:2px solid var(--brass);outline-offset:2px}
+  .settings-row.inline{flex-direction:row;align-items:center;gap:16px}
+
+  /* lueur d'ambiance : ce que le verre réfracte (un verre sur fond uni ne se voit pas) */
+  html[data-dg] body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(48% 40% at 6% 2%, rgba(0,122,255,0.20), transparent 72%),
+      radial-gradient(42% 36% at 98% 8%, rgba(175,82,222,0.13), transparent 72%),
+      radial-gradient(54% 42% at 82% 104%, rgba(52,199,189,0.15), transparent 74%),
+      radial-gradient(46% 38% at -4% 96%, rgba(255,149,0,0.09), transparent 74%);
+    animation:glassAmbientIn 1.2s ease both;
+  }
+  html[data-dg][data-theme="dark"] body::before{
+    background:
+      radial-gradient(48% 40% at 6% 2%, rgba(10,132,255,0.30), transparent 72%),
+      radial-gradient(42% 36% at 98% 8%, rgba(191,90,242,0.22), transparent 72%),
+      radial-gradient(54% 42% at 82% 104%, rgba(48,209,188,0.20), transparent 74%),
+      radial-gradient(46% 38% at -4% 96%, rgba(255,159,10,0.12), transparent 74%);
+  }
+  @keyframes glassAmbientIn{from{opacity:0}to{opacity:1}}
+
+  /* cartes et fenêtres : même matériau (fond translucide + reflet de bord en haut) */
+  html[data-dg] .card,html[data-dg] .empty-state{
+    background:rgba(var(--card-rgb),0.62);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.75), 0 1px 3px rgba(20,40,80,0.05), 0 8px 22px -12px rgba(20,40,80,0.16);
+  }
+  html[data-dg][data-theme="dark"] .card,html[data-dg][data-theme="dark"] .empty-state{
+    background:rgba(var(--card-rgb),0.55);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.07);
+  }
+  html[data-dg] .summary-card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.75), 0 12px 26px -12px rgba(20,40,80,0.3)}
+  html[data-dg] .modal,html[data-dg] .auth-card{
+    background:rgba(var(--card-rgb),0.88);
+    -webkit-backdrop-filter:blur(34px) saturate(1.8);backdrop-filter:blur(34px) saturate(1.8);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.8), 0 20px 60px rgba(0,0,0,0.22);
+  }
+  html[data-dg][data-theme="dark"] .modal,html[data-dg][data-theme="dark"] .auth-card{
+    background:rgba(var(--card-rgb),0.8);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.09), 0 20px 60px rgba(0,0,0,0.5);
+  }
+  html[data-dg] .reorder-drag-item{background:transparent}
+  html[data-dg] .reorder-drag-item.dragging{background:rgba(var(--card-rgb),0.92)}
+
+  /* boutons greffés : on neutralise ce qui, dans le style d'origine, écraserait le verre (piège n°6 de la doc) */
+  /* nowrap dès l'adoption (la hauteur est mesurée à ce moment-là) et largeur minimale = celle du texte : un bouton flex:1 ne peut plus être écrasé */
+  html[data-dg] .btn{white-space:nowrap}
+  html[data-dg] .btn.lg-button{border:0;gap:0;min-width:auto}
+  html[data-dg] .btn.lg-button:hover,html[data-dg] .btn.lg-button:active{filter:none}
+  html[data-dg] .btn-success.lg-button{--lg-tint:var(--green)!important}
+  /* écran tactile : le survol « collé » de l'ancien style (.btn-primary:hover…) ne doit pas teinter le verre ; la bibliothèque n'a pas de survol sans souris */
+  @media (hover:none){
+    html[data-dg] .btn.lg-button:not([data-pressed]):hover{background-color:var(--lg-glass-fill,var(--lg-fill))}
+  }
+
+  /* bureau : la page flotte en verre dépoli, la barre latérale se fond dans l'ambiance */
+  @media (min-width:761px){
+    html[data-dg] .sidebar{background:transparent}
+    html[data-dg] main{
+      background:rgba(var(--card-rgb),0.7);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.7), 0 3px 14px rgba(0,0,0,0.045);
+    }
+    html[data-dg][data-theme="dark"] main{box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 3px 14px rgba(0,0,0,0.3)}
+    /* un enfant de conteneur flex voit son display « blockifié » en flex : le kit croit le sélecteur pleine largeur, ce qui n'est voulu que sur mobile */
+    html[data-dg] .settings-row .dg-host.dg-seg.dg-full{display:inline-flex;width:auto}
+  }
 
   @media (max-width:1100px){
     main{padding:1.75rem 1.75rem 2.5rem}
@@ -478,6 +588,11 @@
   @media (max-width:340px){
     .metrics-grid{grid-template-columns:1fr}
   }
+
+  @media (max-width:760px){
+    html[data-dg] .settings-row .dg-host.dg-seg{display:flex;width:100%}
+    html[data-dg] .settings-row .dg-host.dg-seg .lg-track{width:100%}
+  }
 </style>
 <script>
 (function(){
@@ -552,7 +667,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "3.9.1";
+const APP_VERSION = "4.0.0";
 
 async function checkForUpdate(manual){
   try{
@@ -655,7 +770,8 @@ const CHANGELOG = [
   { version: "3.8.0", date: "2026-08-20", notes: "Déverrouillage par Face ID / Touch ID (Réglages → Sécurité), en plus du mot de passe qui reste toujours disponible en secours. Ne change rien à la protection des données elles-mêmes : c'est un raccourci pratique pour éviter de taper le mot de passe, pas un chiffrement supplémentaire." },
   { version: "3.8.1", date: "2026-08-20", notes: "Correction du bouton Face ID / Touch ID sur mobile : le texte passait sur deux lignes et l'icône se retrouvait mal alignée. Texte raccourci pour tenir sur une seule ligne, et nouvelle icône plus lisible (cadre de scan avec un visage stylisé)." },
   { version: "3.9.0", date: "2026-08-20", notes: "Réglages entièrement réorganisés en sections claires (Apparence, Sécurité, Données, Application, Zone sensible) au lieu d'une longue liste plate de onze cartes sans distinction. \"Mises à jour\" et \"Poids de l'app\" fusionnés en une seule carte \"Version\"." },
-  { version: "3.9.1", date: "2026-08-20", notes: "Ajout d'un bouton pour afficher/masquer le token de synchronisation en clair (utile pour vérifier ce qu'on a réellement collé, notamment sur mobile). Le token est aussi débarrassé de tout espace invisible avant d'être utilisé, pas seulement en début et fin — une source d'échecs de connexion difficile à repérer à l'œil." }
+  { version: "3.9.1", date: "2026-08-20", notes: "Ajout d'un bouton pour afficher/masquer le token de synchronisation en clair (utile pour vérifier ce qu'on a réellement collé, notamment sur mobile). Le token est aussi débarrassé de tout espace invisible avant d'être utilisé, pas seulement en début et fin — une source d'échecs de connexion difficile à repérer à l'œil." },
+  { version: "4.0.0", date: "2026-11-03", notes: "Nouveau design « Verre liquide » (kit repris de Dessiner) : boutons, sélecteur de thème et interrupteurs en verre translucide à la iOS 26, lueur d'ambiance douce derrière la page, cartes et fenêtres en verre dépoli. Réglages → Apparence → Verre liquide pour le couper : retour exact à l'ancien rendu. Nouveau fichier à déposer à côté d'index.html : glass-kit.js (sans lui, l'app garde son style habituel)." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -919,7 +1035,7 @@ function deleteFlexTable(domain, tableId){
     '<h3>Supprimer "' + escapeAttr(t ? t.title : "ce tableau") + '" ?</h3>' +
     '<p style="font-size:13.5px;color:var(--ink-soft)">Toutes ses colonnes et lignes seront perdues définitivement.</p>' +
     '<div class="modal-actions"><button class="btn" onclick="closeModal()">Annuler</button>' +
-    '<button class="btn btn-danger" data-action="confirm-delete-flex-table" data-domain="' + domain + '" data-table="' + tableId + '">Supprimer</button></div>'
+    '<button class="btn btn-danger danger" data-action="confirm-delete-flex-table" data-domain="' + domain + '" data-table="' + tableId + '">Supprimer</button></div>'
   );
 }
 function confirmDeleteFlexTable(domain, tableId){
@@ -939,7 +1055,7 @@ function openReorderFlexTablesForm(domain){
     '<h3>Ordre des tableaux</h3>' +
     '<p style="font-size:12.5px;color:var(--muted);margin:0 0 0.8rem">Fais glisser un tableau pour changer son ordre.</p>' +
     '<div id="reorder-list" data-domain="' + domain + '" data-kind="tables">' + rows + '</div>' +
-    '<div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Fermer</button></div>'
+    '<div class="modal-actions"><button class="btn btn-primary primary" onclick="closeModal()">Fermer</button></div>'
   );
   initDragReorder();
 }
@@ -983,7 +1099,7 @@ function openReorderFlexColumnsForm(domain, tableId){
     '<h3>Ordre des colonnes</h3>' +
     '<p style="font-size:12.5px;color:var(--muted);margin:0 0 0.8rem">Fais glisser une colonne pour changer son ordre dans "' + escapeAttr(t.title) + '".</p>' +
     '<div id="reorder-list" data-domain="' + domain + '" data-table="' + tableId + '" data-kind="columns">' + rowsHtml + '</div>' +
-    '<div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Fermer</button></div>'
+    '<div class="modal-actions"><button class="btn btn-primary primary" onclick="closeModal()">Fermer</button></div>'
   );
   initDragReorder();
 }
@@ -1002,7 +1118,7 @@ function openReorderFlexRowsForm(domain, tableId){
     '<h3>Ordre des lignes</h3>' +
     '<p style="font-size:12.5px;color:var(--muted);margin:0 0 0.8rem">Fais glisser une ligne pour changer son ordre dans "' + escapeAttr(t.title) + '"' + (firstCol ? (' (aperçu basé sur "' + escapeAttr(firstCol.label) + '")') : '') + '.</p>' +
     '<div id="reorder-list" data-domain="' + domain + '" data-table="' + tableId + '" data-kind="rows">' + rowsHtml + '</div>' +
-    '<div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Fermer</button></div>'
+    '<div class="modal-actions"><button class="btn btn-primary primary" onclick="closeModal()">Fermer</button></div>'
   );
   initDragReorder();
 }
@@ -1051,7 +1167,7 @@ function openRowColorPicker(domain, tableId, rowId){
     '<div class="swatches" style="margin-bottom:1.1rem">' + swatches + '</div>' +
     '<div class="modal-actions" style="justify-content:space-between">' +
       '<button class="btn btn-sm" data-action="set-flex-row-color" data-domain="' + domain + '" data-table="' + tableId + '" data-id="' + rowId + '" data-color="">Aucune couleur</button>' +
-      '<button class="btn btn-sm btn-primary" onclick="closeModal()">Fermer</button>' +
+      '<button class="btn btn-sm btn-primary primary" onclick="closeModal()">Fermer</button>' +
     '</div>'
   );
 }
@@ -1394,7 +1510,7 @@ function openEnableDemoConfirm(){
     '<h3>Activer le mode demo ?</h3>' +
     '<p style="font-size:13.5px;color:var(--ink-soft)">Tes donnees actuelles seront sauvegardees automatiquement, puis remplacees temporairement par des donnees de demonstration aleatoires. La synchronisation avec les autres appareils est mise en pause tant que le mode demo est actif. Tu retrouveras tes vraies donnees intactes en desactivant le mode demo.</p>' +
     '<div class="modal-actions"><button class="btn" onclick="closeModal()">Annuler</button>' +
-    '<button class="btn btn-primary" data-action="confirm-enable-demo">Activer le mode demo</button></div>'
+    '<button class="btn btn-primary primary" data-action="confirm-enable-demo">Activer le mode demo</button></div>'
   );
 }
 function confirmEnableDemo(){
@@ -1655,6 +1771,7 @@ function applyTheme(pref){
     localStorage.removeItem("finance_theme");
   }
   updateThemeToggleButton();
+  mirrorGlassTheme();
   if (currentView === "reglages") render();
 }
 function updateThemeToggleButton(){
@@ -1756,7 +1873,7 @@ function renderOnboarding(){
       '<div class="field"><label>Prénom</label><input type="text" id="ob-prenom" placeholder="Ton prénom"></div>' +
       '<div class="field"><label>Mot de passe</label><input type="password" id="ob-pass" placeholder="Au moins 4 caractères"></div>' +
       '<div class="field"><label>Confirme le mot de passe</label><input type="password" id="ob-pass2" placeholder="Retape le mot de passe"></div>' +
-      '<button class="btn btn-primary" style="width:100%;margin-top:0.4rem" id="ob-submit">Commencer</button>' +
+      '<button class="btn btn-primary primary" style="width:100%;margin-top:0.4rem" id="ob-submit">Commencer</button>' +
       '<p style="font-size:11.5px;color:var(--muted);margin-top:1rem;text-align:center;line-height:1.4">Ce mot de passe protège l\'accès à l\'app sur cet appareil. Il ne chiffre pas les données, qui restent en clair dans le navigateur.</p>' +
     '</div></div>';
   document.getElementById("ob-submit").addEventListener("click", submitOnboarding);
@@ -1785,7 +1902,7 @@ function renderLock(prenom){
   window.scrollTo(0, 0);
   const bioEnabled = hasBiometricEnabled();
   const bioBlock = bioEnabled ?
-    '<button class="btn btn-primary" style="width:100%;margin-bottom:0.9rem;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap" id="lock-biometric">' +
+    '<button class="btn btn-primary primary" style="width:100%;margin-bottom:0.9rem;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap" id="lock-biometric">' +
       '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 8V6.5A2.5 2.5 0 0 1 6.5 4H8"/><path d="M16 4h1.5A2.5 2.5 0 0 1 20 6.5V8"/><path d="M20 16v1.5a2.5 2.5 0 0 1-2.5 2.5H16"/><path d="M8 20H6.5A2.5 2.5 0 0 1 4 17.5V16"/><circle cx="9" cy="10.5" r="1"/><circle cx="15" cy="10.5" r="1"/><path d="M9 15c.7.6 1.7 1 3 1s2.3-.4 3-1"/></svg>' +
       'Face ID / Touch ID' +
     '</button>' +
@@ -1797,7 +1914,7 @@ function renderLock(prenom){
       '<div class="auth-sub">Entre ton mot de passe pour accéder à Cockpit.</div>' +
       bioBlock +
       '<div class="field"><label>Mot de passe</label><input type="password" id="lock-pass" placeholder="Mot de passe"></div>' +
-      '<button class="btn btn-primary" style="width:100%;margin-top:0.4rem" id="lock-submit">Déverrouiller</button>' +
+      '<button class="btn btn-primary primary" style="width:100%;margin-top:0.4rem" id="lock-submit">Déverrouiller</button>' +
       '<button class="auth-forgot" id="lock-forgot">Mot de passe oublié ?</button>' +
     '</div></div>';
   document.getElementById("lock-submit").addEventListener("click", submitLock);
@@ -1828,7 +1945,7 @@ function forgotPasswordConfirm(){
     '<h3>Réinitialiser le mot de passe ?</h3>' +
     '<p style="font-size:13.5px;color:var(--ink-soft)">Le mot de passe n\'est pas récupérable. Continuer efface aussi toutes les données de l\'app (comptes, mois, réglages) sur cet appareil. Si tu as une sauvegarde JSON, tu pourras la réimporter ensuite.</p>' +
     '<div class="modal-actions"><button class="btn" onclick="closeModal()">Annuler</button>' +
-    '<button class="btn btn-danger" data-action="confirm-forgot-password">Réinitialiser tout</button></div>'
+    '<button class="btn btn-danger danger" data-action="confirm-forgot-password">Réinitialiser tout</button></div>'
   );
 }
 function wipeAllDataAndOnboard(){
@@ -1995,7 +2112,7 @@ function renderDashboard(){
     '</div>' + emptyState(
       "Aucun compte pour l'instant",
       "Ajoute au moins un compte pour commencer à suivre ton patrimoine.",
-      '<button class="btn btn-primary" data-action="go-comptes">Ajouter un compte</button>'
+      '<button class="btn btn-primary primary" data-action="go-comptes">Ajouter un compte</button>'
     );
   }
 
@@ -2342,10 +2459,10 @@ function renderComptes(){
   return '<div class="row-between"><h1 class="page-title" style="margin:0">Comptes</h1>' +
     '<div class="header-actions">' +
       (accounts.length > 1 ? '<button class="btn" data-action="open-reorder-accounts">Réorganiser les comptes</button>' : '') +
-      '<button class="btn btn-primary" data-action="add-account">Ajouter un compte</button>' +
+      '<button class="btn btn-primary primary" data-action="add-account">Ajouter un compte</button>' +
     '</div></div>' +
     (accounts.length === 0 ?
-      emptyState("Aucun compte", "Ajoute un compte (livret, courant, assurance vie...) pour démarrer le suivi.", '<button class="btn btn-primary" data-action="add-account">Ajouter un compte</button>') :
+      emptyState("Aucun compte", "Ajoute un compte (livret, courant, assurance vie...) pour démarrer le suivi.", '<button class="btn btn-primary primary" data-action="add-account">Ajouter un compte</button>') :
       '<div class="card" style="margin-bottom:14px"><div class="subsection-title">Répartition par compte' + (last ? ' — ' + formatMonthLabel(last.date) : '') + '</div>' + pieChart(accounts, last ? last.valeurs : {}, 150) + '</div>' +
       combinedAccountsChart(accounts, snapshots) +
       renderAccountCharts(accounts, snapshots) +
@@ -2540,7 +2657,7 @@ function renderMois(){
     return '<h1 class="page-title">Mois</h1>' + emptyState(
       "Ajoute d'abord un compte",
       "La saisie mensuelle a besoin d'au moins un compte pour fonctionner.",
-      '<button class="btn btn-primary" data-action="go-comptes">Ajouter un compte</button>'
+      '<button class="btn btn-primary primary" data-action="go-comptes">Ajouter un compte</button>'
     );
   }
 
@@ -2580,10 +2697,10 @@ function renderMois(){
   return '<div class="row-between"><h1 class="page-title" style="margin:0">Mois</h1>' +
     '<div class="header-actions">' +
       '<button class="btn" data-action="open-reorder-accounts">Modifier l\'ordre des colonnes</button>' +
-      '<button class="btn btn-primary" data-action="new-month" data-date="' + nextMonth + '">+ Nouveau mois (' + formatMonthLabel(nextMonth) + ')</button>' +
+      '<button class="btn btn-primary primary" data-action="new-month" data-date="' + nextMonth + '">+ Nouveau mois (' + formatMonthLabel(nextMonth) + ')</button>' +
     '</div></div>' +
     (snapshots.length === 0 ?
-      emptyState("Aucun mois enregistré", "Crée ton premier mois pour saisir les soldes de tes comptes.", '<button class="btn btn-primary" data-action="new-month" data-date="' + nextMonth + '">Créer ' + formatMonthLabel(nextMonth) + '</button>') :
+      emptyState("Aucun mois enregistré", "Crée ton premier mois pour saisir les soldes de tes comptes.", '<button class="btn btn-primary primary" data-action="new-month" data-date="' + nextMonth + '">Créer ' + formatMonthLabel(nextMonth) + '</button>') :
       '<div class="card table-scroll" style="padding:0.6rem"><table class="mois-table"><thead><tr><th class="mois-sticky-col">Mois</th>' + accountHeaders + '<th style="text-align:right">Total</th><th style="text-align:right">Variation</th><th></th><th class="mois-spacer"></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
     );
 }
@@ -2607,14 +2724,14 @@ function renderSyncCard(){
           '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>' +
         '</button>' +
       '</div>' +
-      '<button class="btn btn-primary btn-sm" data-action="connect-sync">Connecter</button>' +
+      '<button class="btn btn-primary btn-sm primary" data-action="connect-sync">Connecter</button>' +
       '<p style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.4">Le token reste stocké uniquement sur cet appareil. Les données envoyées au Gist sont chiffrées (AES-256) avec une clé dérivée de ce token — sans lui, le contenu du Gist est illisible, même pour quelqu\'un qui en aurait le lien exact. Si tu révoques ou changes ce token, les anciennes données déjà synchronisées deviennent indéchiffrables (tes données locales, elles, restent intactes).</p>' +
     '</div>';
   }
   const lastSync = cfg.lastSyncedAt ? new Date(cfg.lastSyncedAt).toLocaleString("fr-FR") : "jamais encore";
   return '<div class="card"><div class="settings-row">' +
     '<div><div style="font-weight:500;font-size:14px">Synchronisation <span style="font-size:11px;color:var(--green);font-weight:500">🔒 chiffrée</span></div><div class="desc">Dernière synchro : ' + lastSync + '</div></div>' +
-    '<div style="display:flex;gap:8px"><button class="btn btn-sm" data-action="sync-now">Synchroniser</button><button class="btn btn-sm btn-danger" data-action="disconnect-sync">Déconnecter</button></div>' +
+    '<div style="display:flex;gap:8px"><button class="btn btn-sm" data-action="sync-now">Synchroniser</button><button class="btn btn-sm btn-danger danger" data-action="disconnect-sync">Déconnecter</button></div>' +
   '</div></div>';
 }
 
@@ -2662,7 +2779,7 @@ function openBulkDeleteConfirm(domain, tableId){
     '<h3>Supprimer ' + sel.size + ' ligne' + (sel.size > 1 ? 's' : '') + ' ?</h3>' +
     '<p style="font-size:13.5px;color:var(--ink-soft)">Cette action est définitive.</p>' +
     '<div class="modal-actions"><button class="btn" onclick="closeModal()">Annuler</button>' +
-    '<button class="btn btn-danger" data-action="confirm-bulk-delete-rows" data-domain="' + domain + '" data-table="' + tableId + '">Supprimer</button></div>'
+    '<button class="btn btn-danger danger" data-action="confirm-bulk-delete-rows" data-domain="' + domain + '" data-table="' + tableId + '">Supprimer</button></div>'
   );
 }
 function confirmBulkDeleteRows(domain, tableId){
@@ -2689,7 +2806,7 @@ function openBulkColorPicker(domain, tableId){
     '<div class="swatches" style="margin-bottom:1.1rem">' + swatches + '</div>' +
     '<div class="modal-actions" style="justify-content:space-between">' +
       '<button class="btn btn-sm" data-action="set-bulk-row-color" data-domain="' + domain + '" data-table="' + tableId + '" data-color="">Aucune couleur</button>' +
-      '<button class="btn btn-sm btn-primary" onclick="closeModal()">Fermer</button>' +
+      '<button class="btn btn-sm btn-primary primary" onclick="closeModal()">Fermer</button>' +
     '</div>'
   );
 }
@@ -2737,13 +2854,13 @@ function renderFlexPage(domain, title, extraHtml){
     '<div class="header-actions">' +
       (editMode && data.tables.length > 1 ?
         '<button class="btn btn-sm" data-action="open-reorder-flex-tables" data-domain="' + domain + '"><svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px;margin-right:4px" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l4-4 4 4M8 17l4 4 4-4"/><path d="M12 3v18"/></svg>Tableaux</button>' : '') +
-      '<button class="btn btn-sm' + (editMode ? ' btn-success' : '') + '" data-action="toggle-flex-edit-mode" data-domain="' + domain + '">' +
+      '<button class="btn btn-sm' + (editMode ? ' btn-success primary' : '') + '" data-action="toggle-flex-edit-mode" data-domain="' + domain + '">' +
         (editMode ?
           '<svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px;margin-right:5px" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Terminé' :
           '<svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px;margin-right:5px" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Modifier'
         ) +
       '</button>' +
-      '<button class="btn btn-primary btn-sm" data-action="add-flex-table" data-domain="' + domain + '">+ Nouveau tableau</button>' +
+      '<button class="btn btn-primary btn-sm primary" data-action="add-flex-table" data-domain="' + domain + '">+ Nouveau tableau</button>' +
     '</div></div>' +
     (totalRows > 0 ?
       '<div class="field" style="margin-bottom:12px;position:relative;max-width:320px">' +
@@ -2816,7 +2933,7 @@ function renderFlexTableBlock(domain, t, tableCount, editMode){
     '<div class="bulk-bar">' +
       '<span class="bulk-count">' + selectedInThisTable.length + ' sélectionnée' + (selectedInThisTable.length > 1 ? 's' : '') + '</span>' +
       '<button class="btn btn-sm" data-action="open-bulk-color-picker" data-domain="' + domain + '" data-table="' + t.id + '">Couleur</button>' +
-      '<button class="btn btn-sm btn-danger" data-action="bulk-delete-rows" data-domain="' + domain + '" data-table="' + t.id + '">Supprimer</button>' +
+      '<button class="btn btn-sm btn-danger danger" data-action="bulk-delete-rows" data-domain="' + domain + '" data-table="' + t.id + '">Supprimer</button>' +
       '<button class="btn-ghost btn-sm" data-action="clear-flex-selection" data-domain="' + domain + '" data-table="' + t.id + '">Annuler</button>' +
     '</div>' : '';
 
@@ -2826,8 +2943,8 @@ function renderFlexTableBlock(domain, t, tableCount, editMode){
       '<div class="header-actions">' +
         (editMode ? '<button class="btn btn-sm" data-action="open-reorder-flex-columns" data-domain="' + domain + '" data-table="' + t.id + '"><svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px;margin-right:4px;transform:rotate(90deg)" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l4-4 4 4M8 17l4 4 4-4"/><path d="M12 3v18"/></svg>Colonnes</button>' : '') +
         (editMode ? '<button class="btn btn-sm" data-action="open-reorder-flex-rows" data-domain="' + domain + '" data-table="' + t.id + '"><svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px;margin-right:4px" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l4-4 4 4M8 17l4 4 4-4"/><path d="M12 3v18"/></svg>Lignes</button>' : '') +
-        '<button class="btn btn-sm btn-primary" data-action="add-flex-column" data-domain="' + domain + '" data-table="' + t.id + '">+ Colonne</button>' +
-        '<button class="btn btn-sm btn-primary" data-action="add-flex-row" data-domain="' + domain + '" data-table="' + t.id + '">+ Ligne</button>' +
+        '<button class="btn btn-sm btn-primary primary" data-action="add-flex-column" data-domain="' + domain + '" data-table="' + t.id + '">+ Colonne</button>' +
+        '<button class="btn btn-sm btn-primary primary" data-action="add-flex-row" data-domain="' + domain + '" data-table="' + t.id + '">+ Ligne</button>' +
         (editMode && tableCount > 1 ? '<button class="btn-ghost btn-sm" data-action="delete-flex-table" data-domain="' + domain + '" data-table="' + t.id + '" title="Supprimer ce tableau"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6h12z"/></svg></button>' : '') +
       '</div>' +
     '</div>' +
@@ -2869,7 +2986,7 @@ function renderReglages(){
   const auth = getAuth() || {};
   const themePref = localStorage.getItem("finance_theme") || "auto";
   const themeOptions = [
-    { key: "auto", label: "Automatique" },
+    { key: "auto", label: "Auto" },
     { key: "light", label: "Clair" },
     { key: "dark", label: "Sombre" }
   ];
@@ -2892,6 +3009,10 @@ function renderReglages(){
       '<div><div style="font-weight:500;font-size:14px">Thème</div><div class="desc">Choisis un thème clair, sombre, ou suis les réglages système.</div></div>' +
       '<div class="segmented">' + themeSegments + '</div>' +
     '</div></div>' +
+    '<div class="card"><div class="settings-row inline">' +
+      '<div><div style="font-weight:500;font-size:14px">Verre liquide</div><div class="desc">Boutons, sélecteurs et fenêtres en verre translucide, comme sur iOS 26. À couper si l\'app te semble moins fluide.</div></div>' +
+      '<label class="sw" data-glass-switch><input type="checkbox" id="glass-toggle" aria-label="Verre liquide"' + (glassPref() ? ' checked' : '') + '><span class="sw-track"></span></label>' +
+    '</div></div>' +
     '<div class="card"><div class="settings-row">' +
       '<div><div style="font-weight:500;font-size:14px">Onglet Emploi</div><div class="desc">' + (hideEmploi ? "Masqué du menu — tes données restent intactes." : "Visible dans le menu, entre Business et Réglages.") + '</div></div>' +
       '<button class="btn btn-sm" data-action="toggle-hide-emploi">' + (hideEmploi ? "Afficher dans le menu" : "Masquer du menu") + '</button>' +
@@ -2905,7 +3026,7 @@ function renderReglages(){
     '<div class="card"><div class="settings-row">' +
       '<div><div style="font-weight:500;font-size:14px">Face ID / Touch ID</div><div class="desc">' + (hasBiometricEnabled() ? "Actif — déverrouille l'app sans taper le mot de passe." : "Déverrouille l'app avec la biométrie de cet appareil, en plus du mot de passe.") + '</div></div>' +
       (hasBiometricEnabled() ?
-        '<button class="btn btn-sm btn-danger" data-action="disable-biometric">Désactiver</button>' :
+        '<button class="btn btn-sm btn-danger danger" data-action="disable-biometric">Désactiver</button>' :
         '<button class="btn btn-sm" data-action="enable-biometric">Activer</button>'
       ) +
     '</div></div>' +
@@ -2914,7 +3035,7 @@ function renderReglages(){
     '<div class="card"><div class="settings-row">' +
       '<div><div style="font-weight:500;font-size:14px">Mode démo</div><div class="desc">' + (isDemoActive() ? "Actif — données de démonstration en place, synchro en pause." : "Remplace temporairement tes données par des données aléatoires (utile pour des captures d'écran).") + '</div></div>' +
       (isDemoActive() ?
-        '<button class="btn btn-sm btn-danger" data-action="disable-demo-mode">Désactiver</button>' :
+        '<button class="btn btn-sm btn-danger danger" data-action="disable-demo-mode">Désactiver</button>' :
         '<button class="btn btn-sm" data-action="open-enable-demo">Activer</button>'
       ) +
     '</div></div>' +
@@ -2940,7 +3061,7 @@ function renderReglages(){
     '<div class="settings-section-title" style="color:var(--brick)">Zone sensible</div>' +
     '<div class="card" style="border-color:var(--brick-soft)"><div class="settings-row">' +
       '<div><div style="font-weight:500;font-size:14px;color:var(--brick)">Réinitialiser les données</div><div class="desc">Supprime tous les comptes, mois, réglages et le mot de passe de cet appareil.</div></div>' +
-      '<button class="btn btn-danger btn-sm" data-action="reset-data">Réinitialiser</button>' +
+      '<button class="btn btn-danger btn-sm danger" data-action="reset-data">Réinitialiser</button>' +
     '</div></div>' +
   '</div>';
 }
@@ -2981,7 +3102,7 @@ function openAccountForm(existingId){
     '<div class="field"><label>Couleur</label><div class="swatches">' + colorSwatches + '</div></div>' +
     '<div class="modal-actions">' +
       '<button class="btn" onclick="closeModal()">Annuler</button>' +
-      '<button class="btn btn-primary" data-action="save-account" data-id="' + (existingId||'') + '">Enregistrer</button>' +
+      '<button class="btn btn-primary primary" data-action="save-account" data-id="' + (existingId||'') + '">Enregistrer</button>' +
     '</div>'
   );
 }
@@ -3044,7 +3165,7 @@ function openReorderAccountsForm(){
     '<h3>Ordre des colonnes</h3>' +
     '<p style="font-size:12.5px;color:var(--muted);margin:0 0 0.8rem">Cet ordre s\'applique aux colonnes du tableau Mois, à la liste des comptes et à l\'ordre des courbes sur la page Comptes.</p>' +
     '<div id="reorder-list">' + rows + '</div>' +
-    '<div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Fermer</button></div>'
+    '<div class="modal-actions"><button class="btn btn-primary primary" onclick="closeModal()">Fermer</button></div>'
   );
 }
 function moveAccount(id, direction){
@@ -3064,7 +3185,7 @@ function deleteAccount(id){
     '<h3>Supprimer ce compte ?</h3>' +
     '<p style="font-size:13.5px;color:var(--ink-soft)">Les valeurs enregistrées pour ce compte dans l\'historique des mois seront conservées mais ne seront plus affichées.</p>' +
     '<div class="modal-actions"><button class="btn" onclick="closeModal()">Annuler</button>' +
-    '<button class="btn btn-danger" data-action="confirm-delete-account" data-id="' + id + '">Supprimer</button></div>'
+    '<button class="btn btn-danger danger" data-action="confirm-delete-account" data-id="' + id + '">Supprimer</button></div>'
   );
 }
 function confirmDeleteAccount(id){
@@ -3096,7 +3217,7 @@ function openMonthForm(date){
     '<p style="font-size:11.5px;color:var(--muted);margin:0.3rem 0 0">Astuce : tu peux taper un calcul (ex. 10+10=) et une virgule ou un point pour les décimales.</p>' +
     '<div class="modal-actions">' +
       '<button class="btn" onclick="closeModal()">Annuler</button>' +
-      '<button class="btn btn-primary" data-action="save-month" data-date="' + date + '">Enregistrer</button>' +
+      '<button class="btn btn-primary primary" data-action="save-month" data-date="' + date + '">Enregistrer</button>' +
     '</div>'
   );
   initSmartNumberInputs(document.getElementById("modal-root"));
@@ -3168,7 +3289,7 @@ function triggerImport(){
           '<h3>Importer ces données ?</h3>' +
           '<p style="font-size:13.5px;color:var(--ink-soft)">Cela remplacera toutes les données actuelles de l\'app par celles du fichier importé.</p>' +
           '<div class="modal-actions"><button class="btn" onclick="closeModal()">Annuler</button>' +
-          '<button class="btn btn-primary" id="confirm-import">Importer</button></div>'
+          '<button class="btn btn-primary primary" id="confirm-import">Importer</button></div>'
         );
         document.getElementById("confirm-import").onclick = () => {
           if (data.accounts) setAccounts(data.accounts);
@@ -3196,7 +3317,7 @@ function resetDataConfirm(){
     '<h3>Réinitialiser toutes les données ?</h3>' +
     '<p style="font-size:13.5px;color:var(--ink-soft)">Cette action est irréversible. Pense à exporter une sauvegarde avant si besoin.</p>' +
     '<div class="modal-actions"><button class="btn" onclick="closeModal()">Annuler</button>' +
-    '<button class="btn btn-danger" data-action="confirm-reset">Réinitialiser</button></div>'
+    '<button class="btn btn-danger danger" data-action="confirm-reset">Réinitialiser</button></div>'
   );
 }
 function confirmReset(){
@@ -3217,7 +3338,7 @@ function openChangePasswordForm(){
     '<div class="field"><label>Confirme le nouveau mot de passe</label><input type="password" id="cp-new2" placeholder="Retape le nouveau mot de passe"></div>' +
     '<div class="modal-actions">' +
       '<button class="btn" onclick="closeModal()">Annuler</button>' +
-      '<button class="btn btn-primary" data-action="save-password">Enregistrer</button>' +
+      '<button class="btn btn-primary primary" data-action="save-password">Enregistrer</button>' +
     '</div>'
   );
 }
@@ -3323,15 +3444,82 @@ document.body.addEventListener("change", (e) => {
     renameFlexColumn(e.target.dataset.domain, e.target.dataset.table, e.target.dataset.col, e.target.value.trim() || "Colonne");
   } else if (e.target.classList.contains("business-table-title-input")) {
     renameFlexTable(e.target.dataset.domain, e.target.dataset.table, e.target.value.trim() || "Tableau");
+  } else if (e.target.id === "glass-toggle") {
+    setGlassEnabled(e.target.checked);
   }
 });
 function attachViewHandlers(){
   if (currentView === "reglages") refreshAppWeight();
 }
 
+/* ============ VERRE LIQUIDE : kit glass-kit.js (voir DOCUMENTATION.md du kit) ============ */
+/* glass-kit-loader.js — charge glass-kit.js APRÈS le premier rendu, sans jamais bloquer l'app.
+   - fichier absent / réseau coupé : l'app garde son style d'origine (état « failed »), aucune erreur visible ;
+   - réglage utilisateur : définis window.GLASS_KIT_ENABLED = () => settings.glass !== false (sinon toujours actif) ;
+   - navigateurs automatisés (Playwright…) : désactivé par défaut pour garder les tests de logique fiables, activé avec ?glass=1 ;
+   - ?glass=0 force l'arrêt.
+   Options du kit : window.GLASS_KIT_OPTIONS = { buttons: '.btn, .ib', segs: '.seg', switches: '.sw', ranges: 'input[type=range]', skip: '[data-glass-skip]', onClass: 'on', accent: 'var(--accent)' }   (défauts : '[data-glass-btn], .glass-btn', '[data-glass-seg]', '[data-glass-switch]', 'input[type=range][data-glass-range]') */
+window.GlassKitLoader = (function () {
+  var state = 'idle';
+  function enabled() {
+    var q = location.search;
+    if (/[?&]glass=0/.test(q)) return false;
+    if (navigator.webdriver && !/[?&]glass=1/.test(q)) return false;
+    return window.GLASS_KIT_ENABLED ? !!window.GLASS_KIT_ENABLED() : true;
+  }
+  function load() {
+    if (state === 'loading' || state === 'ready') return; state = 'loading';
+    var s = document.createElement('script'); s.async = true;
+    s.src = (window.GLASS_KIT_SRC || 'glass-kit.js') + '?v=' + (window.GLASS_KIT_VERSION || '1');   /* change la version à chaque mise à jour du fichier */
+    s.onload = function () { state = 'ready'; sync(); };
+    s.onerror = function () { state = 'failed'; };
+    document.head.appendChild(s);
+  }
+  function sync() {
+    var K = window.LiquidGlassKit;
+    if (enabled()) { if (K) K.start(window.GLASS_KIT_OPTIONS || {}); else if (state !== 'failed') load(); }
+    else if (K && K.active()) K.stop();
+  }
+  return { sync: sync, state: function () { return state; } };
+})();
+
+const GLASS_KEY = "finance_glass";                       // préférence propre à l'appareil (non synchronisée)
+function glassPref(){ return localStorage.getItem(GLASS_KEY) !== "0"; }
+function glassAllowed(){
+  if (!glassPref()) return false;
+  try { if (window.matchMedia && window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return false; } catch (e) {}
+  return true;
+}
+function setGlassEnabled(on){
+  localStorage.setItem(GLASS_KEY, on ? "1" : "0");
+  GlassKitLoader.sync();
+}
+/* la bibliothèque ne lit que [data-theme=dark|light] : en mode « Automatique » on recopie le thème du système
+   (uniquement quand le kit est actif, sinon l'attribut reste absent comme avant) */
+function mirrorGlassTheme(){
+  const root = document.documentElement, pref = localStorage.getItem("finance_theme");
+  if (pref === "light" || pref === "dark") { if (root.getAttribute("data-theme") !== pref) root.setAttribute("data-theme", pref); return; }
+  if (root.hasAttribute("data-dg")) { const eff = getEffectiveTheme(); if (root.getAttribute("data-theme") !== eff) root.setAttribute("data-theme", eff); }
+  else if (root.hasAttribute("data-theme")) root.removeAttribute("data-theme");
+}
+window.GLASS_KIT_ENABLED = glassAllowed;
+window.GLASS_KIT_VERSION = "1.0.0";
+window.GLASS_KIT_OPTIONS = {
+  buttons: ".btn",                // boutons d'action (les petits boutons .btn-ghost des lignes de tableaux restent légers)
+  segs: ".segmented",             // sélecteur du thème
+  switches: ".sw",                // interrupteur « Verre liquide »
+  ranges: "input[type=range]",    // (aucun curseur dans Cockpit)
+  skip: "[data-glass-skip]",
+  onClass: "selected",            // classe du choix sélectionné
+  accent: "var(--brass)"
+};
+new MutationObserver(mirrorGlassTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-dg"] });
+(function(){ if (!window.matchMedia) return; const mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", mirrorGlassTheme); else if (mq.addListener) mq.addListener(mirrorGlassTheme); })();
+
 /* ============ INITIALISATION ============ */
 document.getElementById("nav-version").textContent = "v" + APP_VERSION;
 initAuth();
+setTimeout(function(){ GlassKitLoader.sync(); }, 400);   // après le premier rendu, jamais bloquant
 </script>
 </body>
 </html>
