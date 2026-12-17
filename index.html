@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v4.0.1
+  COCKPIT — v5.0.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -174,6 +174,74 @@
   #demo-banner.animate-in{animation:demoBannerIn .4s cubic-bezier(.34,1.15,.64,1)}
   @keyframes demoBannerIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
   .settings-shortcut{display:none}
+
+  /* ===== 5.0 : barre latérale réductible (bureau) + Mello ===== */
+  .sb-toggle{display:flex}
+  .sb-toggle svg{transition:transform .3s ease}
+  .sidebar{transition:width .28s cubic-bezier(.25,.46,.45,.94),padding .28s ease}
+  @media (min-width:761px){
+    html[data-sb="min"] .sidebar{width:76px;padding:1.5rem .55rem}
+    html[data-sb="min"] .nav-label,html[data-sb="min"] .nav-version,html[data-sb="min"] .brand-text{display:none}
+    html[data-sb="min"] .brand{justify-content:center;margin:0 0 1.4rem 0}
+    html[data-sb="min"] .nav-item{justify-content:center;padding:11px 0;gap:0}
+    html[data-sb="min"] .sb-toggle svg{transform:rotate(180deg)}
+    html[data-sb="min"] .nav-divider{margin:8px 6px}
+  }
+  @media (max-width:760px){ .sb-toggle{display:none} }
+  @media (max-width:430px){
+    .nav-item{min-width:54px !important;padding:7px 2px !important;font-size:9.5px !important}
+  }
+  .mello-sec{margin-bottom:1.5rem}
+  .mello-sec-head{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+  .mello-sec-head h2{font-size:19px;font-weight:700;margin:0;letter-spacing:-0.01em;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+  .mello-sec-head .count{font-size:12.5px;color:var(--muted);font-weight:500}
+  .mello-sec-head .chev{transition:transform .2s ease;color:var(--muted)}
+  .mello-sec.collapsed .chev{transform:rotate(-90deg)}
+  .mello-sec.collapsed .mello-body{display:none}
+  .mello-table-wrap{overflow-x:auto;border:0.5px solid var(--border);border-radius:12px}
+  .mello-table{min-width:760px}
+  .mello-table td{white-space:normal;vertical-align:middle;padding:8px 10px}
+  .mello-table th{background:transparent}
+  .mello-table tr:last-child td{border-bottom:none}
+  .mello-title{font-weight:500;cursor:pointer;display:block;min-width:200px}
+  .mello-title:hover{color:var(--brass)}
+  .mello-check{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted);background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;color:transparent}
+  .mello-check:hover{border-color:var(--brass)}
+  .mello-check.done{background:var(--green);border-color:var(--green);color:#fff}
+  .mello-check svg{width:12px;height:12px}
+  .mello-status{appearance:none;-webkit-appearance:none;border:none;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit;background:var(--paper-alt);color:var(--ink-soft)}
+  .mello-status[data-s="En cours"]{background:rgba(10,132,255,0.14);color:#0A6BD6}
+  .mello-status[data-s="En attente"]{background:rgba(255,159,10,0.18);color:#B36B00}
+  .mello-status[data-s="Dispatch"]{background:rgba(255,55,95,0.14);color:#C2123B}
+  .mello-status[data-s="Terminé"]{background:rgba(48,209,88,0.16);color:#1B8A3A}
+  .mello-proj{display:inline-block;padding:2px 9px;border-radius:7px;background:var(--paper-alt);font-size:12.5px;color:var(--ink-soft)}
+  .mello-date.late{color:var(--brick);font-weight:500}
+  .mello-add-row{display:block;width:100%;text-align:left;padding:9px 12px;color:var(--muted);font-size:13.5px;background:none;border:none;cursor:pointer}
+  .mello-add-row:hover{color:var(--brass)}
+  .mello-cmt{color:var(--ink-soft);font-size:13px;min-width:120px}
+  @media (max-width:760px){
+    .mello-table-wrap{overflow:visible}
+    .mello-table{min-width:0}
+    .mello-table thead{display:none}
+    .mello-table,.mello-table tbody{display:block}
+    .mello-table tr{display:grid;grid-template-columns:34px 1fr auto;align-items:center;padding:8px 4px;border-bottom:0.5px solid var(--border)}
+    .mello-table tr:last-child{border-bottom:none}
+    .mello-table td{display:block;border:0;padding:2px 6px;width:auto !important}
+    .mello-table td:empty{display:none}
+    .mello-table td:nth-child(1){grid-area:1/1}
+    .mello-table td:nth-child(2){grid-area:1/2}
+    .mello-table td:nth-child(3){grid-area:1/3}
+    .mello-table td:nth-child(4){grid-area:2/2/auto/4}
+    .mello-table td:nth-child(5){grid-area:3/2;font-size:12.5px}
+    .mello-table td:nth-child(6){grid-area:3/3;text-align:right}
+    .mello-title{min-width:0}
+    .mello-cmt{min-width:0}
+  }
+  .sync-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .sync-state i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+  .sync-state.err i{background:var(--brick)}
+  .sync-state.busy i{background:var(--brass);animation:syncPulse 1s ease-in-out infinite}
+  @keyframes syncPulse{50%{opacity:.25}}
 
   #nav-pill{
     position:absolute;top:0;left:0;width:0;height:0;
@@ -625,18 +693,21 @@
 <div id="app" style="display:none">
   <nav class="sidebar">
     <div id="nav-pill"></div>
-    <div class="brand"><img src="./icon-192.png" alt="" style="width:28px;height:28px;border-radius:7px;object-fit:cover;flex-shrink:0">Cockpit</div>
+    <div class="brand"><img src="./icon-192.png" alt="" style="width:28px;height:28px;border-radius:7px;object-fit:cover;flex-shrink:0"><span class="brand-text">Cockpit</span></div>
     <button class="nav-item" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="nav-label">Général</span></button>
     <div class="nav-divider"></div>
     <button class="nav-item" data-view="comptes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg><span class="nav-label">Comptes</span></button>
     <button class="nav-item" data-view="mois"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg><span class="nav-label">Mois</span></button>
     <div class="nav-divider"></div>
     <button class="nav-item" data-view="business"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M2 13h20"/></svg><span class="nav-label">Business</span></button>
+    <div class="nav-divider"></div>
+    <button class="nav-item" data-view="mello" id="nav-mello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span class="nav-label">Mello</span></button>
     <div class="nav-divider" id="nav-emploi-divider"></div>
     <button class="nav-item" data-view="emploi" id="nav-emploi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 12.5l2 2 4-4.5"/></svg><span class="nav-label">Emploi</span></button>
     <div class="nav-spacer"></div>
     <button class="nav-item" id="theme-toggle"></button>
     <button class="nav-item" data-view="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg><span class="nav-label">Réglages</span></button>
+    <button class="nav-item sb-toggle" id="sb-toggle" type="button" title="Réduire / agrandir le menu" aria-label="Réduire ou agrandir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="M15 10l-2 2 2 2"/></svg><span class="nav-label">Réduire</span></button>
     <div class="nav-version" id="nav-version"></div>
   </nav>
   <div class="main-outer"><main id="view"></main></div>
@@ -648,7 +719,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "4.0.1";
+const APP_VERSION = "5.0.0";
 
 async function checkForUpdate(manual){
   try{
@@ -753,7 +824,8 @@ const CHANGELOG = [
   { version: "3.9.0", date: "2026-08-20", notes: "Réglages entièrement réorganisés en sections claires (Apparence, Sécurité, Données, Application, Zone sensible) au lieu d'une longue liste plate de onze cartes sans distinction. \"Mises à jour\" et \"Poids de l'app\" fusionnés en une seule carte \"Version\"." },
   { version: "3.9.1", date: "2026-08-20", notes: "Ajout d'un bouton pour afficher/masquer le token de synchronisation en clair (utile pour vérifier ce qu'on a réellement collé, notamment sur mobile). Le token est aussi débarrassé de tout espace invisible avant d'être utilisé, pas seulement en début et fin — une source d'échecs de connexion difficile à repérer à l'œil." },
   { version: "4.0.0", date: "2026-11-03", notes: "Nouveau design « Verre liquide » (kit repris de Dessiner) : boutons, sélecteur de thème et interrupteurs en verre translucide à la iOS 26, lueur d'ambiance douce derrière la page, cartes et fenêtres en verre dépoli. Réglages → Apparence → Verre liquide pour le couper : retour exact à l'ancien rendu. Nouveau fichier à déposer à côté d'index.html : glass-kit.js (sans lui, l'app garde son style habituel)." },
-  { version: "4.0.1", date: "2026-11-03", notes: "Retrait de la lueur d'ambiance derrière la page (le verre garde ses boutons, sélecteurs, cartes et fenêtres translucides)." }
+  { version: "4.0.1", date: "2026-11-03", notes: "Retrait de la lueur d'ambiance derrière la page (le verre garde ses boutons, sélecteurs, cartes et fenêtres translucides)." },
+  { version: "5.0.0", date: "2026-12-17", notes: "Grosse mise à jour. 1) Nouvel onglet Mello : un outil de tâches façon Notion (Urgent / Moins urgent / Terminé) avec statut, échéance, projet et commentaire. 2) La barre latérale peut se réduire en icônes (bouton en bas du menu, choix mémorisé sur chaque appareil). 3) Nouvelle synchronisation Cloudflare sans token : une phrase secrète suffit, les données sont chiffrées avant envoi, et l'app se resynchronise toute seule quand tu reviens dessus. L'ancien Gist GitHub continue de fonctionner et peut être migré en un clic." },
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -767,7 +839,8 @@ const STORAGE_KEYS = {
   sync: "finance_sync",
   meta: "finance_meta",
   business: "finance_business",
-  emploi: "finance_emploi"
+  emploi: "finance_emploi",
+  mello: "finance_mello"
 };
 
 const DEFAULT_CATEGORIES = [
@@ -1209,11 +1282,30 @@ function getUpdatedAt(){ return (loadJSON(STORAGE_KEYS.meta, {}) || {}).updatedA
 function touchUpdated(){
   saveJSON(STORAGE_KEYS.meta, { updatedAt: Date.now() });
 }
+let syncPushTimer = null;
 function syncAfterChange(){
   if (isDemoActive()) return;
   touchUpdated();
   const cfg = getSyncConfig();
-  if (cfg) pushToGist(cfg).catch(() => { /* silent: will retry on next manual/auto sync */ });
+  if (!cfg) return;
+  clearTimeout(syncPushTimer);
+  setSyncStatus("busy");
+  syncPushTimer = setTimeout(() => {
+    pushRemote(getSyncConfig()).then(() => setSyncStatus("ok")).catch(() => setSyncStatus("err"));
+  }, 1200);
+}
+let syncStatus = "idle";
+function setSyncStatus(st){
+  syncStatus = st;
+  const el = document.getElementById("sync-state");
+  if (el) el.outerHTML = renderSyncState();
+}
+function renderSyncState(){
+  const cfg = getSyncConfig();
+  if (!cfg) return '<span id="sync-state"></span>';
+  const cls = syncStatus === "err" ? " err" : syncStatus === "busy" ? " busy" : "";
+  const txt = syncStatus === "err" ? "Échec — nouvel essai au prochain changement" : syncStatus === "busy" ? "Synchronisation…" : (cfg.lastSyncedAt ? "Synchronisé · " + new Date(cfg.lastSyncedAt).toLocaleString("fr-FR") : "Prêt");
+  return '<span id="sync-state" class="sync-state' + cls + '"><i></i>' + txt + '</span>';
 }
 
 function collectSyncPayload(){
@@ -1225,7 +1317,8 @@ function collectSyncPayload(){
     monthly: getMonthly(),
     settings: getSettings(),
     business: getBusinessData(),
-    emploi: getEmploiData()
+    emploi: getEmploiData(),
+    mello: getMello()
   };
 }
 function applySyncPayload(data){
@@ -1236,6 +1329,7 @@ function applySyncPayload(data){
   if (data.settings) saveJSON(STORAGE_KEYS.settings, data.settings);
   if (data.business) setBusinessData(data.business);
   if (data.emploi) setEmploiData(data.emploi);
+  if (data.mello) setMello(data.mello);
   saveJSON(STORAGE_KEYS.meta, { updatedAt: data.updatedAt || Date.now() });
 }
 
@@ -1304,6 +1398,112 @@ async function pushToGist(cfg){
   }, cfg.token);
 }
 
+/* ---- Synchronisation Cloudflare (v5) : un Worker + KV, aucune clé à gérer ----
+   La phrase secrète sert à deriver (PBKDF2) 2 valeurs : la clé de chiffrement AES-256 et l'identifiant du coffre.
+   Le serveur ne voit que du texte chiffré rangé sous un identifiant illisible. Stockage séparé de Comet (préfixe « cockpit: »). */
+const DEFAULT_SYNC_URL = "";   // optionnel : URL de ton Worker pré-remplie
+async function cfDerive(pass){
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode("cockpit-sync-v1"), iterations: 200000, hash: "SHA-256" }, base, 512);
+  const b = new Uint8Array(bits);
+  const hex = Array.from(b.slice(32)).map(x => x.toString(16).padStart(2, "0")).join("");
+  return { k: bufToBase64(b.slice(0, 32)), vault: hex };
+}
+function cfCleanUrl(u){
+  u = (u || "").trim().replace(/\/+$/, "");
+  if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
+  return u;
+}
+async function cfEncrypt(kB64, obj){
+  const key = await crypto.subtle.importKey("raw", base64ToBuf(kB64), { name: "AES-GCM" }, false, ["encrypt"]);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(obj)));
+  return { v: 2, updatedAt: obj.updatedAt || 0, iv: bufToBase64(iv), data: bufToBase64(ct) };
+}
+async function cfDecrypt(kB64, env){
+  const key = await crypto.subtle.importKey("raw", base64ToBuf(kB64), { name: "AES-GCM" }, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: base64ToBuf(env.iv) }, key, base64ToBuf(env.data));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function cfEndpoint(cfg){ return cfg.url + "/cockpit/" + cfg.vault; }
+async function cfFetch(cfg){
+  let res;
+  try { res = await fetch(cfEndpoint(cfg), { cache: "no-store" }); }
+  catch(e){ throw new Error("Worker injoignable (réseau ou URL)"); }
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("Worker (" + res.status + ")");
+  const env = await res.json();
+  try { return await cfDecrypt(cfg.k, env); }
+  catch(e){ throw new Error("Déchiffrement impossible (phrase secrète différente ?)"); }
+}
+async function cfPush(cfg){
+  const env = await cfEncrypt(cfg.k, collectSyncPayload());
+  let res;
+  try { res = await fetch(cfEndpoint(cfg), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(env) }); }
+  catch(e){ throw new Error("Worker injoignable (réseau ou URL)"); }
+  if (!res.ok) throw new Error("Worker (" + res.status + ")");
+}
+function pushRemote(cfg){ return cfg && cfg.kind === "cf" ? cfPush(cfg) : pushToGist(cfg); }
+async function fetchRemote(cfg){
+  if (cfg.kind === "cf") return cfFetch(cfg);
+  const gist = await githubRequest("/gists/" + cfg.gistId, {}, cfg.token);
+  const remoteFile = gist.files && gist.files[GIST_FILENAME];
+  if (!(remoteFile && remoteFile.content)) return null;
+  const parsed = JSON.parse(remoteFile.content);
+  if (parsed && parsed.iv && parsed.data) {
+    try { return await decryptFromGist(cfg.token, parsed); }
+    catch(e){ throw new Error("Déchiffrement impossible (le token a-t-il changé ?)"); }
+  }
+  return parsed; // ancien format non chiffré, migré au prochain envoi
+}
+function openCfConnectForm(){
+  const cfg = getSyncConfig();
+  openModal(
+    '<h3>Synchronisation Cloudflare</h3>' +
+    '<div class="field"><label>Adresse du Worker</label><input type="url" id="cf-url" placeholder="https://ton-worker.ton-compte.workers.dev" value="' + escapeAttr(DEFAULT_SYNC_URL) + '" autocapitalize="off" autocorrect="off" spellcheck="false"></div>' +
+    '<div class="field"><label>Phrase secrète (8 caractères minimum)</label><input type="password" id="cf-pass" placeholder="La même sur chaque appareil" autocapitalize="off" autocorrect="off" spellcheck="false"></div>' +
+    '<p style="font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 .6rem">Les données sont chiffrées sur cet appareil avant l\'envoi : sans la phrase secrète, personne ne peut les lire, pas même Cloudflare. Elle ne peut pas être retrouvée — note-la. Tu peux reprendre ton mot de passe Cockpit.' + (cfg && cfg.kind !== "cf" ? ' Ton Gist GitHub actuel est conservé tel quel, mais cet appareil ne l\'utilisera plus.' : '') + '</p>' +
+    '<div class="modal-actions"><button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary primary" data-action="connect-cf">Connecter</button></div>'
+  );
+}
+async function connectCloudflare(confirmedCreate){
+  const url = cfCleanUrl(document.getElementById("cf-url").value);
+  const pass = document.getElementById("cf-pass").value;
+  if (!url) { toast("Colle l'adresse de ton Worker.", "error"); return; }
+  if (pass.length < 8) { toast("La phrase secrète doit faire au moins 8 caractères.", "error"); return; }
+  try {
+    const d = await cfDerive(pass);
+    const cfg = { kind: "cf", url, vault: d.vault, k: d.k, lastSyncedAt: null };
+    const remote = await cfFetch(cfg);
+    if (!remote && !confirmedCreate) {
+      window._cfPending = cfg;
+      openModal('<h3>Aucun coffre trouvé</h3><p style="font-size:13.5px;color:var(--ink-soft);line-height:1.5">Aucune donnée n\'existe encore avec cette phrase. Si tu synchronises un deuxième appareil, c\'est probablement une faute de frappe dans la phrase ou dans l\'adresse. Sinon, je crée un nouveau coffre avec les données de cet appareil.</p><div class="modal-actions"><button class="btn" data-action="open-cf-connect">Corriger</button><button class="btn btn-primary primary" data-action="confirm-cf-create">Créer le coffre</button></div>');
+      return;
+    }
+    if (!remote) { await finishCfConnect(cfg, "push"); return; }
+    if (localHasData()) {
+      window._cfPending = cfg;
+      openModal('<h3>Ce coffre contient déjà des données</h3><p style="font-size:13.5px;color:var(--ink-soft);line-height:1.5">Cet appareil a aussi ses propres données. Que veux-tu garder ?</p><div class="modal-actions" style="flex-wrap:wrap"><button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-danger danger" data-action="cf-join-push">Garder cet appareil</button><button class="btn btn-primary primary" data-action="cf-join-pull">Récupérer le coffre</button></div>');
+      return;
+    }
+    await finishCfConnect(cfg, "pull");
+  } catch(e){ toast("Connexion impossible — " + e.message, "error"); }
+}
+function localHasData(){
+  const rows = d => (d.tables || []).reduce((n, t) => n + t.rows.length, 0);
+  return getAccounts().length > 0 || getMello().tasks.length > 0 || rows(getBusinessData()) > 0 || rows(getEmploiData()) > 0;
+}
+async function finishCfConnect(cfg, mode){
+  closeModal();
+  if (mode === "pull") saveJSON(STORAGE_KEYS.meta, { updatedAt: 0 });   // le coffre est plus récent : il gagne
+  else touchUpdated();                                                    // création, ou cet appareil choisi comme référence
+  setSyncConfig(cfg);
+  render();
+  const ok = await syncNow(false);
+  if (!ok) { localStorage.removeItem(STORAGE_KEYS.sync); render(); }
+}
+
 async function connectSync(token){
   if (!token) { toast("Colle ton token GitHub d'abord.", "error"); return; }
   try {
@@ -1337,48 +1537,50 @@ async function connectSync(token){
   }
 }
 
+let syncRunning = false;
 async function syncNow(silent){
   if (isDemoActive()) return true;
   const cfg = getSyncConfig();
   if (!cfg) return;
+  if (syncRunning) return true;
+  syncRunning = true;
+  setSyncStatus("busy");
   try {
-    const gist = await githubRequest("/gists/" + cfg.gistId, {}, cfg.token);
-    const remoteFile = gist.files && gist.files[GIST_FILENAME];
-    let remoteData = null;
-    if (remoteFile && remoteFile.content) {
-      const parsed = JSON.parse(remoteFile.content);
-      if (parsed && parsed.iv && parsed.data) {
-        try {
-          remoteData = await decryptFromGist(cfg.token, parsed);
-        } catch(e){
-          throw new Error("Déchiffrement impossible (le token a-t-il changé ?)");
-        }
-      } else {
-        // Ancien format non chiffré : encore lisible tel quel, sera migré au prochain envoi.
-        remoteData = parsed;
-      }
-    }
+    clearTimeout(syncPushTimer);
+    const remoteData = await fetchRemote(cfg);
     const localUpdated = getUpdatedAt();
     const remoteUpdated = remoteData ? (remoteData.updatedAt || 0) : 0;
-
     if (remoteData && remoteUpdated > localUpdated) {
       applySyncPayload(remoteData);
       applyEmploiVisibility();
       if (!silent) toast("Données récupérées depuis un autre appareil.", "success");
       render();
     } else if (!remoteData || localUpdated >= remoteUpdated) {
-      await pushToGist(cfg);
+      await pushRemote(cfg);
       if (!silent) toast("Données envoyées.", "success");
     }
     cfg.lastSyncedAt = Date.now();
     setSyncConfig(cfg);
+    setSyncStatus("ok");
     if (currentView === "reglages") render();
     return true;
   } catch(e){
+    setSyncStatus("err");
     if (!silent) toast("Synchronisation impossible — " + e.message, "error");
     return false;
-  }
+  } finally { syncRunning = false; }
 }
+let lastAutoSync = 0;
+function autoSyncOnReturn(){
+  if (document.visibilityState === "hidden" || !getSyncConfig() || isDemoActive()) return;
+  if (!document.getElementById("app") || document.getElementById("app").style.display === "none") return;
+  if (Date.now() - lastAutoSync < 20000) return;
+  lastAutoSync = Date.now();
+  syncNow(true);
+}
+document.addEventListener("visibilitychange", autoSyncOnReturn);
+window.addEventListener("online", autoSyncOnReturn);
+window.addEventListener("focus", autoSyncOnReturn);
 
 function disconnectSync(){
   localStorage.removeItem(STORAGE_KEYS.sync);
@@ -1503,7 +1705,8 @@ function confirmEnableDemo(){
     monthly: getMonthly(),
     settings: getSettings(),
     business: getBusinessData(),
-    emploi: getEmploiData()
+    emploi: getEmploiData(),
+    mello: getMello()
   };
   saveJSON(DEMO_BACKUP_KEY, backup);
   localStorage.setItem(DEMO_FLAG_KEY, "1");
@@ -1513,6 +1716,7 @@ function confirmEnableDemo(){
   setSnapshots(demo.snapshots);
   setBusinessData(generateDemoFlexData("business"));
   setEmploiData(generateDemoFlexData("emploi"));
+  setMello(generateDemoMello());
 
   closeModal();
   updateDemoBanner(true);
@@ -1530,6 +1734,7 @@ function disableDemoMode(){
     saveJSON(STORAGE_KEYS.settings, backup.settings || { clotureJour: 20 });
     setBusinessData(backup.business || { tables: [] });
     setEmploiData(backup.emploi || { tables: [] });
+    setMello(backup.mello || emptyMello());
   }
   localStorage.removeItem(DEMO_BACKUP_KEY);
   localStorage.removeItem(DEMO_FLAG_KEY);
@@ -1775,6 +1980,28 @@ updateThemeToggleButton();
 /* ============ NAVIGATION ============ */
 let currentView = "dashboard";
 
+const SIDEBAR_KEY = "finance_sidebar";
+function applySidebarState(){
+  let min = false;
+  try { min = localStorage.getItem(SIDEBAR_KEY) === "min"; } catch(e){}
+  if (min) document.documentElement.setAttribute("data-sb", "min");
+  else document.documentElement.removeAttribute("data-sb");
+  document.querySelectorAll(".sidebar .nav-item[data-view]").forEach(b => {
+    const l = b.querySelector(".nav-label");
+    if (l) b.title = min ? l.textContent : "";
+  });
+}
+function toggleSidebar(){
+  let min = false;
+  try { min = localStorage.getItem(SIDEBAR_KEY) === "min"; localStorage.setItem(SIDEBAR_KEY, min ? "full" : "min"); } catch(e){}
+  applySidebarState();
+  pillPositioned = false;
+  updateNavPill();
+  setTimeout(() => { pillPositioned = false; updateNavPill(); }, 330);
+}
+document.addEventListener("click", (e) => { if (e.target.closest("#sb-toggle")) toggleSidebar(); });
+applySidebarState();
+
 function setView(view){
   currentView = view;
   document.querySelectorAll(".nav-item[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === view));
@@ -1977,6 +2204,7 @@ function render(){
   else if (currentView === "mois") view.innerHTML = renderMois();
   else if (currentView === "business") { view.innerHTML = renderBusiness(); initFlexSearch("business"); }
   else if (currentView === "emploi") { view.innerHTML = renderEmploi(); initFlexSearch("emploi"); }
+  else if (currentView === "mello") { view.innerHTML = renderMello(); initMelloSearch(); }
   else if (currentView === "reglages") view.innerHTML = renderReglages();
   attachViewHandlers();
   view.classList.remove("view-enter");
@@ -2699,22 +2927,147 @@ function renderSyncCard(){
   if (!cfg) {
     return '<div class="card">' +
       '<div style="font-weight:500;font-size:14px;margin-bottom:4px">Synchronisation entre appareils</div>' +
-      '<p class="desc" style="margin:0 0 10px">Synchronise tes données via un Gist privé et chiffré de ton compte GitHub. Crée un token sur <span style="font-family:var(--mono)">github.com/settings/tokens</span> (classic token, coche uniquement la case "gist"), puis colle-le ici — le même token, sur chaque appareil que tu veux synchroniser.</p>' +
-      '<div class="field" style="position:relative">' +
-        '<input type="password" id="sync-token-input" placeholder="ghp_..." autocapitalize="off" autocorrect="off" spellcheck="false" style="padding-right:40px">' +
-        '<button type="button" data-action="toggle-token-visibility" title="Afficher/masquer le token" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;padding:6px;cursor:pointer;color:var(--muted)">' +
-          '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>' +
-        '</button>' +
-      '</div>' +
-      '<button class="btn btn-primary btn-sm primary" data-action="connect-sync">Connecter</button>' +
-      '<p style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.4">Le token reste stocké uniquement sur cet appareil. Les données envoyées au Gist sont chiffrées (AES-256) avec une clé dérivée de ce token — sans lui, le contenu du Gist est illisible, même pour quelqu\'un qui en aurait le lien exact. Si tu révoques ou changes ce token, les anciennes données déjà synchronisées deviennent indéchiffrables (tes données locales, elles, restent intactes).</p>' +
+      '<p class="desc" style="margin:0 0 10px">Une phrase secrète suffit : tes données sont chiffrées sur l\'appareil puis stockées sur ton Worker Cloudflare. Pas de token à créer, et l\'app se resynchronise toute seule quand tu y reviens.</p>' +
+      '<button class="btn btn-primary btn-sm primary" data-action="open-cf-connect">Configurer la synchro</button>' +
+      '<p style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.4">Chiffrement AES-256 : sans la phrase secrète, le contenu est illisible, même pour Cloudflare. Elle ne peut pas être retrouvée si tu l\'oublies (tes données locales restent intactes).</p>' +
+      '<div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border)"><span class="desc">Tu as déjà un token GitHub ?</span> <button class="btn-ghost btn-sm" data-action="show-gist-connect" style="color:var(--brass)">Utiliser un Gist GitHub (ancien système)</button></div>' +
+      '<div id="gist-connect" style="display:none;margin-top:10px">' +
+      '<div class="field" style="position:relative"><input type="password" id="sync-token-input" placeholder="ghp_..." autocapitalize="off" autocorrect="off" spellcheck="false" style="padding-right:40px">' +
+      '<button type="button" data-action="toggle-token-visibility" title="Afficher/masquer le token" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;padding:6px;cursor:pointer;color:var(--muted)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div>' +
+      '<button class="btn btn-sm" data-action="connect-sync">Connecter le Gist</button></div>' +
     '</div>';
   }
-  const lastSync = cfg.lastSyncedAt ? new Date(cfg.lastSyncedAt).toLocaleString("fr-FR") : "jamais encore";
+  const isCf = cfg.kind === "cf";
   return '<div class="card"><div class="settings-row">' +
-    '<div><div style="font-weight:500;font-size:14px">Synchronisation <span style="font-size:11px;color:var(--green);font-weight:500">🔒 chiffrée</span></div><div class="desc">Dernière synchro : ' + lastSync + '</div></div>' +
-    '<div style="display:flex;gap:8px"><button class="btn btn-sm" data-action="sync-now">Synchroniser</button><button class="btn btn-sm btn-danger danger" data-action="disconnect-sync">Déconnecter</button></div>' +
+    '<div><div style="font-weight:500;font-size:14px">Synchronisation <span style="font-size:11px;color:var(--green);font-weight:500">🔒 chiffrée</span> <span style="font-size:11px;color:var(--muted);font-weight:500">· ' + (isCf ? "Cloudflare" : "Gist GitHub") + '</span></div><div class="desc">' + renderSyncState() + '</div></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" data-action="sync-now">Synchroniser</button>' + (isCf ? '' : '<button class="btn btn-sm btn-primary primary" data-action="open-cf-connect">Passer à Cloudflare</button>') + '<button class="btn btn-sm btn-danger danger" data-action="disconnect-sync">Déconnecter</button></div>' +
   '</div></div>';
+}
+
+/* ============ VUE : MELLO (tâches, façon Notion) ============ */
+const MELLO_SECTIONS = [
+  { key: "urgent", title: "Urgent", icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="#FF9F0A" stroke="#FF9F0A" stroke-width="1.5" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>' },
+  { key: "moins", title: "Moins urgent", icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"><path d="M3 12c3-4 5-4 9 0s6 4 9 0"/></svg>' },
+  { key: "termine", title: "Terminé", icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="var(--green)"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' }
+];
+const MELLO_STATUTS = ["À faire", "En cours", "En attente", "Dispatch", "Terminé"];
+const MELLO_UI_KEY = "finance_mello_ui";
+function emptyMello(){ return { tasks: [] }; }
+function getMello(){ const d = loadJSON(STORAGE_KEYS.mello, null); return d && Array.isArray(d.tasks) ? d : emptyMello(); }
+function setMello(d){ saveJSON(STORAGE_KEYS.mello, d && Array.isArray(d.tasks) ? d : emptyMello()); }
+function mEsc(v){ return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function melloCollapsed(){ return loadJSON(MELLO_UI_KEY, {}) || {}; }
+function toggleMelloSection(key){
+  const c = melloCollapsed(); c[key] = !c[key]; saveJSON(MELLO_UI_KEY, c);
+  const el = document.querySelector('.mello-sec[data-section="' + key + '"]');
+  if (el) el.classList.toggle("collapsed", !!c[key]);
+}
+function melloTodayStr(){ const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function melloFmtDate(iso){
+  if (!iso) return "";
+  const p = iso.split("-"); if (p.length !== 3) return mEsc(iso);
+  return new Date(+p[0], +p[1]-1, +p[2]).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+}
+function updateMelloTask(id, patch){
+  const d = getMello(); const t = d.tasks.find(x => x.id === id); if (!t) return;
+  Object.assign(t, patch);
+  if (patch.statut === "Terminé" && t.section !== "termine") { t.prev = t.section; t.section = "termine"; }
+  else if (patch.statut && patch.statut !== "Terminé" && t.section === "termine") { t.section = t.prev && t.prev !== "termine" ? t.prev : "urgent"; }
+  setMello(d); syncAfterChange(); render();
+}
+function toggleMelloDone(id){
+  const d = getMello(); const t = d.tasks.find(x => x.id === id); if (!t) return;
+  if (t.section === "termine") { t.section = t.prev && t.prev !== "termine" ? t.prev : "urgent"; t.statut = "À faire"; }
+  else { t.prev = t.section; t.section = "termine"; t.statut = "Terminé"; }
+  setMello(d); syncAfterChange(); render();
+}
+function deleteMelloTask(id){
+  const d = getMello(); d.tasks = d.tasks.filter(x => x.id !== id);
+  setMello(d); syncAfterChange(); closeModal(); toast("Tâche supprimée.", "success"); render();
+}
+function openMelloForm(id, section){
+  const t = id ? getMello().tasks.find(x => x.id === id) : null;
+  const sec = t ? t.section : (section || "urgent");
+  const projets = Array.from(new Set(getMello().tasks.map(x => x.projet).filter(Boolean)));
+  openModal(
+    '<h3>' + (t ? 'Modifier la tâche' : 'Nouvelle tâche') + '</h3>' +
+    '<div class="field"><label>Titre</label><input type="text" id="mt-titre" value="' + mEsc(t ? t.titre : "") + '" placeholder="Que faut-il faire ?" autocomplete="off"></div>' +
+    '<div class="field-row"><div class="field"><label>Section</label><select id="mt-section">' + MELLO_SECTIONS.map(x => '<option value="' + x.key + '"' + (x.key === sec ? ' selected' : '') + '>' + x.title + '</option>').join("") + '</select></div>' +
+    '<div class="field"><label>Statut</label><select id="mt-statut">' + MELLO_STATUTS.map(x => '<option' + (t && t.statut === x || (!t && x === "À faire") ? ' selected' : '') + '>' + x + '</option>').join("") + '</select></div></div>' +
+    '<div class="field-row"><div class="field"><label>Échéance</label><input type="date" id="mt-echeance" value="' + mEsc(t ? t.echeance : "") + '"></div>' +
+    '<div class="field"><label>Projet</label><input type="text" id="mt-projet" list="mt-projets" value="' + mEsc(t ? t.projet : "") + '" placeholder="Produit, Site…" autocomplete="off"><datalist id="mt-projets">' + projets.map(p => '<option value="' + mEsc(p) + '">').join("") + '</datalist></div></div>' +
+    '<div class="field"><label>Commentaire</label><input type="text" id="mt-commentaire" value="' + mEsc(t ? t.commentaire : "") + '" autocomplete="off"></div>' +
+    '<div class="modal-actions" style="' + (t ? 'justify-content:space-between' : '') + '">' +
+      (t ? '<button class="btn btn-danger danger" data-action="mello-delete" data-id="' + t.id + '">Supprimer</button>' : '') +
+      '<span style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary primary" data-action="mello-save" data-id="' + (t ? t.id : "") + '">Enregistrer</button></span>' +
+    '</div>'
+  );
+  setTimeout(() => { const i = document.getElementById("mt-titre"); if (i && !t) i.focus(); }, 60);
+}
+function saveMelloForm(id){
+  const titre = document.getElementById("mt-titre").value.trim();
+  if (!titre) { toast("Donne un titre à la tâche.", "error"); return; }
+  const section = document.getElementById("mt-section").value;
+  let statut = document.getElementById("mt-statut").value;
+  if (section === "termine") statut = "Terminé";
+  else if (statut === "Terminé") statut = "À faire";
+  const vals = { titre, section, statut, echeance: document.getElementById("mt-echeance").value, projet: document.getElementById("mt-projet").value.trim(), commentaire: document.getElementById("mt-commentaire").value.trim() };
+  const d = getMello();
+  if (id) { const t = d.tasks.find(x => x.id === id); if (t) { if (t.section !== "termine" && section === "termine") t.prev = t.section; Object.assign(t, vals); } }
+  else d.tasks.push(Object.assign({ id: uid("mt"), created: Date.now() }, vals));
+  setMello(d); syncAfterChange(); closeModal(); render();
+}
+function renderMelloRow(t){
+  const today = melloTodayStr();
+  const late = t.echeance && t.section !== "termine" && t.echeance < today;
+  const done = t.section === "termine";
+  const hay = mEsc((t.titre + " " + t.commentaire + " " + t.projet + " " + t.statut).toLowerCase());
+  return '<tr data-search="' + hay + '">' +
+    '<td style="width:34px;padding-right:0"><button class="mello-check' + (done ? ' done' : '') + '" data-action="mello-toggle-done" data-id="' + t.id + '" title="' + (done ? 'Rouvrir' : 'Marquer comme terminé') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></td>' +
+    '<td><span class="mello-title" data-action="mello-edit" data-id="' + t.id + '"' + (done ? ' style="color:var(--muted);text-decoration:line-through"' : '') + '>' + mEsc(t.titre) + '</span></td>' +
+    '<td><select class="mello-status" data-s="' + mEsc(t.statut) + '" data-id="' + t.id + '">' + MELLO_STATUTS.map(x => '<option' + (x === t.statut ? ' selected' : '') + '>' + x + '</option>').join("") + '</select></td>' +
+    '<td class="mello-cmt">' + mEsc(t.commentaire) + '</td>' +
+    '<td class="mello-date' + (late ? ' late' : '') + '" style="white-space:nowrap">' + melloFmtDate(t.echeance) + '</td>' +
+    '<td>' + (t.projet ? '<span class="mello-proj">' + mEsc(t.projet) + '</span>' : '') + '</td>' +
+  '</tr>';
+}
+function renderMello(){
+  const d = getMello();
+  const collapsed = melloCollapsed();
+  const chev = '<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  const sections = MELLO_SECTIONS.map(sec => {
+    const tasks = d.tasks.filter(t => t.section === sec.key).sort((a, b) => (a.echeance || "9999") < (b.echeance || "9999") ? -1 : (a.echeance || "9999") > (b.echeance || "9999") ? 1 : (a.created || 0) - (b.created || 0));
+    return '<section class="mello-sec' + (collapsed[sec.key] ? ' collapsed' : '') + '" data-section="' + sec.key + '">' +
+      '<div class="mello-sec-head"><h2 data-action="mello-toggle-section" data-section="' + sec.key + '">' + chev + sec.icon + sec.title + ' <span class="count">' + tasks.length + '</span></h2></div>' +
+      '<div class="mello-body"><div class="mello-table-wrap"><table class="mello-table"><thead><tr><th></th><th>Titre</th><th>Statut</th><th>Commentaire</th><th>Échéance</th><th>Projet</th></tr></thead><tbody>' +
+      tasks.map(renderMelloRow).join("") + '</tbody></table>' +
+      '<button class="mello-add-row" data-action="mello-add" data-section="' + sec.key + '">+ Nouvelle tâche</button></div></div></section>';
+  }).join("");
+  return '<div class="row-between"><h1 class="page-title" style="margin:0">Mello</h1>' +
+    '<div class="header-actions"><button class="btn btn-primary btn-sm primary" data-action="mello-add" data-section="urgent">+ Nouvelle tâche</button></div></div>' +
+    (d.tasks.length ? '<div class="field" style="margin-bottom:16px;position:relative;max-width:320px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="mello-search" placeholder="Rechercher une tâche…" style="padding-left:34px" autocomplete="off"></div>' : '') +
+    sections;
+}
+function initMelloSearch(){
+  const inp = document.getElementById("mello-search");
+  if (!inp) return;
+  inp.addEventListener("input", () => {
+    const q = inp.value.trim().toLowerCase();
+    document.querySelectorAll(".mello-table tbody tr").forEach(tr => { tr.style.display = !q || tr.dataset.search.indexOf(q) !== -1 ? "" : "none"; });
+  });
+}
+function generateDemoMello(){
+  const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
+  const mk = (titre, section, statut, extra) => Object.assign({ id: uid("mt"), created: Date.now(), titre, section, statut, echeance: "", projet: "", commentaire: "" }, extra || {});
+  return { tasks: [
+    mk("Refonte page produit", "urgent", "En cours", { echeance: day(5), projet: "Produit" }),
+    mk("Nouveau visuel bannière", "urgent", "À faire"),
+    mk("Mailing de rentrée", "urgent", "En attente", { commentaire: "Attente validation", echeance: day(-2), projet: "Site" }),
+    mk("Mettre à jour la FAQ", "moins", "À faire", { projet: "Site" }),
+    mk("Tester un nouveau gabarit", "moins", "À faire"),
+    mk("Photos collection", "termine", "Terminé"),
+    mk("Page avis", "termine", "Terminé")
+  ] };
 }
 
 /* ============ VUE : BUSINESS ============ */
@@ -3242,7 +3595,8 @@ function exportData(){
     monthly: getMonthly(),
     settings: getSettings(),
     business: getBusinessData(),
-    emploi: getEmploiData()
+    emploi: getEmploiData(),
+    mello: getMello()
   };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -3281,6 +3635,7 @@ function triggerImport(){
           if (data.settings) saveJSON(STORAGE_KEYS.settings, data.settings);
           if (data.business) setBusinessData(data.business);
           if (data.emploi) setEmploiData(data.emploi);
+          if (data.mello) setMello(data.mello);
           syncAfterChange();
           toast("Import terminé.", "success");
           closeModal();
@@ -3418,6 +3773,17 @@ document.body.addEventListener("click", (e) => {
   else if (action === "set-bulk-row-color") setBulkRowColor(domain, tableId, color);
   else if (action === "download-template") downloadTemplate(el.dataset.kind);
   else if (action === "download-cv") downloadCV();
+  else if (action === "open-cf-connect") openCfConnectForm();
+  else if (action === "connect-cf") connectCloudflare(false);
+  else if (action === "confirm-cf-create") { const c = window._cfPending; window._cfPending = null; if (c) finishCfConnect(c, "push"); }
+  else if (action === "cf-join-pull" || action === "cf-join-push") { const c = window._cfPending; window._cfPending = null; if (c) finishCfConnect(c, action === "cf-join-pull" ? "pull" : "push"); }
+  else if (action === "show-gist-connect") { const g = document.getElementById("gist-connect"); if (g) g.style.display = g.style.display === "none" ? "block" : "none"; }
+  else if (action === "mello-add") openMelloForm(null, el.dataset.section);
+  else if (action === "mello-edit") openMelloForm(id);
+  else if (action === "mello-save") saveMelloForm(id || "");
+  else if (action === "mello-delete") deleteMelloTask(id);
+  else if (action === "mello-toggle-done") toggleMelloDone(id);
+  else if (action === "mello-toggle-section") toggleMelloSection(el.dataset.section);
 });
 document.body.addEventListener("change", (e) => {
   if (e.target.classList.contains("business-cell-input")) {
@@ -3426,6 +3792,8 @@ document.body.addEventListener("change", (e) => {
     renameFlexColumn(e.target.dataset.domain, e.target.dataset.table, e.target.dataset.col, e.target.value.trim() || "Colonne");
   } else if (e.target.classList.contains("business-table-title-input")) {
     renameFlexTable(e.target.dataset.domain, e.target.dataset.table, e.target.value.trim() || "Tableau");
+  } else if (e.target.classList.contains("mello-status")) {
+    updateMelloTask(e.target.dataset.id, { statut: e.target.value });
   } else if (e.target.id === "glass-toggle") {
     setGlassEnabled(e.target.checked);
   }
