@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v5.2.0
+  COCKPIT — v5.3.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -201,7 +201,7 @@
   .mello-table-wrap{overflow-x:auto;border:0.5px solid var(--border);border-radius:12px}
   .mello-table{min-width:760px}
   .mello-table td{white-space:normal;vertical-align:middle;padding:8px 10px}
-  .mello-table td:nth-child(2){min-width:200px}
+  .mello-table td.c-title{min-width:200px}
   .mello-table th{background:transparent}
   .mello-table tr:last-child td{border-bottom:none}
   .mello-title{font-weight:500;cursor:pointer;display:block;width:fit-content;max-width:100%}
@@ -225,17 +225,19 @@
     .mello-table{min-width:0}
     .mello-table thead{display:none}
     .mello-table,.mello-table tbody{display:block}
-    .mello-table td:nth-child(2){min-width:0}
-    .mello-table tr{display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;padding:8px 4px;border-bottom:0.5px solid var(--border)}
+    .mello-table td.c-title{min-width:0}
+    .mello-table tr{display:grid;grid-template-columns:38px minmax(0,1fr) auto 34px;align-items:center;padding:8px 2px 8px 4px;border-bottom:0.5px solid var(--border)}
     .mello-table tr:last-child{border-bottom:none}
     .mello-table td{display:block;border:0;padding:2px 6px;width:auto !important}
     .mello-table td:empty{display:none}
-    .mello-table td:nth-child(1){grid-area:1/1}
-    .mello-table td:nth-child(2){grid-area:1/2}
-    .mello-table td:nth-child(3){grid-area:1/3}
-    .mello-table td:nth-child(4){grid-area:2/2/auto/4}
-    .mello-table td:nth-child(5){grid-area:3/2;font-size:12.5px}
-    .mello-table td:nth-child(6){grid-area:3/3;text-align:right}
+    .mello-table td.c-lead{grid-area:1/1}
+    .mello-table td.c-title{grid-area:1/2}
+    .mello-table td.c-status{grid-area:1/3}
+    .mello-table td.c-cmt{grid-area:2/2/auto/4}
+    .mello-table td.c-date{grid-area:3/2;font-size:12.5px}
+    .mello-table td.c-proj{grid-area:3/3;text-align:right}
+    .mello-table td.c-grip{grid-area:1/4/4/5;align-self:stretch;display:flex;align-items:center;justify-content:center;padding:0;border-left:0.5px solid var(--border)}
+    .mello-table td.c-grip .mello-grip{width:100%;height:100%;min-height:34px}
     .mello-title{min-width:0}
     .mello-cmt{min-width:0}
   }
@@ -261,7 +263,6 @@
   }
 
   /* ===== 5.2 : poignée de glisser-déposer + filtres / vues ===== */
-  .mello-lead{display:flex;align-items:center;gap:6px}
   .mello-grip{width:18px;height:26px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);opacity:.45;cursor:grab;touch-action:none;flex-shrink:0;border-radius:6px}
   .mello-grip:hover{opacity:1;background:var(--paper-alt)}
   .mello-grip svg{width:10px;height:16px}
@@ -280,6 +281,35 @@
   .mello-chip .x{opacity:.75;font-size:14px;line-height:1;margin-right:-3px;padding:0 2px}
   .mello-chip .x:hover{opacity:1}
   .mello-view-input{border:0.5px solid var(--brass);border-radius:10px;padding:5px 10px;font-size:13px;font-family:inherit;background:var(--card);color:var(--ink);width:150px;outline:none;box-shadow:0 0 0 3px var(--brass-soft)}
+
+  /* ===== 5.3 : poignée à droite, ligne saisissable, personnalisation ===== */
+  .mello-table td.c-grip{width:34px;padding:0 6px 0 0;text-align:right}
+  @media (hover:hover) and (pointer:fine){
+    .mello-table td.c-grip .mello-grip{opacity:0;transition:opacity .15s ease}
+    .mello-table tr:hover td.c-grip .mello-grip{opacity:.55}
+    .mello-table td.c-grip .mello-grip:hover{opacity:1}
+    .mello-table tbody tr{cursor:grab}
+    .mello-table tbody tr .mello-title,.mello-table tbody tr select,.mello-table tbody tr button{cursor:pointer}
+  }
+  tr.dragging .mello-grip{opacity:1 !important}
+  .mello-table.compact td{padding-top:3px;padding-bottom:3px}
+  .mello-table.compact .mello-check{width:17px;height:17px}
+  .mello-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+  .mc-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .mc-row input[type=text]{flex:1;min-width:0;border:0.5px solid var(--border);border-radius:9px;padding:7px 10px;font-size:13.5px;font-family:inherit;background:var(--paper-alt);color:var(--ink)}
+  .mc-row input[type=text]:read-only{opacity:.6}
+  .mc-row .name{flex:1;font-size:13.5px}
+  .mc-color{width:28px;height:28px;border-radius:50%;border:0.5px solid var(--border);padding:0;background:none;cursor:pointer;flex-shrink:0;overflow:hidden;-webkit-appearance:none;appearance:none}
+  .mc-color::-webkit-color-swatch-wrapper{padding:0}
+  .mc-color::-webkit-color-swatch{border:none;border-radius:50%}
+  .mc-color::-moz-color-swatch{border:none;border-radius:50%}
+  .mc-x{border:none;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px}
+  .mc-x:hover{color:var(--brick)}
+  .mc-title{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:16px 0 8px}
+  .mc-check{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:6px;cursor:pointer}
+  .accent-swatches{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .accent-sw{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08)}
+  .accent-sw.on{border-color:var(--card);box-shadow:0 0 0 2px var(--ink)}
   .sync-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
   .sync-state i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
   .sync-state.err i{background:var(--brick)}
@@ -762,7 +792,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "5.2.0";
+const APP_VERSION = "5.3.0";
 
 async function checkForUpdate(manual){
   try{
@@ -870,7 +900,8 @@ const CHANGELOG = [
   { version: "4.0.1", date: "2026-11-03", notes: "Retrait de la lueur d'ambiance derrière la page (le verre garde ses boutons, sélecteurs, cartes et fenêtres translucides)." },
   { version: "5.0.0", date: "2026-12-17", notes: "Grosse mise à jour. 1) Nouvel onglet Mello : un outil de tâches façon Notion (Urgent / Moins urgent / Terminé) avec statut, échéance, projet et commentaire. 2) La barre latérale peut se réduire en icônes (bouton en bas du menu, choix mémorisé sur chaque appareil). 3) Nouvelle synchronisation Cloudflare sans token : une phrase secrète suffit, les données sont chiffrées avant envoi, et l'app se resynchronise toute seule quand tu reviens dessus. L'ancien Gist GitHub continue de fonctionner et peut être migré en un clic." },
   { version: "5.1.0", date: "2026-12-18", notes: "Mello : valider une tâche déclenche maintenant une animation de célébration (coche tracée, onde, confettis, titre barré) avant que la ligne glisse dans Terminé, où elle apparaît en surbrillance. Réduite à un simple fondu si ton appareil demande moins d'animations." },
-  { version: "5.2.0", date: "2026-12-18", notes: "Mello : les confettis sont retirés (l'animation de validation reste, plus sobre). Tu peux réordonner les tâches en les faisant glisser par la poignée à gauche, y compris d'une section à l'autre. Nouveaux filtres en un clic au-dessus des tableaux (statut, projet, en retard), que tu peux enregistrer comme vues pour y revenir d'un seul clic." }
+  { version: "5.2.0", date: "2026-12-18", notes: "Mello : les confettis sont retirés (l'animation de validation reste, plus sobre). Tu peux réordonner les tâches en les faisant glisser par la poignée à gauche, y compris d'une section à l'autre. Nouveaux filtres en un clic au-dessus des tableaux (statut, projet, en retard), que tu peux enregistrer comme vues pour y revenir d'un seul clic." },
+  { version: "5.3.0", date: "2026-12-18", notes: "Mello se personnalise : bouton Personnaliser pour choisir la couleur et le nom de chaque statut (et en ajouter), la couleur de chaque projet, les colonnes affichées et un affichage compact. Nouvelle couleur d'accent pour toute l'app dans Réglages > Apparence. La poignée de déplacement quitte la coche : elle passe à droite de la ligne, et à la souris on peut attraper la ligne n'importe où." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -1994,6 +2025,21 @@ function getEffectiveTheme(){
   if (pref === "light" || pref === "dark") return pref;
   return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
 }
+const ACCENT_KEY = "finance_accent";
+const ACCENT_CHOICES = ["", "#5E5CE6", "#BF5AF2", "#FF375F", "#FF9F0A", "#30B0C7", "#34A853", "#8E8E93"];
+function getAccent(){ let c = ""; try { c = localStorage.getItem(ACCENT_KEY) || ""; } catch(e){} return /^#[0-9a-fA-F]{6}$/.test(c) ? c : ""; }
+function applyAccent(){
+  const c = getAccent(); const st = document.documentElement.style;
+  const vars = { "--brass": c, "--brass-soft": "color-mix(in srgb," + c + " 15%,transparent)", "--brass-text": "color-mix(in srgb," + c + " 82%,var(--ink))", "--brass-hover": "color-mix(in srgb," + c + " 88%,#000)", "--brass-active": "color-mix(in srgb," + c + " 76%,#000)" };
+  Object.keys(vars).forEach(k => { if (c) st.setProperty(k, vars[k]); else st.removeProperty(k); });
+  const pill = document.getElementById("nav-pill");
+  if (pill) pill.style.boxShadow = c ? "0 2px 8px color-mix(in srgb," + c + " 30%,transparent), inset 0 1px 0 rgba(255,255,255,0.32)" : "";
+}
+function setAccent(c){
+  try { if (c) localStorage.setItem(ACCENT_KEY, c); else localStorage.removeItem(ACCENT_KEY); } catch(e){}
+  applyAccent(); render();
+}
+applyAccent();
 function applyTheme(pref){
   if (pref === "dark" || pref === "light") {
     document.documentElement.setAttribute("data-theme", pref);
@@ -2995,7 +3041,22 @@ const MELLO_SECTIONS = [
   { key: "moins", title: "Moins urgent", icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"><path d="M3 12c3-4 5-4 9 0s6 4 9 0"/></svg>' },
   { key: "termine", title: "Terminé", icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="var(--green)"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' }
 ];
-const MELLO_STATUTS = ["À faire", "En cours", "En attente", "Dispatch", "Terminé"];
+const MELLO_DEFAULT_STATUTS = [
+  { nom: "À faire", couleur: "#8E8E93" }, { nom: "En cours", couleur: "#0A84FF" }, { nom: "En attente", couleur: "#FF9F0A" },
+  { nom: "Dispatch", couleur: "#FF375F" }, { nom: "Terminé", couleur: "#30D158" }
+];
+function melloConfig(d){
+  d = d || getMello();
+  const c = d.config || {};
+  let st = Array.isArray(c.statuts) && c.statuts.length ? c.statuts.filter(x => x && x.nom) : MELLO_DEFAULT_STATUTS.map(x => Object.assign({}, x));
+  if (!st.some(x => x.nom === "Terminé")) st.push({ nom: "Terminé", couleur: "#30D158" });
+  if (st.length < 2) st.unshift({ nom: "À faire", couleur: "#8E8E93" });
+  return { statuts: st, projets: c.projets || {}, cols: Object.assign({ commentaire: true, echeance: true, projet: true }, c.cols || {}), compact: !!c.compact };
+}
+function melloStatuts(){ return melloConfig().statuts.map(x => x.nom); }
+function melloDefaultStatut(){ return melloConfig().statuts.find(x => x.nom !== "Terminé").nom; }
+function melloTint(c){ return c ? 'background:color-mix(in srgb,' + c + ' 17%,transparent);color:color-mix(in srgb,' + c + ' 72%,var(--ink))' : ''; }
+function melloSafeColor(c){ return /^#[0-9a-fA-F]{6}$/.test(c || "") ? c : ""; }
 const MELLO_UI_KEY = "finance_mello_ui";
 function emptyMello(){ return { tasks: [] }; }
 function getMello(){ const d = loadJSON(STORAGE_KEYS.mello, null); return d && Array.isArray(d.tasks) ? d : emptyMello(); }
@@ -3037,7 +3098,7 @@ function celebrateMelloDone(id, btn){
 }
 function toggleMelloDone(id){
   const d = getMello(); const t = d.tasks.find(x => x.id === id); if (!t) return;
-  if (t.section === "termine") { t.section = t.prev && t.prev !== "termine" ? t.prev : "urgent"; t.statut = "À faire"; }
+  if (t.section === "termine") { t.section = t.prev && t.prev !== "termine" ? t.prev : "urgent"; t.statut = melloDefaultStatut(); }
   else { t.prev = t.section; t.section = "termine"; t.statut = "Terminé"; }
   d.tasks = d.tasks.filter(x => x !== t);
   if (t.section === "termine") d.tasks.unshift(t); else d.tasks.push(t);
@@ -3055,7 +3116,7 @@ function openMelloForm(id, section){
     '<h3>' + (t ? 'Modifier la tâche' : 'Nouvelle tâche') + '</h3>' +
     '<div class="field"><label>Titre</label><input type="text" id="mt-titre" value="' + mEsc(t ? t.titre : "") + '" placeholder="Que faut-il faire ?" autocomplete="off"></div>' +
     '<div class="field-row"><div class="field"><label>Section</label><select id="mt-section">' + MELLO_SECTIONS.map(x => '<option value="' + x.key + '"' + (x.key === sec ? ' selected' : '') + '>' + x.title + '</option>').join("") + '</select></div>' +
-    '<div class="field"><label>Statut</label><select id="mt-statut">' + MELLO_STATUTS.map(x => '<option' + (t && t.statut === x || (!t && x === "À faire") ? ' selected' : '') + '>' + x + '</option>').join("") + '</select></div></div>' +
+    '<div class="field"><label>Statut</label><select id="mt-statut">' + melloStatuts().map((x, n) => '<option' + (t && t.statut === x || (!t && n === 0) ? ' selected' : '') + '>' + x + '</option>').join("") + '</select></div></div>' +
     '<div class="field-row"><div class="field"><label>Échéance</label><input type="date" id="mt-echeance" value="' + mEsc(t ? t.echeance : "") + '"></div>' +
     '<div class="field"><label>Projet</label><input type="text" id="mt-projet" list="mt-projets" value="' + mEsc(t ? t.projet : "") + '" placeholder="Produit, Site…" autocomplete="off"><datalist id="mt-projets">' + projets.map(p => '<option value="' + mEsc(p) + '">').join("") + '</datalist></div></div>' +
     '<div class="field"><label>Commentaire</label><input type="text" id="mt-commentaire" value="' + mEsc(t ? t.commentaire : "") + '" autocomplete="off"></div>' +
@@ -3072,7 +3133,7 @@ function saveMelloForm(id){
   const section = document.getElementById("mt-section").value;
   let statut = document.getElementById("mt-statut").value;
   if (section === "termine") statut = "Terminé";
-  else if (statut === "Terminé") statut = "À faire";
+  else if (statut === "Terminé") statut = melloDefaultStatut();
   const vals = { titre, section, statut, echeance: document.getElementById("mt-echeance").value, projet: document.getElementById("mt-projet").value.trim(), commentaire: document.getElementById("mt-commentaire").value.trim() };
   const d = getMello();
   if (id) { const t = d.tasks.find(x => x.id === id); if (t) { if (t.section !== "termine" && section === "termine") t.prev = t.section; Object.assign(t, vals); } }
@@ -3128,6 +3189,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 function renderMelloBars(d){
+  const cfg = melloConfig(d);
   const views = d.views || [];
   const sig = melloFilterSig(melloFilter);
   const active = melloFilterActive();
@@ -3143,41 +3205,115 @@ function renderMelloBars(d){
   const projets = Array.from(new Set(d.tasks.map(t => t.projet).filter(Boolean).concat(melloFilter.projets))).sort();
   const lateCount = d.tasks.filter(melloIsLate).length;
   const filters = '<span class="lbl">Filtrer</span>' +
-    MELLO_STATUTS.filter(x => x !== "Terminé").map(x => '<button class="mello-chip' + (melloFilter.statuts.indexOf(x) !== -1 ? ' on' : '') + '" data-action="mello-filter" data-kind="statut" data-val="' + mEsc(x) + '">' + x + '</button>').join("") +
-    (projets.length ? '<span class="sep"></span>' + projets.map(p => '<button class="mello-chip' + (melloFilter.projets.indexOf(p) !== -1 ? ' on' : '') + '" data-action="mello-filter" data-kind="projet" data-val="' + mEsc(p) + '">' + mEsc(p) + '</button>').join("") : '') +
+    cfg.statuts.filter(x => x.nom !== "Terminé").map(x => '<button class="mello-chip' + (melloFilter.statuts.indexOf(x.nom) !== -1 ? ' on' : '') + '" data-action="mello-filter" data-kind="statut" data-val="' + mEsc(x.nom) + '"><span class="mello-dot" style="background:' + melloSafeColor(x.couleur) + '"></span>' + mEsc(x.nom) + '</button>').join("") +
+    (projets.length ? '<span class="sep"></span>' + projets.map(p => '<button class="mello-chip' + (melloFilter.projets.indexOf(p) !== -1 ? ' on' : '') + '" data-action="mello-filter" data-kind="projet" data-val="' + mEsc(p) + '">' + (melloSafeColor(cfg.projets[p]) ? '<span class="mello-dot" style="background:' + cfg.projets[p] + '"></span>' : '') + mEsc(p) + '</button>').join("") : '') +
     '<span class="sep"></span><button class="mello-chip' + (melloFilter.late ? ' on' : '') + '" data-action="mello-filter" data-kind="late" data-val="">En retard' + (lateCount ? ' · ' + lateCount : '') + '</button>';
   return '<div class="mello-bar" id="mello-views">' + viewsHtml + '</div><div class="mello-bar" id="mello-filters" style="margin-bottom:18px">' + filters + '</div>';
 }
-function renderMelloRow(t){
+function renderMelloRow(t, cfg){
   const late = melloIsLate(t);
   const done = t.section === "termine";
   const hay = mEsc((t.titre + " " + t.commentaire + " " + t.projet + " " + t.statut).toLowerCase());
   const arrive = melloArrivedId === t.id && done;
   if (arrive) melloArrivedId = null;
+  const names = cfg.statuts.map(x => x.nom);
+  if (names.indexOf(t.statut) === -1) names.unshift(t.statut);
+  const sc = melloSafeColor((cfg.statuts.find(x => x.nom === t.statut) || {}).couleur);
+  const pc = melloSafeColor(cfg.projets[t.projet]);
   return '<tr' + (arrive ? ' class="arrive"' : '') + ' data-id="' + t.id + '" data-search="' + hay + '">' +
-    '<td style="width:60px;padding-right:0"><div class="mello-lead"><span class="mello-grip" title="Glisser pour déplacer"><svg viewBox="0 0 10 16" fill="currentColor"><circle cx="2" cy="2" r="1.4"/><circle cx="8" cy="2" r="1.4"/><circle cx="2" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="2" cy="14" r="1.4"/><circle cx="8" cy="14" r="1.4"/></svg></span>' +
-    '<button class="mello-check' + (done ? ' done' : '') + '" data-action="mello-toggle-done" data-id="' + t.id + '" title="' + (done ? 'Rouvrir' : 'Marquer comme terminé') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></td>' +
-    '<td><span class="mello-title" data-action="mello-edit" data-id="' + t.id + '"' + (done ? ' style="color:var(--muted);text-decoration:line-through"' : '') + '>' + mEsc(t.titre) + '</span></td>' +
-    '<td><select class="mello-status" data-s="' + mEsc(t.statut) + '" data-id="' + t.id + '">' + MELLO_STATUTS.map(x => '<option' + (x === t.statut ? ' selected' : '') + '>' + x + '</option>').join("") + '</select></td>' +
-    '<td class="mello-cmt">' + mEsc(t.commentaire) + '</td>' +
-    '<td class="mello-date' + (late ? ' late' : '') + '" style="white-space:nowrap">' + melloFmtDate(t.echeance) + '</td>' +
-    '<td>' + (t.projet ? '<span class="mello-proj">' + mEsc(t.projet) + '</span>' : '') + '</td>' +
+    '<td class="c-lead" style="width:38px;padding-right:0"><button class="mello-check' + (done ? ' done' : '') + '" data-action="mello-toggle-done" data-id="' + t.id + '" title="' + (done ? 'Rouvrir' : 'Marquer comme terminé') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></td>' +
+    '<td class="c-title"><span class="mello-title" data-action="mello-edit" data-id="' + t.id + '"' + (done ? ' style="color:var(--muted);text-decoration:line-through"' : '') + '>' + mEsc(t.titre) + '</span></td>' +
+    '<td class="c-status"><select class="mello-status" style="' + melloTint(sc) + '" data-id="' + t.id + '">' + names.map(x => '<option' + (x === t.statut ? ' selected' : '') + '>' + mEsc(x) + '</option>').join("") + '</select></td>' +
+    (cfg.cols.commentaire ? '<td class="c-cmt mello-cmt">' + mEsc(t.commentaire) + '</td>' : '') +
+    (cfg.cols.echeance ? '<td class="c-date mello-date' + (late ? ' late' : '') + '" style="white-space:nowrap">' + melloFmtDate(t.echeance) + '</td>' : '') +
+    (cfg.cols.projet ? '<td class="c-proj">' + (t.projet ? '<span class="mello-proj" style="' + melloTint(pc) + '">' + mEsc(t.projet) + '</span>' : '') + '</td>' : '') +
+    '<td class="c-grip"><span class="mello-grip" title="Glisser pour déplacer"><svg viewBox="0 0 10 16" fill="currentColor"><circle cx="2" cy="2" r="1.4"/><circle cx="8" cy="2" r="1.4"/><circle cx="2" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="2" cy="14" r="1.4"/><circle cx="8" cy="14" r="1.4"/></svg></span></td>' +
   '</tr>';
 }
+
+/* ---- Personnalisation de Mello (statuts, couleurs, colonnes) : enregistrée dans les données, donc synchronisée ---- */
+function melloCustomizeHtml(){
+  const d = getMello(); const cfg = melloConfig(d);
+  const projets = Array.from(new Set(d.tasks.map(t => t.projet).filter(Boolean))).sort();
+  return '<h3>Personnaliser Mello</h3>' +
+    '<div class="mc-title" style="margin-top:4px">Statuts</div>' +
+    cfg.statuts.map((x, n) => '<div class="mc-row"><input type="color" class="mc-color" data-mc="statut-color" data-n="' + n + '" value="' + (melloSafeColor(x.couleur) || "#8E8E93") + '" title="Couleur">' +
+      '<input type="text" data-mc="statut-name" data-n="' + n + '" value="' + mEsc(x.nom) + '" maxlength="24"' + (x.nom === "Terminé" ? ' readonly title="Ce statut est lié à la section Terminé"' : '') + '>' +
+      (x.nom === "Terminé" || cfg.statuts.length <= 2 ? '<span style="width:28px"></span>' : '<button class="mc-x" data-action="mello-statut-delete" data-n="' + n + '" title="Supprimer ce statut">×</button>') + '</div>').join("") +
+    '<button class="mello-chip ghost" data-action="mello-statut-add">+ Ajouter un statut</button>' +
+    '<div class="mc-title">Couleur des projets</div>' +
+    (projets.length ? projets.map(p => '<div class="mc-row"><input type="color" class="mc-color" data-mc="projet-color" data-p="' + mEsc(p) + '" value="' + (melloSafeColor(cfg.projets[p]) || "#8E8E93") + '"><span class="name">' + mEsc(p) + '</span>' +
+      (cfg.projets[p] ? '<button class="mc-x" data-action="mello-projet-reset" data-p="' + mEsc(p) + '" title="Revenir au gris">×</button>' : '<span style="width:28px"></span>') + '</div>').join("") : '<p class="desc" style="margin:0;font-size:12.5px;color:var(--muted)">Les projets apparaîtront ici dès qu\'une tâche en aura un.</p>') +
+    '<div class="mc-title">Affichage</div>' +
+    [["commentaire", "Colonne Commentaire"], ["echeance", "Colonne Échéance"], ["projet", "Colonne Projet"]].map(c => '<label class="mc-check"><input type="checkbox" data-mc="col" data-col="' + c[0] + '"' + (cfg.cols[c[0]] ? ' checked' : '') + '>' + c[1] + '</label>').join("") +
+    '<label class="mc-check"><input type="checkbox" data-mc="compact"' + (cfg.compact ? ' checked' : '') + '>Lignes compactes</label>' +
+    '<div class="modal-actions" style="justify-content:space-between"><button class="btn btn-sm" data-action="mello-config-reset">Réinitialiser</button><button class="btn btn-primary primary" onclick="closeModal()">Terminé</button></div>';
+}
+function openMelloCustomize(){ openModal(melloCustomizeHtml()); }
+function refreshMelloCustomize(){ const m = document.querySelector("#modal-root .modal"); if (m) m.innerHTML = melloCustomizeHtml(); }
+function saveMelloConfig(mutate, refresh){
+  const d = getMello(); const cfg = melloConfig(d);
+  mutate(cfg, d);
+  d.config = cfg; setMello(d); syncAfterChange(); render();
+  if (refresh) refreshMelloCustomize();
+}
+function handleMelloCustomizeChange(el){
+  const kind = el.dataset.mc; const n = +el.dataset.n;
+  if (kind === "statut-color") saveMelloConfig(cfg => { cfg.statuts[n].couleur = el.value; });
+  else if (kind === "projet-color") saveMelloConfig(cfg => { cfg.projets[el.dataset.p] = el.value; }, true);
+  else if (kind === "col") saveMelloConfig(cfg => { cfg.cols[el.dataset.col] = el.checked; });
+  else if (kind === "compact") saveMelloConfig(cfg => { cfg.compact = el.checked; });
+  else if (kind === "statut-name") {
+    const nom = el.value.trim();
+    const cur = melloConfig().statuts[n];
+    if (!cur || cur.nom === "Terminé") return;
+    if (!nom || nom === "Terminé" || melloStatuts().some((x, k) => k !== n && x.toLowerCase() === nom.toLowerCase())) { toast(nom ? "Ce nom de statut existe déjà." : "Le statut doit avoir un nom.", "error"); el.value = cur.nom; return; }
+    const old = cur.nom;
+    saveMelloConfig((cfg, d) => {
+      cfg.statuts[n].nom = nom;
+      d.tasks.forEach(t => { if (t.statut === old) t.statut = nom; });
+      (d.views || []).forEach(v => { v.statuts = v.statuts.map(x => x === old ? nom : x); });
+    });
+    melloFilter.statuts = melloFilter.statuts.map(x => x === old ? nom : x); saveMelloFilter(); render();
+  }
+}
+function addMelloStatut(){
+  const palette = ["#BF5AF2", "#64D2FF", "#5E5CE6", "#00C7BE", "#AC8E68", "#FFD60A"];
+  saveMelloConfig(cfg => {
+    let nom = "Nouveau statut", k = 2;
+    while (cfg.statuts.some(x => x.nom === nom)) nom = "Nouveau statut " + (k++);
+    cfg.statuts.splice(cfg.statuts.length - 1, 0, { nom, couleur: palette[cfg.statuts.length % palette.length] });
+  }, true);
+  const inputs = document.querySelectorAll('#modal-root [data-mc="statut-name"]');
+  const i = inputs[inputs.length - 2]; if (i) { i.focus(); i.select(); }
+}
+function deleteMelloStatut(n){
+  let old = null, fallback = null;
+  saveMelloConfig((cfg, d) => {
+    old = cfg.statuts[n].nom;
+    cfg.statuts.splice(n, 1);
+    fallback = cfg.statuts.find(x => x.nom !== "Terminé").nom;
+    d.tasks.forEach(t => { if (t.statut === old) t.statut = fallback; });
+    (d.views || []).forEach(v => { v.statuts = v.statuts.filter(x => x !== old); });
+  }, true);
+  melloFilter.statuts = melloFilter.statuts.filter(x => x !== old); saveMelloFilter(); render();
+}
+
 function renderMello(){
   const d = getMello();
+  const cfg = melloConfig(d);
   const collapsed = melloCollapsed();
   const chev = '<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
   const sections = MELLO_SECTIONS.map(sec => {
     const tasks = d.tasks.filter(t => t.section === sec.key && melloMatch(t));
     return '<section class="mello-sec' + (collapsed[sec.key] ? ' collapsed' : '') + '" data-section="' + sec.key + '">' +
       '<div class="mello-sec-head"><h2 data-action="mello-toggle-section" data-section="' + sec.key + '">' + chev + sec.icon + sec.title + ' <span class="count">' + tasks.length + '</span></h2></div>' +
-      '<div class="mello-body"><div class="mello-table-wrap"><table class="mello-table"><thead><tr><th></th><th>Titre</th><th>Statut</th><th>Commentaire</th><th>Échéance</th><th>Projet</th></tr></thead><tbody>' +
-      tasks.map(renderMelloRow).join("") + '</tbody></table>' +
+      '<div class="mello-body"><div class="mello-table-wrap"><table class="mello-table' + (cfg.compact ? ' compact' : '') + '"><thead><tr><th></th><th>Titre</th><th>Statut</th>' + (cfg.cols.commentaire ? '<th>Commentaire</th>' : '') + (cfg.cols.echeance ? '<th>Échéance</th>' : '') + (cfg.cols.projet ? '<th>Projet</th>' : '') + '<th></th></tr></thead><tbody>' +
+      tasks.map(t => renderMelloRow(t, cfg)).join("") + '</tbody></table>' +
       '<button class="mello-add-row" data-action="mello-add" data-section="' + sec.key + '">+ Nouvelle tâche</button></div></div></section>';
   }).join("");
   return '<div class="row-between"><h1 class="page-title" style="margin:0">Mello</h1>' +
-    '<div class="header-actions"><button class="btn btn-primary btn-sm primary" data-action="mello-add" data-section="urgent">+ Nouvelle tâche</button></div></div>' +
+    '<div class="header-actions"><button class="btn btn-sm" data-action="mello-customize"><svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px;margin-right:5px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Personnaliser</button><button class="btn btn-primary btn-sm primary" data-action="mello-add" data-section="urgent">+ Nouvelle tâche</button></div></div>' +
     (d.tasks.length ? '<div class="field" style="margin-bottom:14px;position:relative;max-width:320px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="mello-search" placeholder="Rechercher une tâche…" style="padding-left:34px" autocomplete="off"></div>' + renderMelloBars(d) : '') +
     sections;
 }
@@ -3255,7 +3391,7 @@ function melloDragEnd(){
   const before = JSON.stringify(d.tasks.map(x => [x.id, x.section]));
   if (t.section !== section) {
     if (section === "termine") { t.prev = t.section; t.statut = "Terminé"; }
-    else if (t.section === "termine") t.statut = "À faire";
+    else if (t.section === "termine") t.statut = melloDefaultStatut();
     t.section = section;
   }
   d.tasks = d.tasks.filter(x => x !== t);
@@ -3266,18 +3402,47 @@ function melloDragEnd(){
   if (JSON.stringify(d.tasks.map(x => [x.id, x.section])) !== before) { setMello(d); syncAfterChange(); }
   render();
 }
-document.addEventListener("pointerdown", (e) => {
-  const grip = e.target.closest && e.target.closest(".mello-grip");
-  if (!grip || melloDrag || melloAnimating) return;
-  const row = grip.closest("tr");
-  if (!row) return;
-  e.preventDefault();
+let melloPending = null, melloSwallowClick = false;
+function melloBeginDrag(row){
   melloDrag = { row };
   row.classList.add("dragging");
   document.body.classList.add("mello-dragging");
   window.addEventListener("pointermove", melloDragMove, true);
   window.addEventListener("pointerup", melloDragEnd, true);
   window.addEventListener("pointercancel", melloDragEnd, true);
+}
+function melloPendingMove(e){
+  if (!melloPending) return;
+  if (Math.abs(e.clientX - melloPending.x) + Math.abs(e.clientY - melloPending.y) < 7) return;
+  const row = melloPending.row;
+  melloPendingClear();
+  melloSwallowClick = true;
+  const sel = window.getSelection && window.getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges();
+  melloBeginDrag(row);
+  melloDragMove(e);
+}
+function melloPendingClear(){
+  melloPending = null;
+  window.removeEventListener("pointermove", melloPendingMove, true);
+  window.removeEventListener("pointerup", melloPendingClear, true);
+  window.removeEventListener("pointercancel", melloPendingClear, true);
+}
+document.addEventListener("click", (e) => {
+  if (!melloSwallowClick) return;
+  melloSwallowClick = false;
+  if (e.target.closest && e.target.closest(".mello-table")) { e.stopPropagation(); e.preventDefault(); }
+}, true);
+document.addEventListener("pointerdown", (e) => {
+  if (melloDrag || melloAnimating || !e.target.closest) return;
+  melloSwallowClick = false;
+  const row = e.target.closest(".mello-table tbody tr");
+  if (!row) return;
+  if (e.target.closest(".mello-grip")) { e.preventDefault(); melloBeginDrag(row); return; }
+  if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("button, select, input")) return;
+  melloPending = { row, x: e.clientX, y: e.clientY };
+  window.addEventListener("pointermove", melloPendingMove, true);
+  window.addEventListener("pointerup", melloPendingClear, true);
+  window.addEventListener("pointercancel", melloPendingClear, true);
 });
 function generateDemoMello(){
   const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
@@ -3566,6 +3731,10 @@ function renderReglages(){
     '<div class="card"><div class="settings-row">' +
       '<div><div style="font-weight:500;font-size:14px">Thème</div><div class="desc">Choisis un thème clair, sombre, ou suis les réglages système.</div></div>' +
       '<div class="segmented">' + themeSegments + '</div>' +
+    '</div></div>' +
+    '<div class="card"><div class="settings-row">' +
+      '<div><div style="font-weight:500;font-size:14px">Couleur d\'accent</div><div class="desc">Couleur des boutons, du menu et des éléments actifs, sur cet appareil.</div></div>' +
+      '<div class="accent-swatches">' + ACCENT_CHOICES.map(c => '<button class="accent-sw' + (getAccent() === c ? ' on' : '') + '" data-action="set-accent" data-color="' + c + '" title="' + (c ? c : 'Bleu (par défaut)') + '" style="background:' + (c || '#007AFF') + '"></button>').join("") + '</div>' +
     '</div></div>' +
     '<div class="card"><div class="settings-row inline">' +
       '<div><div style="font-weight:500;font-size:14px">Verre liquide</div><div class="desc">Boutons, sélecteurs et fenêtres en verre translucide, comme sur iOS 26. À couper si l\'app te semble moins fluide.</div></div>' +
@@ -4012,6 +4181,12 @@ document.body.addEventListener("click", (e) => {
   else if (action === "mello-view") applyMelloView(id);
   else if (action === "mello-view-naming") startMelloViewNaming();
   else if (action === "mello-view-save") saveMelloView();
+  else if (action === "mello-customize") openMelloCustomize();
+  else if (action === "mello-statut-add") addMelloStatut();
+  else if (action === "mello-statut-delete") deleteMelloStatut(+el.dataset.n);
+  else if (action === "mello-projet-reset") saveMelloConfig(cfg => { delete cfg.projets[el.dataset.p]; }, true);
+  else if (action === "mello-config-reset") { const d = getMello(); const names = MELLO_DEFAULT_STATUTS.map(x => x.nom); d.tasks.forEach(t => { if (names.indexOf(t.statut) === -1) t.statut = t.section === "termine" ? "Terminé" : "À faire"; }); delete d.config; setMello(d); syncAfterChange(); render(); refreshMelloCustomize(); }
+  else if (action === "set-accent") setAccent(color);
 });
 document.body.addEventListener("change", (e) => {
   if (e.target.classList.contains("business-cell-input")) {
@@ -4020,6 +4195,8 @@ document.body.addEventListener("change", (e) => {
     renameFlexColumn(e.target.dataset.domain, e.target.dataset.table, e.target.dataset.col, e.target.value.trim() || "Colonne");
   } else if (e.target.classList.contains("business-table-title-input")) {
     renameFlexTable(e.target.dataset.domain, e.target.dataset.table, e.target.value.trim() || "Tableau");
+  } else if (e.target.dataset && e.target.dataset.mc) {
+    handleMelloCustomizeChange(e.target);
   } else if (e.target.classList.contains("mello-status")) {
     if (e.target.value === "Terminé") { const b = e.target.closest("tr").querySelector(".mello-check"); celebrateMelloDone(e.target.dataset.id, b); }
     else updateMelloTask(e.target.dataset.id, { statut: e.target.value });
