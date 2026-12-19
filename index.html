@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v5.9.0
+  COCKPIT — v5.9.2
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -175,36 +175,33 @@
   @keyframes demoBannerIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
   .settings-shortcut{display:none}
 
-  /* ===== 5.0 : barre latérale réductible (bureau) + Mello ===== */
-  .sb-edge{display:none}
+  /* ===== 5.9.1 : barre latérale redimensionnable à la main, avec aimantation ===== */
+  .sb-grip{display:none}
+  :root{--sb-grip:#48484A}
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){--sb-grip:#AEAEB2} }
+  :root[data-theme="dark"]{--sb-grip:#AEAEB2}
   @media (min-width:761px){
-    .sidebar{transition:width .46s cubic-bezier(.32,.72,0,1)}
+    .sidebar{z-index:5;transition:width .55s cubic-bezier(.3,1.22,.45,1)}
     .sidebar .nav-item,.sidebar .brand{overflow:hidden;white-space:nowrap}
-    .sidebar .nav-label,.sidebar .brand-text,.sidebar .nav-version{transition:opacity .26s ease,transform .46s cubic-bezier(.32,.72,0,1);transform-origin:left center}
-    .sidebar .nav-divider{transition:margin .46s cubic-bezier(.32,.72,0,1)}
+    .sidebar .nav-label,.sidebar .brand-text,.sidebar .nav-version{white-space:nowrap;transition:opacity .28s ease,transform .5s cubic-bezier(.3,1.22,.45,1);transform-origin:left center}
+    .sidebar .nav-divider{transition:margin .5s cubic-bezier(.3,1.22,.45,1)}
     html[data-sb="min"] .sidebar{width:76px}
     html[data-sb="min"] .sidebar .nav-label,html[data-sb="min"] .sidebar .brand-text,html[data-sb="min"] .sidebar .nav-version{opacity:0;transform:translateX(-10px);pointer-events:none}
     html[data-sb="min"] .sidebar .nav-divider{margin:8px 6px}
-    html[data-sb="min"] .sidebar .nav-version{white-space:nowrap;overflow:hidden}
-    .sidebar{z-index:5}
-    .sb-edge{display:flex;position:absolute;top:31px;right:-14px;width:26px;height:26px;border-radius:50%;border:none;background:var(--card);color:var(--ink-soft);align-items:center;justify-content:center;padding:0;cursor:pointer;z-index:6;
-      box-shadow:0 0 0 0.5px var(--border),0 3px 10px rgba(0,0,0,0.12);
-      opacity:0;transform:translateX(-17px) scale(.3);pointer-events:none;
-      transition:transform .26s cubic-bezier(.55,0,.75,.2),opacity .16s ease .08s,color .15s ease,box-shadow .15s ease}
-    .sb-edge::before{content:"";position:absolute;top:50%;right:50%;width:24px;height:11px;margin-top:-5.5px;border-radius:999px;background:var(--card);z-index:-1;transform-origin:left center;opacity:0;transform:scaleX(0)}
-    .sb-edge svg{width:13px;height:13px;transition:transform .46s cubic-bezier(.32,.72,0,1),opacity .2s ease;opacity:0}
-    .sidebar:hover .sb-edge,.sb-edge:focus-visible,html.sb-moving .sb-edge,html.sb-peek .sb-edge{opacity:1;transform:translateX(0) scale(1);pointer-events:auto;
-      transition:transform .58s cubic-bezier(.3,1.6,.5,1) .05s,opacity .12s ease .05s,color .15s ease,box-shadow .15s ease}
-    .sidebar:hover .sb-edge svg,.sb-edge:focus-visible svg,html.sb-moving .sb-edge svg,html.sb-peek .sb-edge svg{opacity:1;transition:transform .46s cubic-bezier(.32,.72,0,1),opacity .2s ease .22s}
-    .sidebar:hover .sb-edge::before{animation:sbNeck .5s cubic-bezier(.3,.7,.4,1) .05s both}
-    @keyframes sbNeck{0%{opacity:1;transform:scaleX(.15) scaleY(1)}35%{opacity:1;transform:scaleX(1) scaleY(.75)}75%{opacity:1;transform:scaleX(.35) scaleY(.45)}100%{opacity:0;transform:scaleX(0) scaleY(.3)}}
-    .sb-edge:hover{color:var(--brass);box-shadow:0 0 0 1px var(--brass),0 4px 14px rgba(0,0,0,0.16)}
-    .sb-edge:active{scale:.88}
-    html[data-sb="min"] .sb-edge svg{transform:rotate(180deg)}
-    html.sb-moving #nav-pill{transition:none !important}
+    /* pendant le glisser : la largeur suit le doigt, les libellés suivent la progression */
+    html.sb-drag .sidebar,html.sb-drag .sidebar .nav-label,html.sb-drag .sidebar .brand-text,html.sb-drag .sidebar .nav-version,html.sb-drag .sidebar .nav-divider,html.sb-drag #nav-pill,html.sb-moving #nav-pill{transition:none !important}
+    html.sb-drag .sidebar .nav-label,html.sb-drag .sidebar .brand-text,html.sb-drag .sidebar .nav-version{opacity:clamp(0,calc(var(--sb-p,1) * 1.8 - .8),1);transform:translateX(calc((1 - clamp(0,calc(var(--sb-p,1) * 1.8 - .8),1)) * -10px))}
+    html.sb-drag,html.sb-drag *{cursor:col-resize !important;user-select:none !important;-webkit-user-select:none !important}
+    .sb-grip{display:block;position:absolute;top:0;bottom:0;right:-7px;width:14px;cursor:col-resize;z-index:6;touch-action:none;outline:none}
+    .sb-grip::before{content:"";position:absolute;top:14px;bottom:14px;left:50%;width:2px;margin-left:-1px;border-radius:2px;background:var(--sb-grip,#48484A);opacity:0;transform:scaleY(.6);transition:opacity .22s ease .08s,transform .4s cubic-bezier(.3,1.3,.5,1) .08s,width .18s ease,margin .18s ease}
+    .sb-grip::after{content:"";position:absolute;top:50%;left:50%;width:6px;height:38px;margin:-19px 0 0 -3px;border-radius:3px;background:var(--sb-grip,#48484A);opacity:0;transform:scaleY(.4);transition:opacity .2s ease .08s,transform .4s cubic-bezier(.3,1.5,.5,1) .08s}
+    .sb-grip:hover::before,.sb-grip:focus-visible::before{opacity:.35;transform:none}
+    .sb-grip:hover::after,.sb-grip:focus-visible::after{opacity:.9;transform:none}
+    html.sb-drag .sb-grip::before{opacity:.6;transform:none;width:3px;margin-left:-1.5px;transition-delay:0s}
+    html.sb-drag .sb-grip::after{opacity:1;transform:scaleY(1.15);transition-delay:0s}
   }
-  @media (min-width:761px) and (hover:none){ .sb-edge{opacity:.9;transform:none;pointer-events:auto} .sb-edge svg{opacity:1} }
-  @media (prefers-reduced-motion:reduce){ .sidebar,.sidebar .nav-label,.sidebar .brand-text,.sb-edge,.sb-edge svg{transition:none !important} .sb-edge::before{animation:none !important} }
+  @media (min-width:761px) and (hover:none){ .sb-grip::after{opacity:.35;transform:none} }
+  @media (prefers-reduced-motion:reduce){ .sidebar,.sidebar .nav-label,.sidebar .brand-text{transition:none !important} }
   @media (max-width:430px){
     .nav-item{min-width:54px !important;padding:7px 2px !important;font-size:9.5px !important}
   }
@@ -417,17 +414,27 @@
   @property --p{syntax:"<percentage>";inherits:false;initial-value:100%}
   @keyframes pwTimer{to{--p:0%}}
   #privacy-shield{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
-    background:color-mix(in srgb,var(--paper) 38%,transparent);-webkit-backdrop-filter:blur(30px) saturate(1.2);backdrop-filter:blur(30px) saturate(1.2);
-    opacity:0;visibility:hidden;transition:opacity .09s linear,visibility 0s linear .09s}
-  html.privacy #privacy-shield{opacity:1;visibility:visible;transition:opacity .07s linear,visibility 0s}
+    background:color-mix(in srgb,var(--paper) 42%,transparent);-webkit-backdrop-filter:blur(30px) saturate(1.25);backdrop-filter:blur(30px) saturate(1.25);
+    opacity:0;visibility:hidden;transition:opacity .26s cubic-bezier(.4,0,.2,1),visibility 0s linear .26s}
+  html.privacy #privacy-shield{opacity:1;visibility:visible;transition:opacity .15s cubic-bezier(.05,.75,.25,1),visibility 0s}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ #privacy-shield{background:var(--paper)} }
   html.privacy body{overflow:hidden}
-  #privacy-shield .ps-inner{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink-soft);transform:scale(.96);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
-  html.privacy #privacy-shield .ps-inner{transform:none}
-  #privacy-shield .ps-t{font-weight:600;font-size:15px;color:var(--ink)}
-  #privacy-shield .ps-btn{margin-top:4px;border:0.5px solid var(--border);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 18px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
-  #privacy-shield .ps-btn:hover{border-color:var(--brass);color:var(--brass)}
-  #privacy-shield .ps-h{font-size:11.5px;color:var(--muted)}
+  /* la page recule légèrement sous le flou (transformation composée par le GPU, sans coût de mise en page) */
+  @media (min-width:761px){
+    #app{transition:transform .42s cubic-bezier(.2,.9,.25,1);transform-origin:50% 40vh}
+    html.privacy #app{transform:scale(.975)}
+  }
+  #privacy-shield .ps-inner{display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;transform:translateY(8px) scale(.94);transition:opacity .18s ease,transform .3s cubic-bezier(.4,0,.2,1)}
+  html.privacy #privacy-shield .ps-inner{opacity:1;transform:none;transition:opacity .3s ease .06s,transform .55s cubic-bezier(.25,1.35,.45,1) .04s}
+  #privacy-shield .ps-time{font-size:clamp(64px,11vw,124px);font-weight:600;letter-spacing:-0.04em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;text-shadow:0 1px 18px color-mix(in srgb,var(--paper) 60%,transparent)}
+  #privacy-shield .ps-btn{display:inline-flex;align-items:center;gap:0;height:38px;min-width:38px;padding:0 10px;border-radius:999px;border:0.5px solid var(--border);
+    background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink-soft);font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;
+    box-shadow:0 2px 12px rgba(0,0,0,0.08);transition:gap .3s cubic-bezier(.3,1.3,.5,1),padding .3s cubic-bezier(.3,1.3,.5,1),background .2s ease,color .2s ease,border-color .2s ease}
+  #privacy-shield .ps-btn svg{width:18px;height:18px;flex-shrink:0}
+  #privacy-shield .ps-lbl{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .32s cubic-bezier(.3,1.2,.5,1),opacity .2s ease}
+  #privacy-shield .ps-btn:hover,#privacy-shield .ps-btn:focus-visible{gap:7px;padding:0 16px 0 13px;background:var(--card);color:var(--ink);border-color:var(--ink-soft);outline:none}
+  #privacy-shield .ps-btn:hover .ps-lbl,#privacy-shield .ps-btn:focus-visible .ps-lbl{max-width:80px;opacity:1;transition:max-width .32s cubic-bezier(.3,1.2,.5,1),opacity .25s ease .06s}
+  @media (prefers-reduced-motion:reduce){ #app,#privacy-shield,#privacy-shield .ps-inner{transition:opacity .08s linear,visibility 0s !important;transform:none !important} }
   .sync-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
   .sync-state i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
   .sync-state.err i{background:var(--brick)}
@@ -884,7 +891,7 @@
 <div id="app" style="display:none">
   <nav class="sidebar">
     <div id="nav-pill"></div>
-    <button class="sb-edge" id="sb-edge" type="button" title="Réduire le menu (Ctrl/Cmd + B)" aria-label="Réduire ou agrandir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div class="sb-grip" id="sb-grip" role="separator" aria-orientation="vertical" tabindex="0" title="Glisser pour ouvrir ou réduire le menu (Ctrl/Cmd + B)" aria-label="Redimensionner le menu"></div>
     <div class="brand"><img src="./icon-192.png" alt="" style="width:28px;height:28px;border-radius:7px;object-fit:cover;flex-shrink:0"><span class="brand-text">Cockpit</span></div>
     <button class="nav-item" data-view="mello" id="nav-mello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span class="nav-label">Boulot</span></button>
     <div class="nav-divider"></div>
@@ -904,11 +911,11 @@
 
 <div id="toast-container"></div>
 <div id="modal-root"></div>
-<div id="privacy-shield" aria-hidden="true"><div class="ps-inner"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg><div class="ps-t">Contenu masqué</div><button class="ps-btn" data-action="privacy-off">Afficher</button><div class="ps-h">ou Échap × 2</div></div></div>
+<div id="privacy-shield" aria-hidden="true"><div class="ps-inner"><div class="ps-time" id="ps-time"></div><button class="ps-btn" data-action="privacy-off" title="Réafficher (Échap × 2)" aria-label="Réafficher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg><span class="ps-lbl">Afficher</span></button></div></div>
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "5.9.0";
+const APP_VERSION = "5.9.2";
 
 async function checkForUpdate(manual){
   try{
@@ -1024,7 +1031,9 @@ const CHANGELOG = [
   { version: "5.7.0", date: "2026-12-19", notes: "Boulot : une tâche peut maintenant être associée à plusieurs projets. Dans la fiche, les projets sont des étiquettes à cocher (plus un champ pour en créer un nouveau) ; chaque projet s'affiche dans le tableau et le calendrier, et le filtre par projet retrouve la tâche quel que soit le projet coché." },
   { version: "5.8.0", date: "2026-12-19", notes: "Le menu latéral peut de nouveau se réduire en icônes, avec une animation plus fluide : les icônes ne bougent plus, les libellés s'effacent en douceur et la page s'élargit en même temps. Une petite flèche apparaît au bord du menu au survol ; le raccourci Ctrl/Cmd + B fait la même chose. Le choix est mémorisé sur chaque appareil." },
   { version: "5.8.1", date: "2026-12-19", notes: "Le bouton qui réduit le menu sort désormais du bord du menu comme une bulle qui se détache, et y rentre quand la souris s'en va. Il ne passe plus sous la page en mode Verre liquide, et il reste visible un instant après un clic au lieu de disparaître sous le curseur." },
-  { version: "5.9.0", date: "2026-12-19", notes: "Sécurité : avec Face ID / Touch ID activé, un bouton Afficher dans Réglages > Mot de passe montre ton mot de passe en clair après validation biométrique (masqué de nouveau au bout de 20 s). Confidentialité : appuie deux fois sur Échap (ou Ctrl/Cmd + Maj + U) pour flouter instantanément tout l'écran ; même geste ou bouton Afficher pour revenir." }
+  { version: "5.9.0", date: "2026-12-19", notes: "Sécurité : avec Face ID / Touch ID activé, un bouton Afficher dans Réglages > Mot de passe montre ton mot de passe en clair après validation biométrique (masqué de nouveau au bout de 20 s). Confidentialité : appuie deux fois sur Échap (ou Ctrl/Cmd + Maj + U) pour flouter instantanément tout l'écran ; même geste ou bouton Afficher pour revenir." },
+  { version: "5.9.1", date: "2026-12-19", notes: "Le bouton bulle disparaît. Au survol du bord droit du menu, un trait apparaît : attrape-le et tire pour ouvrir ou refermer le menu à la main. En le lâchant, il se cale tout seul en position ouverte ou fermée selon la plus proche ou le sens du geste, avec un léger rebond. Un simple clic sur le trait, ou Ctrl/Cmd + B, bascule aussi." },
+  { version: "5.9.2", date: "2026-12-19", notes: "Le trait de redimensionnement du menu passe en gris foncé. Le flou de confidentialité s'anime plus en douceur (la page recule légèrement sous le flou) tout en masquant l'écran quasi immédiatement ; il n'affiche plus que l'heure et une petite icône œil barré, qui révèle le bouton Afficher au survol. Le double Échap fonctionne toujours." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -1965,7 +1974,11 @@ async function hashPassword(password, salt){
    avec une clé non exportable rangée dans IndexedDB. Jamais synchronisée, jamais exportée. */
 const PW_VAULT_KEY = "finance_pw_vault";
 /* Flou de confidentialité : Échap deux fois de suite (< 0,45 s) ou Ctrl/Cmd + Maj + U */
+let psClock = null;
+function psTick(){ const el = document.getElementById("ps-time"); if (el) el.textContent = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
 function setPrivacy(on){
+  clearInterval(psClock);
+  if (on) { psTick(); psClock = setInterval(psTick, 5000); }
   document.documentElement.classList.toggle("privacy", !!on);
   const sh = document.getElementById("privacy-shield");
   if (sh) sh.setAttribute("aria-hidden", on ? "false" : "true");
@@ -2292,27 +2305,86 @@ function applySidebarState(){
     const l = b.querySelector(".lbl-full") || b.querySelector(".nav-label");
     b.title = min && l ? l.textContent : "";
   });
-  const e = document.getElementById("sb-edge");
-  if (e) e.title = (min ? "Agrandir" : "Réduire") + " le menu (Ctrl/Cmd + B)";
 }
+const SB_MIN = 76, SB_MAX = 208;
 let sidebarAnim = 0;
-function toggleSidebar(){
-  if (isMobileViewport()) return;
-  try { localStorage.setItem(SIDEBAR_KEY, sidebarIsMin() ? "full" : "min2"); } catch(e){}
-  applySidebarState();
-  /* la pastille active suit la largeur image par image pendant toute l'animation, sans à-coup */
+function followSidebarPill(ms){
   const root = document.documentElement, t0 = performance.now(), run = ++sidebarAnim;
-  root.classList.add("sb-moving", "sb-peek");
-  clearTimeout(window._sbPeek);
-  window._sbPeek = setTimeout(() => root.classList.remove("sb-peek"), 1500);
+  root.classList.add("sb-moving");
   (function follow(now){
     if (run !== sidebarAnim) return;
     pillPositioned = false; updateNavPill();
-    if (now - t0 < 520) requestAnimationFrame(follow);
+    if (now - t0 < ms) requestAnimationFrame(follow);
     else { root.classList.remove("sb-moving"); window.dispatchEvent(new Event("resize")); }
   })(t0);
 }
-document.addEventListener("click", (e) => { if (e.target.closest("#sb-edge")) toggleSidebar(); });
+function setSidebarMin(min){
+  try { localStorage.setItem(SIDEBAR_KEY, min ? "min2" : "full"); } catch(e){}
+  applySidebarState();
+}
+function toggleSidebar(){
+  if (isMobileViewport()) return;
+  setSidebarMin(!sidebarIsMin());
+  followSidebarPill(620);
+}
+/* Glisser le bord : la largeur suit le pointeur (avec un effet élastique au-delà des butées),
+   puis le menu s'aimante à la position ouverte ou fermée la plus proche, ou dans le sens du geste. */
+let sbDrag = null;
+function sbRubber(w){
+  if (w > SB_MAX) return SB_MAX + (1 - 1 / ((w - SB_MAX) / 90 + 1)) * 40;
+  if (w < SB_MIN) return SB_MIN - (1 - 1 / ((SB_MIN - w) / 90 + 1)) * 22;
+  return w;
+}
+document.addEventListener("pointerdown", (e) => {
+  const g = e.target.closest && e.target.closest("#sb-grip");
+  if (!g || isMobileViewport() || e.button > 0) return;
+  e.preventDefault();
+  const sb = document.querySelector(".sidebar");
+  sbDrag = { x0: e.clientX, w0: sb.getBoundingClientRect().width, sb, moved: false, hist: [[performance.now(), e.clientX]] };
+  try { g.setPointerCapture(e.pointerId); } catch(err){}
+});
+document.addEventListener("pointermove", (e) => {
+  if (!sbDrag) return;
+  const dx = e.clientX - sbDrag.x0;
+  if (!sbDrag.moved) {
+    if (Math.abs(dx) < 3) return;
+    sbDrag.moved = true;
+    sidebarAnim++;
+    document.documentElement.classList.add("sb-drag");
+  }
+  const w = sbRubber(sbDrag.w0 + dx);
+  sbDrag.w = w;
+  sbDrag.sb.style.width = w + "px";
+  document.documentElement.style.setProperty("--sb-p", Math.max(0, Math.min(1, (w - SB_MIN) / (SB_MAX - SB_MIN))).toFixed(3));
+  sbDrag.hist.push([performance.now(), e.clientX]);
+  if (sbDrag.hist.length > 6) sbDrag.hist.shift();
+  pillPositioned = false; updateNavPill();
+});
+function sbDragEnd(){
+  if (!sbDrag) return;
+  const d = sbDrag; sbDrag = null;
+  const root = document.documentElement;
+  if (!d.moved) { toggleSidebar(); return; }
+  const h = d.hist, a = h[0], z = h[h.length - 1];
+  const v = (z[1] - a[1]) / Math.max(1, z[0] - a[0]);          // px/ms
+  const w = d.w || d.w0;
+  let min;
+  if (v > 0.35) min = false;
+  else if (v < -0.35) min = true;
+  else min = (w - SB_MIN) < (SB_MAX - w);
+  /* on part de la largeur actuelle et on laisse la transition « ressort » aller jusqu'à la cible */
+  root.classList.remove("sb-drag");
+  root.style.removeProperty("--sb-p");
+  setSidebarMin(min);
+  void d.sb.offsetWidth;
+  d.sb.style.width = "";
+  followSidebarPill(650);
+}
+document.addEventListener("pointerup", sbDragEnd);
+document.addEventListener("pointercancel", sbDragEnd);
+document.addEventListener("keydown", (e) => {
+  if (e.target && e.target.id === "sb-grip" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleSidebar(); }
+});
 document.addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "b" && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ""))) { e.preventDefault(); toggleSidebar(); }
 });
