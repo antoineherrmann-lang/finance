@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v5.7.0
+  COCKPIT — v5.8.1
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -176,18 +176,35 @@
   .settings-shortcut{display:none}
 
   /* ===== 5.0 : barre latérale réductible (bureau) + Mello ===== */
-  .sb-toggle{display:flex}
-  .sb-toggle svg{transition:transform .3s ease}
-  .sidebar{transition:width .28s cubic-bezier(.25,.46,.45,.94),padding .28s ease}
+  .sb-edge{display:none}
   @media (min-width:761px){
-    html[data-sb="min"] .sidebar{width:76px;padding:1.5rem .55rem}
-    html[data-sb="min"] .nav-label,html[data-sb="min"] .nav-version,html[data-sb="min"] .brand-text{display:none}
-    html[data-sb="min"] .brand{justify-content:center;margin:0 0 1.4rem 0}
-    html[data-sb="min"] .nav-item{justify-content:center;padding:11px 0;gap:0}
-    html[data-sb="min"] .sb-toggle svg{transform:rotate(180deg)}
-    html[data-sb="min"] .nav-divider{margin:8px 6px}
+    .sidebar{transition:width .46s cubic-bezier(.32,.72,0,1)}
+    .sidebar .nav-item,.sidebar .brand{overflow:hidden;white-space:nowrap}
+    .sidebar .nav-label,.sidebar .brand-text,.sidebar .nav-version{transition:opacity .26s ease,transform .46s cubic-bezier(.32,.72,0,1);transform-origin:left center}
+    .sidebar .nav-divider{transition:margin .46s cubic-bezier(.32,.72,0,1)}
+    html[data-sb="min"] .sidebar{width:76px}
+    html[data-sb="min"] .sidebar .nav-label,html[data-sb="min"] .sidebar .brand-text,html[data-sb="min"] .sidebar .nav-version{opacity:0;transform:translateX(-10px);pointer-events:none}
+    html[data-sb="min"] .sidebar .nav-divider{margin:8px 6px}
+    html[data-sb="min"] .sidebar .nav-version{white-space:nowrap;overflow:hidden}
+    .sidebar{z-index:5}
+    .sb-edge{display:flex;position:absolute;top:31px;right:-14px;width:26px;height:26px;border-radius:50%;border:none;background:var(--card);color:var(--ink-soft);align-items:center;justify-content:center;padding:0;cursor:pointer;z-index:6;
+      box-shadow:0 0 0 0.5px var(--border),0 3px 10px rgba(0,0,0,0.12);
+      opacity:0;transform:translateX(-17px) scale(.3);pointer-events:none;
+      transition:transform .26s cubic-bezier(.55,0,.75,.2),opacity .16s ease .08s,color .15s ease,box-shadow .15s ease}
+    .sb-edge::before{content:"";position:absolute;top:50%;right:50%;width:24px;height:11px;margin-top:-5.5px;border-radius:999px;background:var(--card);z-index:-1;transform-origin:left center;opacity:0;transform:scaleX(0)}
+    .sb-edge svg{width:13px;height:13px;transition:transform .46s cubic-bezier(.32,.72,0,1),opacity .2s ease;opacity:0}
+    .sidebar:hover .sb-edge,.sb-edge:focus-visible,html.sb-moving .sb-edge,html.sb-peek .sb-edge{opacity:1;transform:translateX(0) scale(1);pointer-events:auto;
+      transition:transform .58s cubic-bezier(.3,1.6,.5,1) .05s,opacity .12s ease .05s,color .15s ease,box-shadow .15s ease}
+    .sidebar:hover .sb-edge svg,.sb-edge:focus-visible svg,html.sb-moving .sb-edge svg,html.sb-peek .sb-edge svg{opacity:1;transition:transform .46s cubic-bezier(.32,.72,0,1),opacity .2s ease .22s}
+    .sidebar:hover .sb-edge::before{animation:sbNeck .5s cubic-bezier(.3,.7,.4,1) .05s both}
+    @keyframes sbNeck{0%{opacity:1;transform:scaleX(.15) scaleY(1)}35%{opacity:1;transform:scaleX(1) scaleY(.75)}75%{opacity:1;transform:scaleX(.35) scaleY(.45)}100%{opacity:0;transform:scaleX(0) scaleY(.3)}}
+    .sb-edge:hover{color:var(--brass);box-shadow:0 0 0 1px var(--brass),0 4px 14px rgba(0,0,0,0.16)}
+    .sb-edge:active{scale:.88}
+    html[data-sb="min"] .sb-edge svg{transform:rotate(180deg)}
+    html.sb-moving #nav-pill{transition:none !important}
   }
-  @media (max-width:760px){ .sb-toggle{display:none} }
+  @media (min-width:761px) and (hover:none){ .sb-edge{opacity:.9;transform:none;pointer-events:auto} .sb-edge svg{opacity:1} }
+  @media (prefers-reduced-motion:reduce){ .sidebar,.sidebar .nav-label,.sidebar .brand-text,.sb-edge,.sb-edge svg{transition:none !important} .sb-edge::before{animation:none !important} }
   @media (max-width:430px){
     .nav-item{min-width:54px !important;padding:7px 2px !important;font-size:9.5px !important}
   }
@@ -849,6 +866,7 @@
 <div id="app" style="display:none">
   <nav class="sidebar">
     <div id="nav-pill"></div>
+    <button class="sb-edge" id="sb-edge" type="button" title="Réduire le menu (Ctrl/Cmd + B)" aria-label="Réduire ou agrandir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
     <div class="brand"><img src="./icon-192.png" alt="" style="width:28px;height:28px;border-radius:7px;object-fit:cover;flex-shrink:0"><span class="brand-text">Cockpit</span></div>
     <button class="nav-item" data-view="mello" id="nav-mello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span class="nav-label">Boulot</span></button>
     <div class="nav-divider"></div>
@@ -871,7 +889,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "5.7.0";
+const APP_VERSION = "5.8.1";
 
 async function checkForUpdate(manual){
   try{
@@ -984,7 +1002,9 @@ const CHANGELOG = [
   { version: "5.4.0", date: "2026-12-19", notes: "Nouveau menu : Général, Boulot (ex-Mello), Finance (Comptes et Mois réunis, avec un sélecteur en haut de page), Auto-entreprise (ex-Business) et Projet (ex-Emploi) ; le bouton Réduire disparaît. Boulot : vue Calendrier en plus de la liste, rappels intelligents avec notifications système (récap du matin, veille d'échéance, tâches qui stagnent), icône par projet, filtres statut et projet mieux différenciés, formulaire de tâche réorganisé (Projet en premier, Section devient Importance) et champ d'échéance vide tant qu'aucune date n'est choisie, avec une croix pour l'effacer." },
   { version: "5.5.0", date: "2026-12-19", notes: "Général quitte le menu : il devient l'onglet Résumé de Finance, sur lequel Finance s'ouvre toujours, et ne garde que les statistiques financières. L'app démarre maintenant sur Boulot, premier élément du menu. Sur mobile, le raccourci vers les Réglages est aussi disponible dans Boulot." },
   { version: "5.6.0", date: "2026-12-19", notes: "Boulot : une tâche terminée garde sa date de fin. « Terminé le » se remplit tout seul le jour où tu la valides, s'affiche dans une colonne de la section Terminé et se modifie directement dans le tableau ou dans la fiche de la tâche." },
-  { version: "5.7.0", date: "2026-12-19", notes: "Boulot : une tâche peut maintenant être associée à plusieurs projets. Dans la fiche, les projets sont des étiquettes à cocher (plus un champ pour en créer un nouveau) ; chaque projet s'affiche dans le tableau et le calendrier, et le filtre par projet retrouve la tâche quel que soit le projet coché." }
+  { version: "5.7.0", date: "2026-12-19", notes: "Boulot : une tâche peut maintenant être associée à plusieurs projets. Dans la fiche, les projets sont des étiquettes à cocher (plus un champ pour en créer un nouveau) ; chaque projet s'affiche dans le tableau et le calendrier, et le filtre par projet retrouve la tâche quel que soit le projet coché." },
+  { version: "5.8.0", date: "2026-12-19", notes: "Le menu latéral peut de nouveau se réduire en icônes, avec une animation plus fluide : les icônes ne bougent plus, les libellés s'effacent en douceur et la page s'élargit en même temps. Une petite flèche apparaît au bord du menu au survol ; le raccourci Ctrl/Cmd + B fait la même chose. Le choix est mémorisé sur chaque appareil." },
+  { version: "5.8.1", date: "2026-12-19", notes: "Le bouton qui réduit le menu sort désormais du bord du menu comme une bulle qui se détache, et y rentre quand la souris s'en va. Il ne passe plus sous la page en mode Verre liquide, et il reste visible un instant après un clic au lieu de disparaître sous le curseur." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -2155,16 +2175,39 @@ updateThemeToggleButton();
 let currentView = "mello";
 
 const SIDEBAR_KEY = "finance_sidebar";
-function applySidebarState(){ document.documentElement.removeAttribute("data-sb"); }
-function toggleSidebar(){
-  let min = false;
-  try { min = localStorage.getItem(SIDEBAR_KEY) === "min"; localStorage.setItem(SIDEBAR_KEY, min ? "full" : "min"); } catch(e){}
-  applySidebarState();
-  pillPositioned = false;
-  updateNavPill();
-  setTimeout(() => { pillPositioned = false; updateNavPill(); }, 330);
+function sidebarIsMin(){ try { return localStorage.getItem(SIDEBAR_KEY) === "min2"; } catch(e){ return false; } }
+function applySidebarState(){
+  const min = sidebarIsMin();
+  if (min) document.documentElement.setAttribute("data-sb", "min");
+  else document.documentElement.removeAttribute("data-sb");
+  document.querySelectorAll(".sidebar .nav-item[data-view]").forEach(b => {
+    const l = b.querySelector(".lbl-full") || b.querySelector(".nav-label");
+    b.title = min && l ? l.textContent : "";
+  });
+  const e = document.getElementById("sb-edge");
+  if (e) e.title = (min ? "Agrandir" : "Réduire") + " le menu (Ctrl/Cmd + B)";
 }
-document.addEventListener("click", (e) => { if (e.target.closest("#sb-toggle")) toggleSidebar(); });
+let sidebarAnim = 0;
+function toggleSidebar(){
+  if (isMobileViewport()) return;
+  try { localStorage.setItem(SIDEBAR_KEY, sidebarIsMin() ? "full" : "min2"); } catch(e){}
+  applySidebarState();
+  /* la pastille active suit la largeur image par image pendant toute l'animation, sans à-coup */
+  const root = document.documentElement, t0 = performance.now(), run = ++sidebarAnim;
+  root.classList.add("sb-moving", "sb-peek");
+  clearTimeout(window._sbPeek);
+  window._sbPeek = setTimeout(() => root.classList.remove("sb-peek"), 1500);
+  (function follow(now){
+    if (run !== sidebarAnim) return;
+    pillPositioned = false; updateNavPill();
+    if (now - t0 < 520) requestAnimationFrame(follow);
+    else { root.classList.remove("sb-moving"); window.dispatchEvent(new Event("resize")); }
+  })(t0);
+}
+document.addEventListener("click", (e) => { if (e.target.closest("#sb-edge")) toggleSidebar(); });
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "b" && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ""))) { e.preventDefault(); toggleSidebar(); }
+});
 applySidebarState();
 
 const FINANCE_VIEWS = ["dashboard", "comptes", "mois"];
