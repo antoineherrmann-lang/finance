@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v5.8.1
+  COCKPIT — v5.9.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -410,6 +410,24 @@
   .mt-proj.on{background:var(--brass);color:#fff}
   .mello-table td.c-proj .mello-proj,.cal-item .mello-proj{margin:1px 4px 1px 0}
   .mello-table td.c-proj{min-width:90px}
+  /* ===== 5.9 : mot de passe affiché, flou de confidentialité ===== */
+  .pw-revealed{display:flex;align-items:center;gap:8px;margin-top:3px}
+  .pw-revealed code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;background:var(--paper-alt);border-radius:7px;padding:3px 9px;color:var(--ink);user-select:all;letter-spacing:.02em}
+  .pw-timer{width:16px;height:16px;border-radius:50%;background:conic-gradient(var(--brass) var(--p,100%),var(--border) 0);animation:pwTimer 20s linear forwards;-webkit-mask:radial-gradient(circle,transparent 4px,#000 4.5px);mask:radial-gradient(circle,transparent 4px,#000 4.5px)}
+  @property --p{syntax:"<percentage>";inherits:false;initial-value:100%}
+  @keyframes pwTimer{to{--p:0%}}
+  #privacy-shield{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
+    background:color-mix(in srgb,var(--paper) 38%,transparent);-webkit-backdrop-filter:blur(30px) saturate(1.2);backdrop-filter:blur(30px) saturate(1.2);
+    opacity:0;visibility:hidden;transition:opacity .09s linear,visibility 0s linear .09s}
+  html.privacy #privacy-shield{opacity:1;visibility:visible;transition:opacity .07s linear,visibility 0s}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ #privacy-shield{background:var(--paper)} }
+  html.privacy body{overflow:hidden}
+  #privacy-shield .ps-inner{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink-soft);transform:scale(.96);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+  html.privacy #privacy-shield .ps-inner{transform:none}
+  #privacy-shield .ps-t{font-weight:600;font-size:15px;color:var(--ink)}
+  #privacy-shield .ps-btn{margin-top:4px;border:0.5px solid var(--border);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 18px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+  #privacy-shield .ps-btn:hover{border-color:var(--brass);color:var(--brass)}
+  #privacy-shield .ps-h{font-size:11.5px;color:var(--muted)}
   .sync-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
   .sync-state i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
   .sync-state.err i{background:var(--brick)}
@@ -886,10 +904,11 @@
 
 <div id="toast-container"></div>
 <div id="modal-root"></div>
+<div id="privacy-shield" aria-hidden="true"><div class="ps-inner"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg><div class="ps-t">Contenu masqué</div><button class="ps-btn" data-action="privacy-off">Afficher</button><div class="ps-h">ou Échap × 2</div></div></div>
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "5.8.1";
+const APP_VERSION = "5.9.0";
 
 async function checkForUpdate(manual){
   try{
@@ -1004,7 +1023,8 @@ const CHANGELOG = [
   { version: "5.6.0", date: "2026-12-19", notes: "Boulot : une tâche terminée garde sa date de fin. « Terminé le » se remplit tout seul le jour où tu la valides, s'affiche dans une colonne de la section Terminé et se modifie directement dans le tableau ou dans la fiche de la tâche." },
   { version: "5.7.0", date: "2026-12-19", notes: "Boulot : une tâche peut maintenant être associée à plusieurs projets. Dans la fiche, les projets sont des étiquettes à cocher (plus un champ pour en créer un nouveau) ; chaque projet s'affiche dans le tableau et le calendrier, et le filtre par projet retrouve la tâche quel que soit le projet coché." },
   { version: "5.8.0", date: "2026-12-19", notes: "Le menu latéral peut de nouveau se réduire en icônes, avec une animation plus fluide : les icônes ne bougent plus, les libellés s'effacent en douceur et la page s'élargit en même temps. Une petite flèche apparaît au bord du menu au survol ; le raccourci Ctrl/Cmd + B fait la même chose. Le choix est mémorisé sur chaque appareil." },
-  { version: "5.8.1", date: "2026-12-19", notes: "Le bouton qui réduit le menu sort désormais du bord du menu comme une bulle qui se détache, et y rentre quand la souris s'en va. Il ne passe plus sous la page en mode Verre liquide, et il reste visible un instant après un clic au lieu de disparaître sous le curseur." }
+  { version: "5.8.1", date: "2026-12-19", notes: "Le bouton qui réduit le menu sort désormais du bord du menu comme une bulle qui se détache, et y rentre quand la souris s'en va. Il ne passe plus sous la page en mode Verre liquide, et il reste visible un instant après un clic au lieu de disparaître sous le curseur." },
+  { version: "5.9.0", date: "2026-12-19", notes: "Sécurité : avec Face ID / Touch ID activé, un bouton Afficher dans Réglages > Mot de passe montre ton mot de passe en clair après validation biométrique (masqué de nouveau au bout de 20 s). Confidentialité : appuie deux fois sur Échap (ou Ctrl/Cmd + Maj + U) pour flouter instantanément tout l'écran ; même geste ou bouton Afficher pour revenir." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -1940,6 +1960,94 @@ async function hashPassword(password, salt){
   return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2,"0")).join("");
 }
 
+/* ============ COFFRE LOCAL DU MOT DE PASSE (affichage après Touch ID) ============
+   Le mot de passe n'est connu qu'au moment où il est tapé : on en garde alors une copie chiffrée (AES-256)
+   avec une clé non exportable rangée dans IndexedDB. Jamais synchronisée, jamais exportée. */
+const PW_VAULT_KEY = "finance_pw_vault";
+/* Flou de confidentialité : Échap deux fois de suite (< 0,45 s) ou Ctrl/Cmd + Maj + U */
+function setPrivacy(on){
+  document.documentElement.classList.toggle("privacy", !!on);
+  const sh = document.getElementById("privacy-shield");
+  if (sh) sh.setAttribute("aria-hidden", on ? "false" : "true");
+  if (on) { hidePassword(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+}
+let lastEscAt = 0;
+document.addEventListener("keydown", (e) => {
+  const on = document.documentElement.classList.contains("privacy");
+  if ((e.metaKey || e.ctrlKey) && e.shiftKey && !e.altKey && e.code === "KeyU") { e.preventDefault(); e.stopImmediatePropagation(); setPrivacy(!on); return; }
+  if (e.key === "Escape" && !e.repeat) {
+    const now = performance.now();
+    if (now - lastEscAt < 450) { lastEscAt = 0; e.preventDefault(); e.stopImmediatePropagation(); setPrivacy(!on); return; }
+    lastEscAt = now;
+  }
+  if (on) { e.preventDefault(); e.stopImmediatePropagation(); }   // pendant le flou, le clavier ne touche pas à l'app
+}, true);
+function pwVaultDb(){
+  return new Promise((res, rej) => {
+    const r = indexedDB.open("cockpit-secure", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("keys");
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function pwVaultKey(create){
+  const db = await pwVaultDb();
+  const get = () => new Promise((res, rej) => { const q = db.transaction("keys").objectStore("keys").get("pw"); q.onsuccess = () => res(q.result || null); q.onerror = () => rej(q.error); });
+  let key = await get();
+  if (!key && create) {
+    key = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    await new Promise((res, rej) => { const tx = db.transaction("keys", "readwrite"); tx.objectStore("keys").put(key, "pw"); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+  }
+  db.close();
+  return key;
+}
+async function rememberPassword(pw){
+  try {
+    const key = await pwVaultKey(true);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(pw));
+    localStorage.setItem(PW_VAULT_KEY, JSON.stringify({ iv: bufToBase64(iv), data: bufToBase64(ct) }));
+  } catch(e){ /* navigation privée ou IndexedDB indisponible : l'affichage ne sera pas proposé */ }
+}
+async function readRememberedPassword(){
+  const raw = localStorage.getItem(PW_VAULT_KEY);
+  if (!raw) return null;
+  try {
+    const env = JSON.parse(raw); const key = await pwVaultKey(false); if (!key) return null;
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: base64ToBuf(env.iv) }, key, base64ToBuf(env.data));
+    return new TextDecoder().decode(pt);
+  } catch(e){ return null; }
+}
+function forgetRememberedPassword(){
+  localStorage.removeItem(PW_VAULT_KEY);
+  try { indexedDB.deleteDatabase("cockpit-secure"); } catch(e){}
+}
+let revealedPassword = null, revealTimer = null;
+async function biometricCheck(){
+  const idB64 = getBiometricCredentialId();
+  if (!idB64) return false;
+  try {
+    await navigator.credentials.get({ publicKey: { challenge: randomBytes(32), allowCredentials: [{ id: base64ToBuf(idB64), type: "public-key" }], userVerification: "required", timeout: 60000 } });
+    return true;
+  } catch(e){ return false; }
+}
+async function revealPassword(){
+  if (!localStorage.getItem(PW_VAULT_KEY)) { toast("Tape ton mot de passe une fois au déverrouillage pour pouvoir l'afficher ici.", "error"); return; }
+  if (!(await biometricCheck())) { toast("Vérification Touch ID / Face ID annulée.", "error"); return; }
+  const pw = await readRememberedPassword();
+  if (pw === null) { toast("Mot de passe introuvable sur cet appareil — tape-le une fois au déverrouillage.", "error"); forgetRememberedPassword(); render(); return; }
+  revealedPassword = pw;
+  clearTimeout(revealTimer);
+  revealTimer = setTimeout(hidePassword, 20000);
+  render();
+}
+function hidePassword(){
+  clearTimeout(revealTimer);
+  if (revealedPassword === null) return;
+  revealedPassword = null;
+  if (currentView === "reglages") render();
+}
+
 /* ============ DÉVERROUILLAGE BIOMÉTRIQUE (Face ID / Touch ID via WebAuthn) ============ */
 const BIOMETRIC_KEY = "finance_biometric_credential_id";
 
@@ -2212,6 +2320,7 @@ applySidebarState();
 
 const FINANCE_VIEWS = ["dashboard", "comptes", "mois"];
 function setView(view){
+  if (view !== "reglages") hidePassword();
   if (view === "finance") view = "dashboard";   // Finance s'ouvre toujours sur le Résumé
   currentView = view;
   document.querySelectorAll(".nav-item[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === view || (b.dataset.view === "finance" && FINANCE_VIEWS.indexOf(view) !== -1)));
@@ -2310,6 +2419,7 @@ async function submitOnboarding(){
   const salt = randomSalt();
   const hash = await hashPassword(pass, salt);
   saveJSON(STORAGE_KEYS.auth, { prenom, salt, hash });
+  rememberPassword(pass);
   toast("Bienvenue, " + prenom + " !", "success");
   unlockApp();
 }
@@ -2349,6 +2459,7 @@ async function submitLock(){
   const passInput = document.getElementById("lock-pass");
   const hash = await hashPassword(passInput.value, auth.salt);
   if (hash === auth.hash) {
+    rememberPassword(passInput.value);
     unlockApp();
   } else {
     toast("Mot de passe incorrect.", "error");
@@ -2372,6 +2483,7 @@ function wipeAllDataAndOnboard(){
   localStorage.removeItem(DEMO_BACKUP_KEY);
   localStorage.removeItem(DEMO_FLAG_KEY);
   localStorage.removeItem(BIOMETRIC_KEY);
+  forgetRememberedPassword();
   toast("Données réinitialisées.", "success");
   closeModal();
   renderOnboarding();
@@ -4060,8 +4172,17 @@ function renderReglages(){
 
     '<div class="settings-section-title">Sécurité</div>' +
     '<div class="card"><div class="settings-row">' +
-      '<div><div style="font-weight:500;font-size:14px">Mot de passe</div><div class="desc">Connecté en tant que ' + escapeAttr(auth.prenom || "") + '</div></div>' +
-      '<button class="btn btn-sm" data-action="change-password">Modifier</button>' +
+      '<div><div style="font-weight:500;font-size:14px">Mot de passe</div>' +
+        (revealedPassword !== null ?
+          '<div class="pw-revealed"><code>' + escapeAttr(revealedPassword) + '</code><span class="pw-timer"></span></div>' :
+          '<div class="desc">Connecté en tant que ' + escapeAttr(auth.prenom || "") + (hasBiometricEnabled() ? (localStorage.getItem(PW_VAULT_KEY) ? '' : ' · affichable après ta prochaine saisie du mot de passe') : ' · active Face ID / Touch ID pour pouvoir l\'afficher') + '</div>') +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        (hasBiometricEnabled() ? (revealedPassword !== null ?
+          '<button class="btn btn-sm" data-action="hide-password">Masquer</button>' :
+          '<button class="btn btn-sm" data-action="reveal-password"' + (localStorage.getItem(PW_VAULT_KEY) ? '' : ' disabled style="opacity:.5"') + '><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px;margin-right:5px"><path d="M12 3a5 5 0 0 0-5 5v3"/><path d="M17 11V8a5 5 0 0 0-1.5-3.5"/><path d="M8 15c0-2.2 1.8-4 4-4s4 1.8 4 4v1"/><path d="M12 15v3"/><path d="M5 13v2a7 7 0 0 0 3 5.7"/><path d="M19 13v1a7 7 0 0 1-2 5"/></svg>Afficher') : '') +
+        '<button class="btn btn-sm" data-action="change-password">Modifier</button>' +
+      '</div>' +
     '</div></div>' +
     '<div class="card"><div class="settings-row">' +
       '<div><div style="font-weight:500;font-size:14px">Face ID / Touch ID</div><div class="desc">' + (hasBiometricEnabled() ? "Actif — déverrouille l'app sans taper le mot de passe." : "Déverrouille l'app avec la biométrie de cet appareil, en plus du mot de passe.") + '</div></div>' +
@@ -4069,6 +4190,11 @@ function renderReglages(){
         '<button class="btn btn-sm btn-danger danger" data-action="disable-biometric">Désactiver</button>' :
         '<button class="btn btn-sm" data-action="enable-biometric">Activer</button>'
       ) +
+    '</div></div>' +
+
+    '<div class="card"><div class="settings-row">' +
+      '<div><div style="font-weight:500;font-size:14px">Flou de confidentialité</div><div class="desc">Appuie deux fois sur <b>Échap</b> (ou <b>Ctrl/Cmd + Maj + U</b>) pour flouter tout l\'écran instantanément. Même geste pour revenir.</div></div>' +
+      '<button class="btn btn-sm" data-action="privacy-on">Flouter maintenant</button>' +
     '</div></div>' +
 
     '<div class="settings-section-title">Données</div>' +
@@ -4398,6 +4524,8 @@ async function savePasswordChange(){
   const salt = randomSalt();
   const hash = await hashPassword(next, salt);
   saveJSON(STORAGE_KEYS.auth, { prenom, salt, hash });
+  rememberPassword(next);
+  revealedPassword = null;
   toast("Mot de passe modifié.", "success");
   closeModal();
   render();
@@ -4439,6 +4567,10 @@ document.body.addEventListener("click", (e) => {
   else if (action === "confirm-reset") confirmReset();
   else if (action === "confirm-forgot-password") wipeAllDataAndOnboard();
   else if (action === "change-password") openChangePasswordForm();
+  else if (action === "reveal-password") revealPassword();
+  else if (action === "hide-password") hidePassword();
+  else if (action === "privacy-off") setPrivacy(false);
+  else if (action === "privacy-on") setPrivacy(true);
   else if (action === "enable-biometric") enableBiometricUnlock();
   else if (action === "disable-biometric") disableBiometricUnlock();
   else if (action === "save-password") savePasswordChange();
