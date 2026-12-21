@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.2.0
+  COCKPIT — v6.4.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -544,6 +544,43 @@
   #nt-tip .tip-row .k{color:var(--muted);flex:0 0 38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #nt-tip .tip-row .v{flex:1;min-width:0;overflow-wrap:anywhere}
   #nt-tip .tip-foot{margin-top:7px;font-size:11px;color:var(--muted)}
+  /* ===== 6.3 : catégories Notion + À prévoir ===== */
+  .nt-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+  .nt-leg{display:inline-flex;align-items:center;gap:6px;border:0.5px solid var(--border);background:var(--card);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:500;color:var(--ink);cursor:pointer;transition:opacity .15s ease}
+  .nt-leg .n{color:var(--muted);font-weight:500}
+  .nt-leg.off{opacity:.45;text-decoration:line-through}
+  .nt-leg:hover{border-color:var(--ink-soft)}
+  .nt-cat{appearance:none;-webkit-appearance:none;border:none;border-radius:999px;padding:3px 10px;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;flex-shrink:0}
+  .nt-up{border:0.5px solid var(--border);border-radius:12px;padding:10px 14px;margin:0 0 14px;background:var(--card)}
+  .nt-up-h{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+  .ntu-row{display:grid;grid-template-columns:92px 16px 1fr;gap:6px;align-items:baseline;padding:4px 0;font-size:13.5px;cursor:pointer;border-radius:6px}
+  .ntu-row:hover .ntu-t{color:var(--brass)}
+  .ntu-day{font-size:12px;color:var(--muted);font-weight:600;text-transform:capitalize}
+  .ntu-row.now .ntu-day{color:var(--ink)}
+  .ntu-ic{font-size:11px;text-align:center}
+  .ntu-more{font-size:12px;color:var(--muted);padding-top:4px}
+  #nt-tip .tip-cat{display:flex;align-items:center;gap:7px;margin:0 0 7px 17px;font-size:11.5px;color:var(--muted)}
+  #nt-tip .tip-pill{border-radius:999px;padding:1px 9px;font-weight:600}
+  .ntc-cat{border-top:0.5px solid var(--border);padding-top:10px;margin-top:10px}
+  .ntc-lead{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .ntc-lead select{border:0.5px solid var(--border);border-radius:8px;padding:3px 6px;font:inherit;font-size:12.5px;background:var(--paper-alt);color:var(--ink)}
+  .ntc-kw{width:100%;box-sizing:border-box;border:0.5px solid var(--border);border-radius:9px;padding:7px 10px;font:inherit;font-size:12.5px;line-height:1.4;background:var(--paper-alt);color:var(--ink);resize:vertical;margin-left:0}
+  @media (max-width:760px){ .ntu-row{grid-template-columns:70px 14px 1fr;font-size:13px} .nt-legend .mello-chip{margin-left:0 !important} }
+  /* ===== 6.4 : arrivée d'une nouvelle tâche ===== */
+  tr.is-new{animation:melloNewBg 2.2s ease-out}
+  tr.is-new td{animation:melloNewIn .55s cubic-bezier(.2,1.25,.4,1) both}
+  tr.is-new td:nth-child(2){animation-delay:.04s}
+  tr.is-new td:nth-child(3){animation-delay:.08s}
+  tr.is-new td:nth-child(n+4){animation-delay:.12s}
+  tr.is-new .mello-check{animation:melloNewCheck .6s cubic-bezier(.3,1.6,.5,1) .15s both}
+  tr.is-new td.c-lead{box-shadow:inset 3px 0 0 var(--brass);transition:box-shadow .6s ease}
+  @keyframes melloNewIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+  @keyframes melloNewBg{0%,35%{background:var(--brass-soft)}100%{background:transparent}}
+  @keyframes melloNewCheck{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+  tr.is-new td.c-lead{animation:melloNewIn .55s cubic-bezier(.2,1.25,.4,1) both,melloNewBar 2.2s ease-out forwards}
+  @keyframes melloNewBar{0%,40%{box-shadow:inset 3px 0 0 var(--brass)}100%{box-shadow:inset 3px 0 0 transparent}}
+  @media (max-width:760px){ tr.is-new{animation:melloNewIn .5s cubic-bezier(.2,1.25,.4,1) both,melloNewBg 2.2s ease-out} tr.is-new td{animation:none} }
+  @media (prefers-reduced-motion:reduce){ tr.is-new,tr.is-new td,tr.is-new .mello-check{animation:melloNewBg 1.6s ease-out !important} }
   .sync-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
   .sync-state i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
   .sync-state.err i{background:var(--brick)}
@@ -1024,7 +1061,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.2.0";
+const APP_VERSION = "6.4.0";
 
 async function checkForUpdate(manual){
   try{
@@ -1145,7 +1182,9 @@ const CHANGELOG = [
   { version: "5.9.2", date: "2026-12-19", notes: "Le trait de redimensionnement du menu passe en gris foncé. Le flou de confidentialité s'anime plus en douceur (la page recule légèrement sous le flou) tout en masquant l'écran quasi immédiatement ; il n'affiche plus que l'heure et une petite icône œil barré, qui révèle le bouton Afficher au survol. Le double Échap fonctionne toujours." },
   { version: "6.0.0", date: "2026-12-21", notes: "Calendrier Notion : connecte une base Notion (Réglages > Connexions) et ses événements s'affichent en direct dans le calendrier de Boulot, dans leur propre couleur, en lecture seule. Clic sur un événement pour l'ouvrir dans Notion ; bouton pour masquer ou actualiser. La lecture passe par ton Worker Cloudflare, protégée par une clé d'accès." },
   { version: "6.1.0", date: "2026-12-21", notes: "Boulot se divise en deux onglets, comme Finance : Missions (tes tâches, en liste ou en calendrier, uniquement les tâches) et Offres & newsletters (le calendrier Notion en pleine page, avec recherche et détail du jour). Boulot s'ouvre toujours sur Missions." },
-  { version: "6.2.0", date: "2026-12-21", notes: "Offres & newsletters : trois vues Jour, Mois et Année. En vue Mois, un événement qui dure plusieurs jours forme une seule barre continue (qui se prolonge d'une semaine à l'autre) au lieu de se répéter chaque jour. Au survol, une infobulle montre le détail : dates et heures, durée et toutes les propriétés Notion. La vue Jour place les événements horaires sur une frise ; la vue Année montre les jours chargés, et un clic ouvre le jour ou le mois." }
+  { version: "6.2.0", date: "2026-12-21", notes: "Offres & newsletters : trois vues Jour, Mois et Année. En vue Mois, un événement qui dure plusieurs jours forme une seule barre continue (qui se prolonge d'une semaine à l'autre) au lieu de se répéter chaque jour. Au survol, une infobulle montre le détail : dates et heures, durée et toutes les propriétés Notion. La vue Jour place les événements horaires sur une frise ; la vue Année montre les jours chargés, et un clic ouvre le jour ou le mois." },
+  { version: "6.3.0", date: "2026-12-21", notes: "Offres & newsletters : chaque événement Notion est classé automatiquement en Offre, Décompte ou Newsletter d'après son titre (NL, countdown, promo, soldes…), avec une couleur par catégorie. Tu peux le reclasser d'un clic dans le détail du jour, filtrer par catégorie, et régler couleurs, mots-clés et délais dans « Catégories & rappels ». Nouveau bloc « À prévoir » : rappels intelligents (préparer une NL la veille, installer un décompte 2 jours avant, préparer une offre 3 jours avant, retirer bannières et décomptes le dernier jour), aussi envoyés dans les notifications Boulot." },
+  { version: "6.4.0", date: "2026-12-21", notes: "Missions : une nouvelle tâche s'ajoute désormais tout en haut de son tableau, avec une animation d'arrivée (les autres lignes glissent vers le bas, la nouvelle apparaît en surbrillance). Si sa section était repliée, elle se déplie ; si un filtre la masque, un message le signale." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -3599,9 +3638,40 @@ function saveMelloForm(id){
   vals.termineLe = section === "termine" ? ((fin && fin.value) || melloDayStr(0)) : "";
   const d = getMello();
   if (id) { const t = d.tasks.find(x => x.id === id); if (t) { if (t.section !== "termine" && section === "termine") t.prev = t.section; if (t.statut !== statut) t.depuis = Date.now(); Object.assign(t, vals); } }
-  else d.tasks.push(Object.assign({ id: uid("mt"), created: Date.now(), depuis: Date.now() }, vals));
+  else {
+    const t = Object.assign({ id: uid("mt"), created: Date.now(), depuis: Date.now() }, vals);
+    d.tasks.unshift(t);                    // tout en haut de son tableau
+    if (vals.echeance) melloCalDay = vals.echeance;
+    setMello(d); syncAfterChange(); closeModal();
+    melloAnnounceNew(t);
+    return;
+  }
   if (vals.echeance) melloCalDay = vals.echeance;
   setMello(d); syncAfterChange(); closeModal(); render();
+}
+let melloNewId = null;
+/* Animation d'arrivée : les lignes existantes glissent vers le bas (technique FLIP), la nouvelle entre en surbrillance */
+function melloAnnounceNew(t){
+  const c = melloCollapsed();
+  if (c[t.section]) { c[t.section] = false; saveJSON(MELLO_UI_KEY, c); }
+  const before = {};
+  document.querySelectorAll(".mello-table tbody tr[data-id]").forEach(r => { before[r.dataset.id] = r.getBoundingClientRect().top; });
+  melloNewId = t.id;
+  render();
+  if (!melloMatch(t)) { toast("Tâche ajoutée — elle est masquée par les filtres actifs.", "success"); return; }
+  if (melloMode !== "liste") { toast("Tâche ajoutée.", "success"); return; }
+  const reduced = melloReducedMotion();
+  if (!reduced) document.querySelectorAll(".mello-table tbody tr[data-id]").forEach(r => {
+    const top0 = before[r.dataset.id]; if (top0 == null) return;
+    const dy = top0 - r.getBoundingClientRect().top; if (Math.abs(dy) < 1) return;
+    r.style.transition = "none"; r.style.transform = "translateY(" + dy + "px)";
+    requestAnimationFrame(() => { r.style.transition = "transform .45s cubic-bezier(.2,.9,.25,1)"; r.style.transform = ""; setTimeout(() => { r.style.transition = ""; }, 480); });
+  });
+  const row = document.querySelector('.mello-table tbody tr[data-id="' + t.id + '"]');
+  if (row) {
+    const r = row.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > innerHeight - 90) row.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+  }
 }
 let melloFilter = (function(){ const f = (loadJSON(MELLO_UI_KEY, {}) || {})._filter; return f && Array.isArray(f.statuts) && Array.isArray(f.projets) ? f : { statuts: [], projets: [], late: false }; })();
 let melloQuery = "";
@@ -3680,10 +3750,12 @@ function renderMelloRow(t, cfg){
   const hay = melloHay(t);
   const arrive = melloArrivedId === t.id && done;
   if (arrive) melloArrivedId = null;
+  const isNew = melloNewId === t.id;
+  if (isNew) melloNewId = null;
   const names = cfg.statuts.map(x => x.nom);
   if (names.indexOf(t.statut) === -1) names.unshift(t.statut);
   const sc = melloSafeColor((cfg.statuts.find(x => x.nom === t.statut) || {}).couleur);
-  return '<tr' + (arrive ? ' class="arrive"' : '') + ' data-id="' + t.id + '" data-search="' + hay + '">' +
+  return '<tr' + (arrive ? ' class="arrive"' : isNew ? ' class="is-new"' : '') + ' data-id="' + t.id + '" data-search="' + hay + '">' +
     '<td class="c-lead" style="width:38px;padding-right:0"><button class="mello-check' + (done ? ' done' : '') + '" data-action="mello-toggle-done" data-id="' + t.id + '" title="' + (done ? 'Rouvrir' : 'Marquer comme terminé') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></td>' +
     '<td class="c-title"><span class="mello-title" data-action="mello-edit" data-id="' + t.id + '"' + (done ? ' style="color:var(--muted);text-decoration:line-through"' : '') + '>' + mEsc(t.titre) + '</span></td>' +
     '<td class="c-status"><select class="mello-status" style="' + melloTint(sc) + '" data-id="' + t.id + '">' + names.map(x => '<option' + (x === t.statut ? ' selected' : '') + '>' + mEsc(x) + '</option>').join("") + '</select></td>' +
@@ -3803,11 +3875,18 @@ function melloReminderTick(){
     if (a.late.length) parts.push(a.late.length + " en retard : " + melloNames(a.late));
     if (a.today.length) parts.push("Aujourd'hui : " + melloNames(a.today));
     if (a.stale.length) parts.push("Ça stagne : " + melloNames(a.stale));
+    const nt = ntActions(today, today);
+    nt.slice(0, 4).forEach(x => parts.push(x.text));
+    if (nt.length > 4) parts.push("+ " + (nt.length - 4) + " autres rappels Offres & newsletters");
     if (parts.length && !focused) melloNotify("Boulot · " + (a.late.length + a.today.length ? (a.late.length + a.today.length) + " tâche" + (a.late.length + a.today.length > 1 ? "s" : "") + " à traiter" : "à surveiller"), parts.join("\n"), "cockpit-matin");
   }
   if (r.veille && hm >= "17:00" && sent.soir !== today) {
     sent.soir = today; saveJSON(MELLO_RAPPELS_SENT_KEY, sent);
-    if (a.tomorrow.length && !focused) melloNotify("Boulot · pour demain", melloNames(a.tomorrow), "cockpit-soir");
+    const ntT = ntActions(ntAdd(today, 1), ntAdd(today, 1)).filter(x => x.kind !== "prep");
+    const soir = [];
+    if (a.tomorrow.length) soir.push(melloNames(a.tomorrow));
+    ntT.slice(0, 3).forEach(x => soir.push(x.text));
+    if (soir.length && !focused) melloNotify("Boulot · pour demain", soir.join("\n"), "cockpit-soir");
   }
 }
 setInterval(melloReminderTick, 60000);
@@ -4138,15 +4217,15 @@ function notionByDay(all){
 }
 function notionHay(ev){ return mEsc((ev.title + " " + Object.values(ev.props || {}).join(" ") + " notion").toLowerCase()); }
 function notionChip(ev){
-  const c = notionColor(), t = notionTime(ev);
+  const c = ntColor(ev), t = notionTime(ev);
   return '<span class="cal-chip nt" style="' + melloTint(c) + ';--dot:' + c + '" data-search="' + notionHay(ev) + '" data-action="notion-open" data-url="' + mEsc(ev.url || "") + '" title="' + mEsc((t ? t + " · " : "") + ev.title) + ' — Notion">' + (t ? '<b>' + t + '</b> ' : '') + mEsc(ev.title) + '</span>';
 }
 function notionItem(ev){
-  const c = notionColor(), t = notionTime(ev);
+  const c = ntColor(ev), t = notionTime(ev);
   const props = Object.entries(ev.props || {}).slice(0, 3).map(([k, v]) => '<span class="nt-prop" title="' + mEsc(k) + '">' + mEsc(v.length > 40 ? v.slice(0, 40) + "…" : v) + '</span>').join("");
   return '<div class="cal-item nt-item" data-search="' + notionHay(ev) + '"><span class="nt-dot" style="background:' + c + '"></span>' +
     '<span class="nt-main"><a class="mello-title" data-action="notion-open" data-url="' + mEsc(ev.url || "") + '">' + mEsc(ev.title) + '</a>' + (props ? '<span class="nt-props">' + props + '</span>' : '') + '</span>' +
-    (t ? '<span class="nt-time">' + t + '</span>' : '<span class="nt-time">Journée</span>') + '</div>';
+    ntCatSelect(ev) + (t ? '<span class="nt-time">' + t + '</span>' : '<span class="nt-time">Journée</span>') + '</div>';
 }
 function notionHeaderTools(){
   if (!notionCfg() || isDemoActive()) return '';
@@ -4201,6 +4280,177 @@ function renderNotionCard(){
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" data-action="notion-refresh">Actualiser</button><button class="btn btn-sm" data-action="notion-connect">Modifier</button><button class="btn btn-sm btn-danger danger" data-action="notion-disconnect">Déconnecter</button></div></div></div>';
 }
 
+/* ============ CALENDRIER NOTION : catégories automatiques + rappels intelligents ============
+   Chaque événement est rangé dans Offre, Décompte ou Newsletter d'après les mots de son titre et de ses propriétés
+   (accents et majuscules ignorés). Un classement manuel prime toujours. Tout est réglable et synchronisé. */
+const NT_CATS = [
+  { key: "newsletter", nom: "Newsletter", pluriel: "Newsletters", couleur: "#0A84FF", lead: 1,
+    kw: ["newsletter", "news letter", "nl", "mailing", "emailing", "e-mailing", "email", "e-mail", "mail", "klaviyo", "envoi"] },
+  { key: "decompte", nom: "Décompte", pluriel: "Décomptes", couleur: "#FF375F", lead: 2,
+    kw: ["countdown", "count down", "decompte", "compte a rebours", "compte-a-rebours", "compteur", "minuteur", "timer", "chrono"] },
+  { key: "offre", nom: "Offre", pluriel: "Offres", couleur: "#FF9F0A", lead: 3,
+    kw: ["offre", "promo", "promotion", "soldes", "remise", "reduction", "%", "code", "black friday", "bf", "cyber monday", "french days", "vente privee", "ventes privees", "bon plan", "prix", "offert", "cadeau", "bundle", "pack", "destockage"] }
+];
+const NT_OTHER = { key: "autre", nom: "Autre", pluriel: "Autres", couleur: "#8E8E93" };
+function ntNorm(s){ return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+function ntCatCfg(){
+  const n = getMello().notion || {}, saved = n.cats || {};
+  return NT_CATS.map(c => {
+    const o = saved[c.key] || {};
+    return Object.assign({}, c, {
+      couleur: melloSafeColor(o.couleur) || c.couleur,
+      kw: Array.isArray(o.kw) ? o.kw : c.kw,
+      lead: o.lead == null ? c.lead : Math.max(0, Math.min(14, +o.lead || 0))
+    });
+  });
+}
+function ntOtherColor(){ const n = getMello().notion || {}; return melloSafeColor(n.cats && n.cats.autre && n.cats.autre.couleur) || NT_OTHER.couleur; }
+const ntRxCache = {};
+function ntKwRx(kw){
+  if (ntRxCache[kw]) return ntRxCache[kw];
+  const k = ntNorm(kw).trim(); if (!k) return null;
+  const esc = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "[\\s_-]*");
+  /* les mots courts (NL, BF, mail…) doivent être isolés pour ne pas matcher l'intérieur d'un autre mot */
+  const rx = /^[a-z0-9]{1,4}$/.test(k) ? new RegExp("(^|[^a-z0-9])" + esc + "([^a-z0-9]|$)") : new RegExp(esc);
+  return (ntRxCache[kw] = rx);
+}
+/* Renvoie { key, auto } : catégorie choisie et si elle vient du classement automatique */
+function ntCatOf(ev, cats){
+  const n = getMello().notion || {};
+  const manual = n.overrides && n.overrides[ev.id];
+  if (manual && (manual === "autre" || NT_CATS.some(c => c.key === manual))) return { key: manual, auto: false };
+  cats = cats || ntCatCfg();
+  const title = ntNorm(ev.title);
+  const props = ntNorm(Object.values(ev.props || {}).join(" | "));
+  // 1) le titre d'abord (le plus parlant), dans l'ordre Newsletter > Décompte > Offre
+  for (const c of cats) if (c.kw.some(k => { const r = ntKwRx(k); return r && r.test(title); })) return { key: c.key, auto: true };
+  // 2) puis les propriétés (étiquette, type, canal…)
+  for (const c of cats) if (c.kw.some(k => { const r = ntKwRx(k); return r && r.test(props); })) return { key: c.key, auto: true };
+  return { key: "autre", auto: true };
+}
+function ntCatInfo(key, cats){
+  cats = cats || ntCatCfg();
+  const c = cats.find(x => x.key === key);
+  return c || Object.assign({}, NT_OTHER, { couleur: ntOtherColor() });
+}
+function ntColor(ev){ return ntCatInfo(ntCatOf(ev).key).couleur; }
+function ntHiddenCats(){ const u = melloCollapsed(); return Array.isArray(u._ntHide) ? u._ntHide : []; }
+function ntToggleCat(key){
+  const u = melloCollapsed(); const h = Array.isArray(u._ntHide) ? u._ntHide : [];
+  const i = h.indexOf(key); if (i === -1) h.push(key); else h.splice(i, 1);
+  u._ntHide = h; saveJSON(MELLO_UI_KEY, u); render();
+}
+function ntSetCat(id, key){
+  const d = getMello(); if (!d.notion) return;
+  d.notion.overrides = d.notion.overrides || {};
+  const ev = (notionCache() || {}).events && notionCache().events.find(e => e.id === id);
+  // si on revient au choix automatique, on retire simplement le classement manuel
+  if (key === "auto") delete d.notion.overrides[id];
+  else d.notion.overrides[id] = key;
+  setMello(d); syncAfterChange(); render();
+  if (ev && key !== "auto") toast("« " + ev.title + " » classé en " + ntCatInfo(key).nom + ".", "success");
+}
+function ntCatSelect(ev){
+  const r = ntCatOf(ev), info = ntCatInfo(r.key);
+  const opts = ntCatCfg().concat([Object.assign({}, NT_OTHER)]).map(c => '<option value="' + c.key + '"' + (c.key === r.key ? ' selected' : '') + '>' + c.nom + (c.key === r.key && r.auto ? ' (auto)' : '') + '</option>').join("") +
+    (r.auto ? '' : '<option value="auto">↺ Classement automatique</option>');
+  return '<select class="nt-cat" data-ntcat="' + mEsc(ev.id) + '" style="' + melloTint(info.couleur) + '" title="' + (r.auto ? 'Classé automatiquement — change si besoin' : 'Classé à la main') + '">' + opts + '</select>';
+}
+
+/* ---- rappels : ce qu'il faut préparer, lancer ou retirer ---- */
+function ntRel(iso, ref){
+  const n = ntDiff(ref, iso);
+  if (n === 0) return "aujourd'hui";
+  if (n === 1) return "demain";
+  if (n === -1) return "hier";
+  if (n > 1 && n < 7) return ntIsoToDate(iso).toLocaleDateString("fr-FR", { weekday: "long" });
+  return "le " + ntIsoToDate(iso).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+}
+/* Texte d'un rappel, formulé par rapport au jour « ref » (aujourd'hui, en général) */
+function ntActionText(a, ref){
+  const ev = a.ev, sp = ntSpan(ev), info = ntCatInfo(a.cat);
+  const name = (ntNorm(ev.title).indexOf(ntNorm(info.nom)) !== -1 || (a.cat === "newsletter" && /(^|[^a-z0-9])nl([^a-z0-9]|$)/.test(ntNorm(ev.title))) ? "" : info.nom + " ") + "« " + ev.title + " »";
+  const at = ev.allDay ? "" : " à " + notionTime(ev);
+  if (a.kind === "prep") {
+    if (a.cat === "newsletter") return name + " part " + ntRel(sp.s, ref) + at + " : contenu, visuels et test d'envoi prêts ?";
+    if (a.cat === "decompte") return name + " à installer sur le site, il démarre " + ntRel(sp.s, ref) + ".";
+    return name + " commence " + ntRel(sp.s, ref) + " : bannières, codes et pages prêts ?";
+  }
+  if (a.kind === "start") {
+    if (a.cat === "newsletter") return name + " à envoyer " + ntRel(sp.s, ref) + at + ".";
+    if (a.cat === "decompte") return name + " démarre " + ntRel(sp.s, ref) + " : vérifie qu'il tourne sur le site.";
+    return name + " commence " + ntRel(sp.s, ref) + ".";
+  }
+  if (a.cat === "decompte") return name + " se termine " + ntRel(sp.e, ref) + " : pense à le retirer.";
+  return name + " se termine " + ntRel(sp.e, ref) + " : retirer bannières et codes le soir.";
+}
+function ntActions(fromIso, toIso){
+  if (!notionCfg() || isDemoActive()) return [];
+  const cats = ntCatCfg(), out = [], ref = melloDayStr(0);
+  ((notionCache() || {}).events || []).forEach(ev => {
+    const cat = ntCatOf(ev, cats).key; if (cat === "autre") return;
+    const info = ntCatInfo(cat, cats), sp = ntSpan(ev);
+    const push = (day, kind) => { if (day >= fromIso && day <= toIso) { const a = { day, kind, cat, ev, color: info.couleur }; a.text = ntActionText(a, ref); out.push(a); } };
+    if (info.lead > 0) push(ntAdd(sp.s, -info.lead), "prep");
+    push(sp.s, "start");
+    if (cat !== "newsletter" && sp.e !== sp.s) push(sp.e, "end");
+  });
+  const order = { end: 0, start: 1, prep: 2 };
+  return out.sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : order[a.kind] - order[b.kind]);
+}
+function renderNtUpcoming(){
+  const today = melloDayStr(0), until = ntAdd(today, 3);
+  const acts = ntActions(today, until).filter(a => ntHiddenCats().indexOf(a.cat) === -1);
+  if (!acts.length) return '';
+  const lbl = d => d === today ? "Aujourd'hui" : d === ntAdd(today, 1) ? "Demain" : ntIsoToDate(d).toLocaleDateString("fr-FR", { weekday: "long" });
+  const icon = { prep: "◷", start: "▶", end: "■" };
+  let last = "", html = "";
+  acts.slice(0, 8).forEach(a => {
+    html += '<div class="ntu-row' + (a.day === today ? ' now' : '') + '" data-action="nt-open-day" data-date="' + a.day + '"><span class="ntu-day">' + (a.day !== last ? lbl(a.day) : '') + '</span><span class="ntu-ic" style="color:' + a.color + '">' + icon[a.kind] + '</span><span class="ntu-t">' + mEsc(a.text) + '</span></div>';
+    last = a.day;
+  });
+  return '<div class="nt-up"><div class="nt-up-h">À prévoir</div>' + html + (acts.length > 8 ? '<div class="ntu-more">+ ' + (acts.length - 8) + ' autres rappels dans les 3 jours</div>' : '') + '</div>';
+}
+function renderNtLegend(events){
+  const cats = ntCatCfg(), hide = ntHiddenCats(), count = {};
+  events.forEach(ev => { const k = ntCatOf(ev, cats).key; count[k] = (count[k] || 0) + 1; });
+  const all = cats.concat([Object.assign({}, NT_OTHER, { couleur: ntOtherColor() })]);
+  return '<div class="nt-legend">' + all.filter(c => c.key !== "autre" || count.autre).map(c => '<button class="nt-leg' + (hide.indexOf(c.key) !== -1 ? ' off' : '') + '" data-action="nt-cat-toggle" data-cat="' + c.key + '" title="' + (hide.indexOf(c.key) !== -1 ? 'Afficher' : 'Masquer') + ' les ' + c.pluriel.toLowerCase() + '"><span class="nt-dot" style="background:' + c.couleur + '"></span>' + c.pluriel + ' <span class="n">' + (count[c.key] || 0) + '</span></button>').join("") +
+    '<button class="mello-chip" data-action="nt-cats-open" style="margin-left:auto"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Catégories &amp; rappels</button></div>';
+}
+function ntCatsModalHtml(){
+  const cats = ntCatCfg(), evs = (notionCache() || {}).events || [];
+  let auto = 0, man = 0, other = 0;
+  evs.forEach(ev => { const r = ntCatOf(ev, cats); if (!r.auto) man++; else if (r.key === "autre") other++; else auto++; });
+  const leadLbl = { newsletter: "Rappel de préparation", decompte: "Rappel de mise en place", offre: "Rappel de préparation" };
+  return '<h3>Catégories &amp; rappels</h3>' +
+    '<p class="desc" style="font-size:12.5px;color:var(--ink-soft);margin:-2px 0 10px;line-height:1.5">' + auto + ' événement' + (auto > 1 ? 's' : '') + ' classé' + (auto > 1 ? 's' : '') + ' automatiquement, ' + man + ' à la main' + (other ? ', <b>' + other + ' non reconnu' + (other > 1 ? 's' : '') + '</b> (gris)' : '') + '. Les mots-clés sont cherchés dans le titre puis dans les propriétés, sans tenir compte des accents ni des majuscules.</p>' +
+    cats.map(c => '<div class="ntc-cat"><div class="mc-row"><input type="color" class="mc-color" data-ntc="couleur" data-cat="' + c.key + '" value="' + c.couleur + '"><span class="name" style="font-weight:600">' + c.pluriel + '</span>' +
+      '<label class="ntc-lead">' + leadLbl[c.key] + ' <select data-ntc="lead" data-cat="' + c.key + '">' + [0, 1, 2, 3, 5, 7].map(v => '<option value="' + v + '"' + (v === c.lead ? ' selected' : '') + '>' + (v === 0 ? 'aucun' : 'J-' + v) + '</option>').join("") + '</select></label></div>' +
+      '<textarea class="ntc-kw" data-ntc="kw" data-cat="' + c.key + '" rows="3" spellcheck="false">' + mEsc(c.kw.join(", ")) + '</textarea></div>').join("") +
+    '<div class="mc-row" style="margin-top:6px"><input type="color" class="mc-color" data-ntc="couleur" data-cat="autre" value="' + ntOtherColor() + '"><span class="name">Non reconnus</span></div>' +
+    '<p class="desc" style="font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.45">Les rappels s\'affichent dans « À prévoir » et dans tes notifications Boulot (Missions › Personnaliser › Rappels) : la préparation avant le début, le lancement le jour J, et le retrait le dernier jour des offres et décomptes.</p>' +
+    '<div class="modal-actions" style="justify-content:space-between"><button class="btn btn-sm" data-action="nt-cats-reset">Réinitialiser</button><button class="btn btn-primary primary" onclick="closeModal()">Terminé</button></div>';
+}
+function ntSaveCats(mutate){
+  const d = getMello(); if (!d.notion) return;
+  d.notion.cats = d.notion.cats || {};
+  mutate(d.notion.cats);
+  setMello(d); syncAfterChange();
+  Object.keys(ntRxCache).forEach(k => delete ntRxCache[k]);
+  render();
+}
+function ntCatsChange(el){
+  const cat = el.dataset.cat, kind = el.dataset.ntc;
+  ntSaveCats(cats => {
+    const o = cats[cat] = cats[cat] || {};
+    if (kind === "couleur") o.couleur = el.value;
+    else if (kind === "lead") o.lead = +el.value;
+    else if (kind === "kw") o.kw = el.value.split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+  });
+  const m = document.querySelector("#modal-root .modal"); if (m && kind !== "kw") m.innerHTML = ntCatsModalHtml();
+}
+
 /* ============ BOULOT › OFFRES & NEWSLETTERS (calendrier Notion : Jour / Mois / Année) ============ */
 let ntCalMonth = null, ntCalDay = null, ntQuery = "";
 let ntMode = (function(){ const m = (loadJSON(MELLO_UI_KEY, {}) || {})._ntMode; return ["jour", "mois", "annee"].indexOf(m) !== -1 ? m : "mois"; })();
@@ -4223,10 +4473,10 @@ function ntSpan(ev){
   if (e < s) e = s;
   return { s, e };
 }
-function ntEvents(){
+function ntEvents(all){
   if (!notionCfg() || isDemoActive()) return [];
-  const c = notionCache();
-  return (c && c.events || []).slice();
+  const c = notionCache(), hide = all ? [] : ntHiddenCats(), cats = ntCatCfg();
+  return (c && c.events || []).filter(ev => !hide.length || hide.indexOf(ntCatOf(ev, cats).key) === -1);
 }
 let ntIndex = {};
 function ntFmtRange(ev){
@@ -4253,10 +4503,11 @@ function ntTipEl(){
 }
 function ntShowTip(target){
   const ev = ntIndex[target.dataset.ntid]; if (!ev) return;
-  const t = ntTipEl(), c = notionColor();
+  const t = ntTipEl(), c = ntColor(ev), cr = ntCatOf(ev), ci = ntCatInfo(cr.key);
   const props = Object.entries(ev.props || {}).map(([k, v]) => '<div class="tip-row"><span class="k">' + mEsc(k) + '</span><span class="v">' + mEsc(v) + '</span></div>').join("");
   t.innerHTML = '<div class="tip-head"><span class="nt-dot" style="background:' + c + '"></span><span class="tip-title">' + mEsc(ev.title) + '</span></div>' +
-    '<div class="tip-when">' + mEsc(ntFmtRange(ev)) + '</div>' + (props ? '<div class="tip-props">' + props + '</div>' : '') +
+    '<div class="tip-when">' + mEsc(ntFmtRange(ev)) + '</div>' +
+    '<div class="tip-cat"><span class="tip-pill" style="' + melloTint(c) + '">' + ci.nom + '</span><span>' + (cr.auto ? 'classé automatiquement' : 'classé à la main') + '</span></div>' + (props ? '<div class="tip-props">' + props + '</div>' : '') +
     '<div class="tip-foot">Clic pour ouvrir dans Notion ↗</div>';
   t.classList.add("on");
   const r = target.getBoundingClientRect(), tw = t.offsetWidth, th = t.offsetHeight;
@@ -4274,7 +4525,7 @@ if (window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").m
     ntTipFor = el;
     ntTipTimer = setTimeout(() => { if (ntTipFor === el && document.body.contains(el)) ntShowTip(el); }, 160);
   });
-  window.addEventListener("scroll", ntHideTip, true);
+  window.addEventListener("scroll", () => { const t = document.getElementById("nt-tip"); if (t && t.classList.contains("on")) ntHideTip(); }, true);
   document.addEventListener("pointerdown", ntHideTip, true);
 }
 
@@ -4291,7 +4542,7 @@ function ntOpenMonth(y, m){ ntCalMonth = { y, m }; ntMode = "mois"; const c = me
 
 /* ---- vue Mois : barres continues sur plusieurs jours, réparties en couloirs ---- */
 function ntBar(ev, cls, col, span, lane, label){
-  const c = notionColor(), t = notionTime(ev);
+  const c = ntColor(ev), t = notionTime(ev);
   return '<div class="nt-bar' + cls + '" style="grid-column:' + col + ' / span ' + span + ';grid-row:' + (lane + 2) + ';' + melloTint(c) + ';--c:' + c + '" data-ntid="' + mEsc(ev.id) + '" data-action="notion-open" data-url="' + mEsc(ev.url || "") + '"' + ntSearchAttr(ev) + '>' +
     (label ? (t && !cls.includes("multi") ? '<b>' + t + '</b> ' : '') + mEsc(ev.title) : '&nbsp;') + '</div>';
 }
@@ -4352,27 +4603,28 @@ function renderNtDay(events){
   const colsEnd = [];
   items.forEach(it => { let c = colsEnd.findIndex(e => e <= it.a); if (c === -1) { c = colsEnd.length; colsEnd.push(0); } colsEnd[c] = it.b; it.col = c; });
   items.forEach(it => { it.n = Math.max(1, ...items.filter(o => o.a < it.b && o.b > it.a).map(o => o.col + 1)); });
-  const c = notionColor();
   let hours = "";
   for (let h = h0; h <= h1; h++) hours += '<div class="ntd-hour" style="top:' + (h - h0) * PX + 'px"><span>' + String(h).padStart(2, "0") + ':00</span></div>';
-  const blocks = items.map(it => '<div class="ntd-ev" style="top:' + ((it.a - h0 * 60) / 60 * PX) + 'px;height:' + Math.max(22, (it.b - it.a) / 60 * PX - 2) + 'px;left:calc(56px + (100% - 60px) * ' + (it.col / it.n) + ');width:calc((100% - 60px) / ' + it.n + ' - 3px);' + melloTint(c) + ';--c:' + c + '" data-ntid="' + mEsc(it.ev.id) + '" data-action="notion-open" data-url="' + mEsc(it.ev.url || "") + '"' + ntSearchAttr(it.ev) + '><b>' + notionTime(it.ev) + '</b> ' + mEsc(it.ev.title) + '</div>').join("");
+  const blocks = items.map(it => '<div class="ntd-ev" style="top:' + ((it.a - h0 * 60) / 60 * PX) + 'px;height:' + Math.max(22, (it.b - it.a) / 60 * PX - 2) + 'px;left:calc(56px + (100% - 60px) * ' + (it.col / it.n) + ');width:calc((100% - 60px) / ' + it.n + ' - 3px);' + melloTint(ntColor(it.ev)) + ';--c:' + ntColor(it.ev) + '" data-ntid="' + mEsc(it.ev.id) + '" data-action="notion-open" data-url="' + mEsc(it.ev.url || "") + '"' + ntSearchAttr(it.ev) + '><b>' + notionTime(it.ev) + '</b> ' + mEsc(it.ev.title) + '</div>').join("");
   let now = "";
   if (day === melloDayStr(0)) { const n = new Date(), m = n.getHours() * 60 + n.getMinutes(); if (m >= h0 * 60 && m <= h1 * 60) now = '<div class="ntd-now" style="top:' + ((m - h0 * 60) / 60 * PX) + 'px"></div>'; }
   return '<div class="ntd">' +
     (allDay.length ? '<div class="ntd-allday"><span class="ntd-lbl">Journée</span><div class="ntd-chips">' + allDay.map(ev => {
       const sp = ntSpan(ev), n = ntDiff(sp.s, sp.e) + 1, k = ntDiff(sp.s, day) + 1;
+      const c = ntColor(ev);
       return '<div class="nt-bar multi' + (sp.s < day ? ' cont-l' : '') + (sp.e > day ? ' cont-r' : '') + '" style="' + melloTint(c) + ';--c:' + c + '" data-ntid="' + mEsc(ev.id) + '" data-action="notion-open" data-url="' + mEsc(ev.url || "") + '"' + ntSearchAttr(ev) + '>' + mEsc(ev.title) + (n > 1 ? ' <span class="ntd-k">jour ' + k + '/' + n + '</span>' : '') + '</div>';
     }).join("") + '</div></div>' : '') +
     '<div class="ntd-grid" style="height:' + ((h1 - h0) * PX + 8) + 'px">' + hours + blocks + now + '</div>' +
-    (on.length ? '' : '<div class="cal-foot" style="text-align:center;margin-top:-4px">Rien de prévu ce jour-là.</div>') +
+    (on.length ? '<div class="cal-day" style="margin-top:12px"><h3 style="margin:0 0 6px">Détail</h3>' + on.map(notionItem).join("") + '</div>' : '<div class="cal-foot" style="text-align:center;margin-top:-4px">Rien de prévu ce jour-là.</div>') +
   '</div>';
 }
 
 /* ---- vue Année : 12 mini-mois, intensité selon le nombre d'événements ---- */
 function renderNtYear(events){
-  const today = melloDayStr(0), c = notionColor();
-  const count = {};
-  events.forEach(ev => { const sp = ntSpan(ev); let d = sp.s; for (let k = 0; k < 62 && d <= sp.e; k++) { count[d] = (count[d] || 0) + 1; d = ntAdd(d, 1); } });
+  const today = melloDayStr(0);
+  const count = {}, byCat = {};
+  events.forEach(ev => { const sp = ntSpan(ev), col = ntColor(ev); let d = sp.s; for (let k = 0; k < 62 && d <= sp.e; k++) { count[d] = (count[d] || 0) + 1; const b = byCat[d] = byCat[d] || {}; b[col] = (b[col] || 0) + 1; d = ntAdd(d, 1); } });
+  const domColor = d => { const b = byCat[d] || {}; return Object.keys(b).sort((x, y) => b[y] - b[x])[0] || "#8E8E93"; };
   let html = '<div class="nty">';
   for (let m = 0; m < 12; m++) {
     const startDow = (new Date(ntYear, m, 1).getDay() + 6) % 7, nDays = new Date(ntYear, m + 1, 0).getDate();
@@ -4380,7 +4632,7 @@ function renderNtYear(events){
     for (let i = 0; i < startDow; i++) cells += '<span></span>';
     for (let d = 1; d <= nDays; d++) {
       const iso = melloIso(new Date(ntYear, m, d)), n = count[iso] || 0; total += n ? 1 : 0;
-      const a = n ? Math.min(0.85, 0.22 + n * 0.2) : 0;
+      const a = n ? Math.min(0.85, 0.22 + n * 0.2) : 0, c = n ? domColor(iso) : "";
       cells += '<button class="nty-d' + (iso === today ? ' today' : '') + (n ? ' has' : '') + '" style="' + (n ? 'background:color-mix(in srgb,' + c + ' ' + Math.round(a * 100) + '%,transparent);' + (a > 0.5 ? 'color:#fff;' : '') : '') + '" data-action="nt-open-day" data-date="' + iso + '" title="' + ntIsoToDate(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + (n ? ' · ' + n + ' événement' + (n > 1 ? 's' : '') : '') + '">' + d + '</button>';
     }
     html += '<div class="nty-m"><button class="nty-t" data-action="nt-open-month" data-y="' + ntYear + '" data-m="' + m + '">' + new Date(ntYear, m, 1).toLocaleDateString("fr-FR", { month: "long" }) + (total ? ' <span>' + total + ' j</span>' : '') + '</button>' +
@@ -4399,6 +4651,7 @@ function renderOffres(){
   if (!ntCalMonth) { const t = new Date(); ntCalMonth = { y: t.getFullYear(), m: t.getMonth() }; }
   const events = ntEvents();
   ntIndex = {}; events.forEach(ev => { ntIndex[ev.id] = ev; });
+  const allEvents = ntEvents(true);
   const label = ntMode === "jour" ? ntIsoToDate(ntCalDay || melloDayStr(0)).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
     : ntMode === "annee" ? String(ntYear)
     : new Date(ntCalMonth.y, ntCalMonth.m, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
@@ -4410,6 +4663,7 @@ function renderOffres(){
     '<div class="nt-bar-top"><span class="nt-src"><span class="nt-dot" style="background:' + notionColor() + '"></span>' + mEsc(n.label || c.source || "Notion") + '</span>' +
       '<span class="nt-meta' + (err ? ' err' : '') + '">' + (notionLoading ? 'Actualisation…' : err ? mEsc(err) : at ? (c.count || 0) + ' événement' + ((c.count || 0) > 1 ? 's' : '') + ' · à jour à ' + at : '') + '</span>' +
       '<div class="field nt-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="nt-search" placeholder="Rechercher…" style="padding-left:34px" autocomplete="off"></div></div>' +
+    renderNtUpcoming() + renderNtLegend(allEvents) +
     '<div class="cal-head nt-head"><h2>' + label + '</h2>' +
       '<div class="mello-modes nt-modes">' + [["jour", "Jour"], ["mois", "Mois"], ["annee", "Année"]].map(x => '<button class="' + (ntMode === x[0] ? 'on' : '') + '" data-action="nt-mode" data-mode="' + x[0] + '">' + x[1] + '</button>').join("") + '</div>' +
       '<button class="cal-nav nt-refresh' + (notionLoading ? ' spin' : '') + (err ? ' err' : '') + '" data-action="notion-refresh" title="Actualiser" aria-label="Actualiser"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>' +
@@ -5182,6 +5436,9 @@ document.body.addEventListener("click", (e) => {
   else if (action === "nt-cal-go") ntCalGo(+el.dataset.n);
   else if (action === "nt-cal-day") { ntCalDay = ntCalDay === el.dataset.date ? null : el.dataset.date; render(); }
   else if (action === "nt-mode") setNtMode(el.dataset.mode);
+  else if (action === "nt-cat-toggle") ntToggleCat(el.dataset.cat);
+  else if (action === "nt-cats-open") openModal(ntCatsModalHtml());
+  else if (action === "nt-cats-reset") { ntSaveCats(c => { Object.keys(c).forEach(k => delete c[k]); }); const m = document.querySelector("#modal-root .modal"); if (m) m.innerHTML = ntCatsModalHtml(); }
   else if (action === "nt-open-day") ntOpenDay(el.dataset.date);
   else if (action === "nt-open-month") ntOpenMonth(+el.dataset.y, +el.dataset.m);
   else if (action === "notion-toggle") { const n = getMello().notion; saveNotionCfg({ hidden: !(n && n.hidden) }); render(); }
@@ -5210,6 +5467,10 @@ document.body.addEventListener("change", (e) => {
     renameFlexTable(e.target.dataset.domain, e.target.dataset.table, e.target.value.trim() || "Tableau");
   } else if (e.target.dataset && e.target.dataset.mc) {
     handleMelloCustomizeChange(e.target);
+  } else if (e.target.classList.contains("nt-cat")) {
+    ntSetCat(e.target.dataset.ntcat, e.target.value);
+  } else if (e.target.dataset && e.target.dataset.ntc) {
+    ntCatsChange(e.target);
   } else if (e.target.classList.contains("mello-fin")) {
     updateMelloTask(e.target.dataset.id, { termineLe: e.target.value });
   } else if (e.target.classList.contains("mello-status")) {
