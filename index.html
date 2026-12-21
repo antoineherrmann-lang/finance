@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.5.0
+  COCKPIT — v6.6.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -619,6 +619,73 @@
     .ntd-chips .nt-bar.nt-offer{height:30px;line-height:30px;font-size:13px;padding:0 8px;border-width:3px !important}
     .ntd-chips .nt-bar.nt-offer > *{display:inline}
   }
+  /* ===== 6.6 : Boulot › Résumé et Statistiques ===== */
+  .b-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+  .b-kpi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0.5px solid var(--border);background:var(--card);border-radius:14px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;transition:border-color .15s ease,transform .15s ease}
+  .b-kpi:hover{border-color:var(--ink-soft)}
+  .b-kpi .n{font-size:28px;font-weight:700;letter-spacing:-0.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .b-kpi .l{font-size:12.5px;color:var(--muted)}
+  .b-kpi.warn .n{color:#E08600}
+  .b-kpi.bad .n{color:var(--brick)}
+  .b-kpi.good .n{color:var(--green)}
+  .b-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+  .b-card{border:0.5px solid var(--border);border-radius:14px;padding:12px 16px 14px;background:var(--card);min-width:0;margin-bottom:14px}
+  .b-grid .b-card{margin-bottom:0}
+  .b-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;font-size:14.5px;margin-bottom:8px}
+  .b-link{border:none;background:none;color:var(--brass);font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;padding:0}
+  .b-note{font-size:12px;color:var(--muted);font-weight:500}
+  .b-sub{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px}
+  .b-line{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:0.5px solid var(--border);font-size:13.5px;min-width:0}
+  .b-line:first-of-type{border-top:none}
+  .b-line .b-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+  .b-line .b-t:hover{color:var(--brass)}
+  .b-act{cursor:pointer}
+  .b-act .b-t{white-space:normal}
+  .b-when{font-size:12px;color:var(--muted);white-space:nowrap}
+  .b-when.late{color:var(--brick);font-weight:500}
+  .b-empty{font-size:13px;color:var(--muted);padding:8px 0}
+  .b-more{font-size:12px;color:var(--muted);padding-top:4px}
+  .b-offer{border-radius:12px;padding:10px 12px;margin:2px 0 8px;background:color-mix(in srgb,#FF9F0A 12%,transparent);cursor:pointer}
+  .b-offer-top{display:flex;align-items:center;gap:8px;min-width:0}
+  .b-pill{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:#FF9F0A;color:#fff;border-radius:5px;padding:1px 6px;flex-shrink:0}
+  .b-offer-t{font-weight:600;font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .b-bar{height:6px;border-radius:3px;background:color-mix(in srgb,#FF9F0A 22%,transparent);margin:9px 0 6px;overflow:hidden}
+  .b-bar i{display:block;height:100%;background:#FF9F0A;border-radius:3px}
+  .b-offer-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-soft)}
+  .b-next{font-size:13px;color:var(--ink-soft);padding:2px 0 4px}
+  .b-per{color:var(--muted);font-size:13px;margin:-4px 0 12px}
+  .b-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+  .b-stats.in{margin:4px 0 0}
+  .b-stat{border:0.5px solid var(--border);border-radius:14px;padding:12px 14px;background:var(--card);min-width:0}
+  .b-stats.in .b-stat{background:var(--paper-alt);border-color:transparent}
+  .b-stat .n{font-size:28px;font-weight:700;letter-spacing:-0.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .b-stat .l{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .b-delta{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 6px}
+  .b-delta.up{color:#1B8A3A;background:rgba(48,209,88,0.14)}
+  .b-delta.down{color:var(--brick);background:color-mix(in srgb,var(--brick) 12%,transparent)}
+  .b-delta.neutral{color:var(--ink-soft);background:var(--paper-alt);font-weight:500}
+  .b-chartw{display:flex;gap:8px;margin-top:6px}
+  .b-yax{position:relative;width:22px;height:160px;flex-shrink:0}
+  .b-yax span{position:absolute;right:0;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:14px}
+  .b-plot{flex:1;min-width:0}
+  .b-chart{width:100%;height:160px;display:block}
+  .b-xax{display:flex;margin-top:5px}
+  .b-xax span{flex:1;text-align:center;font-size:11px;color:var(--muted);white-space:nowrap;overflow:visible}
+  .b-grid-l{stroke:var(--border);stroke-width:1;vector-effect:non-scaling-stroke}
+  .b-ax{fill:var(--muted);font-size:11px;font-family:inherit}
+  .b-barr{fill:color-mix(in srgb,var(--brass) 55%,transparent)}
+  .b-barr.hi{fill:var(--brass)}
+  .b-hbars{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+  .b-hrow{display:grid;grid-template-columns:minmax(80px,32%) 1fr 34px;align-items:center;gap:10px;font-size:13px}
+  .b-hl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .b-htrack{height:10px;border-radius:5px;background:var(--paper-alt);overflow:hidden}
+  .b-htrack i{display:block;height:100%;border-radius:5px}
+  .b-hv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-soft);font-weight:600}
+  .b-fact{font-size:13.5px;padding:3px 0;color:var(--ink-soft)}
+  .finance-tabs .segmented{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .finance-tabs .segmented::-webkit-scrollbar{display:none}
+  @media (max-width:900px){ .b-kpis,.b-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .b-grid{grid-template-columns:1fr} }
+  @media (max-width:760px){ .finance-tabs .segmented{flex-wrap:nowrap} .b-xax span:nth-child(even){visibility:hidden} .b-chart,.b-yax{height:130px} .b-xax span{font-size:9.5px} .finance-tabs .segment{white-space:nowrap} }
   .sync-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
   .sync-state i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
   .sync-state.err i{background:var(--brick)}
@@ -1099,7 +1166,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.5.0";
+const APP_VERSION = "6.6.0";
 
 async function checkForUpdate(manual){
   try{
@@ -1223,7 +1290,8 @@ const CHANGELOG = [
   { version: "6.2.0", date: "2026-12-21", notes: "Offres & newsletters : trois vues Jour, Mois et Année. En vue Mois, un événement qui dure plusieurs jours forme une seule barre continue (qui se prolonge d'une semaine à l'autre) au lieu de se répéter chaque jour. Au survol, une infobulle montre le détail : dates et heures, durée et toutes les propriétés Notion. La vue Jour place les événements horaires sur une frise ; la vue Année montre les jours chargés, et un clic ouvre le jour ou le mois." },
   { version: "6.3.0", date: "2026-12-21", notes: "Offres & newsletters : chaque événement Notion est classé automatiquement en Offre, Décompte ou Newsletter d'après son titre (NL, countdown, promo, soldes…), avec une couleur par catégorie. Tu peux le reclasser d'un clic dans le détail du jour, filtrer par catégorie, et régler couleurs, mots-clés et délais dans « Catégories & rappels ». Nouveau bloc « À prévoir » : rappels intelligents (préparer une NL la veille, installer un décompte 2 jours avant, préparer une offre 3 jours avant, retirer bannières et décomptes le dernier jour), aussi envoyés dans les notifications Boulot." },
   { version: "6.4.0", date: "2026-12-21", notes: "Missions : une nouvelle tâche s'ajoute désormais tout en haut de son tableau, avec une animation d'arrivée (les autres lignes glissent vers le bas, la nouvelle apparaît en surbrillance). Si sa section était repliée, elle se déplie ; si un filtre la masque, un message le signale." },
-  { version: "6.5.0", date: "2026-12-21", notes: "Missions : un clic n'importe où dans la case du titre ouvre la tâche (fenêtre renommée « Détails de la tâche ») ; un clic sur le commentaire ou l'échéance permet de les saisir ou modifier directement dans le tableau. Offres & newsletters : les offres ressortent en barres pleines plus hautes, en haut de chaque semaine, avec un repère « Début » et la date de fin, et une teinte qui alterne d'une offre à la suivante pour voir le changement ; newsletters et décomptes passent en barres fines plus discrètes." }
+  { version: "6.5.0", date: "2026-12-21", notes: "Missions : un clic n'importe où dans la case du titre ouvre la tâche (fenêtre renommée « Détails de la tâche ») ; un clic sur le commentaire ou l'échéance permet de les saisir ou modifier directement dans le tableau. Offres & newsletters : les offres ressortent en barres pleines plus hautes, en haut de chaque semaine, avec un repère « Début » et la date de fin, et une teinte qui alterne d'une offre à la suivante pour voir le changement ; newsletters et décomptes passent en barres fines plus discrètes." },
+  { version: "6.6.0", date: "2026-12-21", notes: "Boulot s'ouvre désormais sur un Résumé : chiffres clés, tâches à traiter (en retard, aujourd'hui, cette semaine), offre en cours avec sa progression, prochaine offre, rappels et prochaines newsletters. Nouvel onglet Statistiques : tâches terminées et évolution, délai moyen, échéances respectées, projets les plus travaillés, rythme, offres/newsletters/décomptes pilotés et part des jours avec une offre active, sur 30 jours, 3 mois, 12 mois ou depuis le début, avec un bouton pour copier un bilan texte." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -1291,7 +1359,7 @@ function applyEmploiVisibility(animate){
   if (!animate) {
     item.style.display = hidden ? "none" : "";
     divider.style.display = hidden ? "none" : "";
-    if (hidden && currentView === "emploi") setView("mello");
+    if (hidden && currentView === "emploi") setView("boulot-resume");
     return;
   }
 
@@ -1323,7 +1391,7 @@ function applyEmploiVisibility(animate){
       item.style.display = "none";
       divider.style.display = "none";
       flipSiblings();
-      if (currentView === "emploi") setView("mello");
+      if (currentView === "emploi") setView("boulot-resume");
     }, 160);
   } else {
     item.style.display = "";
@@ -2483,7 +2551,7 @@ document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
 updateThemeToggleButton();
 
 /* ============ NAVIGATION ============ */
-let currentView = "mello";
+let currentView = "boulot-resume";
 
 const SIDEBAR_KEY = "finance_sidebar";
 function sidebarIsMin(){ try { return localStorage.getItem(SIDEBAR_KEY) === "min2"; } catch(e){ return false; } }
@@ -2581,7 +2649,7 @@ document.addEventListener("keydown", (e) => {
 applySidebarState();
 
 const FINANCE_VIEWS = ["dashboard", "comptes", "mois"];
-const BOULOT_VIEWS = ["mello", "offres"];
+const BOULOT_VIEWS = ["boulot-resume", "mello", "offres", "boulot-stats"];
 function setView(view){
   if (view !== "reglages") hidePassword();
   if (view === "finance") view = "dashboard";   // Finance s'ouvre toujours sur le Résumé
@@ -2591,7 +2659,7 @@ function setView(view){
   window.scrollTo(0, 0);
   updateNavPill();
 }
-document.querySelectorAll(".nav-item[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+document.querySelectorAll(".nav-item[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view === "mello" ? "boulot-resume" : b.dataset.view)));   // Boulot s'ouvre toujours sur son Résumé
 
 let pillPositioned = false;
 let lastPillView = null;
@@ -2644,7 +2712,7 @@ function unlockApp(){
     window.scrollTo(0, 0);
     applyEmploiVisibility();
     updateDemoBanner();
-    setView("mello");
+    setView("boulot-resume");
     requestAnimationFrame(() => { app.style.opacity = "1"; });
     checkForUpdate(false);
     syncNow(true);
@@ -2791,8 +2859,10 @@ function render(){
   else if (currentView === "emploi") { view.innerHTML = renderEmploi(); initFlexSearch("emploi"); }
   else if (currentView === "mello") { view.innerHTML = renderMello(); initMelloSearch(); }
   else if (currentView === "offres") { view.innerHTML = renderOffres(); initOffresSearch(); }
+  else if (currentView === "boulot-resume") view.innerHTML = renderBoulotResume();
+  else if (currentView === "boulot-stats") view.innerHTML = renderBoulotStats();
   else if (currentView === "reglages") view.innerHTML = renderReglages();
-  if (BOULOT_VIEWS.indexOf(currentView) !== -1) view.insertAdjacentHTML("afterbegin", '<div class="finance-tabs"><div class="segmented">' + [["mello", "Missions"], ["offres", "Offres & newsletters"]].map(t => '<button class="segment' + (currentView === t[0] ? ' selected' : '') + '" data-action="finance-tab" data-tab="' + t[0] + '">' + t[1] + '</button>').join("") + '</div></div>');
+  if (BOULOT_VIEWS.indexOf(currentView) !== -1) view.insertAdjacentHTML("afterbegin", '<div class="finance-tabs"><div class="segmented">' + [["boulot-resume", "Résumé"], ["mello", "Missions"], ["offres", "<span class=\"lbl-full\">Offres &amp; newsletters</span><span class=\"lbl-short\">Offres</span>"], ["boulot-stats", "<span class=\"lbl-full\">Statistiques</span><span class=\"lbl-short\">Stats</span>"]].map(t => '<button class="segment' + (currentView === t[0] ? ' selected' : '') + '" data-action="finance-tab" data-tab="' + t[0] + '">' + t[1] + '</button>').join("") + '</div></div>');
   if (FINANCE_VIEWS.indexOf(currentView) !== -1) view.insertAdjacentHTML("afterbegin", '<div class="finance-tabs"><div class="segmented">' + [["dashboard", "Résumé"], ["comptes", "Comptes"], ["mois", "Mois"]].map(t => '<button class="segment' + (currentView === t[0] ? ' selected' : '') + '" data-action="finance-tab" data-tab="' + t[0] + '">' + t[1] + '</button>').join("") + '</div></div>');
   attachViewHandlers();
   view.classList.remove("view-enter");
@@ -4256,7 +4326,7 @@ async function notionRefresh(force){
   const c = notionCache();
   if (!force && c && !c.error && Date.now() - c.at < 5 * 60000) return;
   notionLoading = true;
-  if (currentView === "offres") render();
+  if (currentView === "offres" || currentView === "boulot-resume") render();
   try {
     const data = await notionRequest(cfg);
     saveJSON(NOTION_CACHE_KEY, data);
@@ -4268,7 +4338,7 @@ async function notionRefresh(force){
     if (force) toast("Notion — " + e.message, "error");
   } finally {
     notionLoading = false;
-    if (currentView === "offres") render();
+    if (currentView === "offres" || currentView === "boulot-resume") render();
     if (currentView === "reglages") render();
   }
 }
@@ -4798,6 +4868,233 @@ function initOffresSearch(){
   const inp = document.getElementById("nt-search"); if (!inp) return;
   inp.value = ntQuery; applyOffresQuery();
   inp.addEventListener("input", () => { ntQuery = inp.value; applyOffresQuery(); });
+}
+
+/* ============ BOULOT › RÉSUMÉ ============ */
+function bDaysBetween(a, b){ return Math.round((ntIsoToDate(b) - ntIsoToDate(a)) / 86400000); }
+function bTaskDoneDay(t){ return t.termineLe || null; }
+function bOffersNow(){
+  if (!notionCfg() || isDemoActive()) return { cur: [], next: null };
+  const today = melloDayStr(0), cats = ntCatCfg();
+  const offers = ((notionCache() || {}).events || []).filter(ev => ntCatOf(ev, cats).key === "offre").map(ev => Object.assign({ ev }, ntSpan(ev)));
+  const cur = offers.filter(o => o.s <= today && o.e >= today).sort((a, b) => a.e < b.e ? -1 : 1);
+  const next = offers.filter(o => o.s > today).sort((a, b) => a.s < b.s ? -1 : 1)[0] || null;
+  return { cur, next };
+}
+function bTaskLine(t){
+  const late = melloIsLate(t);
+  return '<div class="b-line"><button class="mello-check" data-action="b-done" data-id="' + t.id + '" title="Marquer comme terminé"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>' +
+    '<span class="b-t" data-action="mello-edit" data-id="' + t.id + '">' + mEsc(t.titre) + '</span>' +
+    (t.echeance ? '<span class="b-when' + (late ? ' late' : '') + '">' + (late ? 'en retard · ' : '') + ntIsoToDate(t.echeance).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + '</span>' : '') + '</div>';
+}
+function renderBoulotResume(){
+  const d = getMello(), today = melloDayStr(0), in7 = ntAdd(today, 7), weekAgo = ntAdd(today, -6);
+  const open = d.tasks.filter(t => t.section !== "termine");
+  const late = open.filter(t => t.echeance && t.echeance < today);
+  const todayT = open.filter(t => t.echeance === today);
+  const week = open.filter(t => t.echeance && t.echeance > today && t.echeance <= in7).sort((a, b) => a.echeance < b.echeance ? -1 : 1);
+  const doneWeek = d.tasks.filter(t => t.section === "termine" && bTaskDoneDay(t) && bTaskDoneDay(t) >= weekAgo);
+  const urgent = open.filter(t => t.section === "urgent");
+  const kpi = (n, lbl, cls, act) => '<button class="b-kpi' + (cls ? ' ' + cls : '') + '"' + (act ? ' data-action="' + act + '"' : '') + '><span class="n">' + n + '</span><span class="l">' + lbl + '</span></button>';
+  let html = '<div class="row-between"><h1 class="page-title" style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px">Résumé<button class="btn-ghost btn-sm settings-shortcut" data-action="go-reglages" title="Réglages"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></h1>' +
+    '<div class="header-actions"><button class="btn btn-primary btn-sm primary" data-action="mello-add" data-section="urgent">+ Nouvelle tâche</button></div></div>';
+  html += '<div class="b-kpis">' +
+    kpi(open.length, "tâche" + (open.length > 1 ? "s" : "") + " en cours", "", "b-go-missions") +
+    kpi(urgent.length, "urgente" + (urgent.length > 1 ? "s" : ""), urgent.length ? "warn" : "", "b-go-missions") +
+    kpi(late.length, "en retard", late.length ? "bad" : "", "b-go-missions") +
+    kpi(doneWeek.length, "terminée" + (doneWeek.length > 1 ? "s" : "") + " en 7 jours", doneWeek.length ? "good" : "", "b-go-stats") + '</div>';
+
+  // Colonne gauche : tâches à traiter
+  const focus = late.concat(todayT);
+  let left = '<div class="b-card"><div class="b-h"><span>À traiter</span><button class="b-link" data-action="b-go-missions">Missions →</button></div>' +
+    (focus.length ? focus.map(bTaskLine).join("") : '<div class="b-empty">Rien en retard ni prévu aujourd\'hui. 👌</div>');
+  if (week.length) left += '<div class="b-sub">Cette semaine</div>' + week.slice(0, 6).map(bTaskLine).join("") + (week.length > 6 ? '<div class="b-more">+ ' + (week.length - 6) + ' autres</div>' : '');
+  const noDate = urgent.filter(t => !t.echeance);
+  if (noDate.length) left += '<div class="b-sub">Urgent sans date</div>' + noDate.slice(0, 4).map(bTaskLine).join("") + (noDate.length > 4 ? '<div class="b-more">+ ' + (noDate.length - 4) + ' autres</div>' : '');
+  left += '</div>';
+
+  // Colonne droite : offres & newsletters
+  let right = '<div class="b-card"><div class="b-h"><span>Offres &amp; newsletters</span><button class="b-link" data-action="b-go-offres">Calendrier →</button></div>';
+  if (!notionCfg()) right += '<div class="b-empty">Connecte le calendrier Notion pour voir l\'offre en cours et les prochains envois.<br><button class="btn btn-sm btn-primary primary" style="margin-top:10px" data-action="notion-connect">Connecter Notion</button></div>';
+  else {
+    setTimeout(() => notionRefresh(false), 0);
+    const o = bOffersNow();
+    if (o.cur.length) right += o.cur.slice(0, 2).map(x => {
+      const total = bDaysBetween(x.s, x.e) + 1, done = bDaysBetween(x.s, today) + 1, left2 = bDaysBetween(today, x.e);
+      return '<div class="b-offer" data-ntid="' + mEsc(x.ev.id) + '" data-action="notion-open" data-url="' + mEsc(x.ev.url || "") + '"><div class="b-offer-top"><span class="b-pill">Offre en cours</span><span class="b-offer-t">' + mEsc(x.ev.title) + '</span></div>' +
+        '<div class="b-bar"><i style="width:' + Math.round(done / total * 100) + '%"></i></div>' +
+        '<div class="b-offer-meta"><span>Depuis le ' + ntIsoToDate(x.s).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + '</span><span>' + (left2 === 0 ? '<b>se termine aujourd\'hui</b>' : 'fin dans <b>' + left2 + ' j</b> · ' + ntIsoToDate(x.e).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })) + '</span></div></div>';
+    }).join("");
+    else right += '<div class="b-empty" style="padding:6px 0 10px">Aucune offre en cours aujourd\'hui.</div>';
+    if (o.next) right += '<div class="b-next"><span class="ntu-ic" style="color:' + ntCatInfo("offre").couleur + '">▸</span> Prochaine offre : <b>' + mEsc(o.next.ev.title) + '</b> ' + ntRel(o.next.s, today) + '</div>';
+    const acts = ntActions(today, ntAdd(today, 3));
+    if (acts.length) right += '<div class="b-sub">À prévoir</div>' + acts.slice(0, 5).map(a => '<div class="b-line b-act" data-action="nt-open-day-go" data-date="' + a.day + '"><span class="ntu-ic" style="color:' + a.color + '">' + ({ prep: "◷", start: "▶", end: "■" })[a.kind] + '</span><span class="b-t">' + mEsc(a.text) + '</span></div>').join("") + (acts.length > 5 ? '<div class="b-more">+ ' + (acts.length - 5) + ' autres rappels</div>' : '');
+    const nls = ((notionCache() || {}).events || []).filter(ev => ntCatOf(ev).key === "newsletter" && ntSpan(ev).s >= today && ntSpan(ev).s <= ntAdd(today, 14)).sort((a, b) => a.start < b.start ? -1 : 1);
+    if (nls.length) right += '<div class="b-sub">Prochaines newsletters</div>' + nls.slice(0, 4).map(ev => '<div class="b-line b-act" data-action="notion-open" data-url="' + mEsc(ev.url || "") + '" data-ntid="' + mEsc(ev.id) + '"><span class="nt-dot" style="background:' + ntColor(ev) + '"></span><span class="b-t">' + mEsc(ev.title) + '</span><span class="b-when">' + ntRel(ntSpan(ev).s, today) + '</span></div>').join("");
+  }
+  right += '</div>';
+  ntIndex = {}; ((notionCache() || {}).events || []).forEach(ev => { ntIndex[ev.id] = ev; });
+  return html + '<div class="b-grid">' + left + right + '</div>';
+}
+
+/* ============ BOULOT › STATISTIQUES ============ */
+let bStatsPeriod = (function(){ const p = (loadJSON(MELLO_UI_KEY, {}) || {})._statsP; return ["30", "90", "365", "all"].indexOf(p) !== -1 ? p : "90"; })();
+function bPeriodRange(p){
+  const today = melloDayStr(0);
+  if (p === "all") return { from: "0000-01-01", to: today, prevFrom: null, prevTo: null, days: null };
+  const n = +p, from = ntAdd(today, -(n - 1));
+  return { from, to: today, prevFrom: ntAdd(from, -n), prevTo: ntAdd(from, -1), days: n };
+}
+function bCreatedDay(t){ return t.created ? melloIso(new Date(t.created)) : null; }
+function bSvgBars(data, opt){
+  /* barres en SVG étiré (sans texte, pour ne pas le déformer) + axes en HTML */
+  const W = 600, H = 150, max = Math.max(1, ...data.map(x => x.value));
+  const step = max <= 4 ? 1 : Math.ceil(max / 4);
+  const top = Math.ceil(max / step) * step;
+  const bw = W / data.length;
+  let g = "";
+  for (let v = 0; v <= top; v += step) { const y = H - (v / top) * (H - 6); g += '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" class="b-grid-l"/>'; }
+  g += data.map((x, i) => {
+    const h = (x.value / top) * (H - 6), X = i * bw + bw * 0.16;
+    return '<rect x="' + X + '" y="' + (H - h) + '" width="' + bw * 0.68 + '" height="' + Math.max(h, x.value ? 2 : 0) + '" rx="3" class="b-barr' + (opt && opt.hi === i ? ' hi' : '') + '"><title>' + mEsc(x.tip || (x.label + " : " + x.value)) + '</title></rect>';
+  }).join("");
+  let yl = "";
+  for (let v = 0; v <= top; v += step) yl += '<span style="bottom:calc(' + (v / top * (H - 6) / H * 100) + '% - 7px)">' + v + '</span>';
+  const every = opt && opt.every || 1;
+  return '<div class="b-chartw"><div class="b-yax">' + yl + '</div><div class="b-plot"><svg class="b-chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + mEsc(opt && opt.aria || "Graphique") + '">' + g + '</svg>' +
+    '<div class="b-xax">' + data.map((x, i) => '<span>' + (i % every === 0 ? mEsc(x.label) : '') + '</span>').join("") + '</div></div></div>';
+}
+function bHBars(rows){
+  const max = Math.max(1, ...rows.map(r => r.value));
+  return '<div class="b-hbars">' + rows.map(r => '<div class="b-hrow"><span class="b-hl" title="' + mEsc(r.label) + '">' + (r.icon ? mEsc(r.icon) + ' ' : '') + mEsc(r.label) + '</span><span class="b-htrack"><i style="width:' + Math.max(2, r.value / max * 100) + '%;background:' + (r.color || 'var(--brass)') + '"></i></span><span class="b-hv">' + r.value + (r.suffix || '') + '</span></div>').join("") + '</div>';
+}
+function bStats(){
+  const d = getMello(), cfg = melloConfig(d), R = bPeriodRange(bStatsPeriod);
+  const inR = (day, a, b) => day && day >= a && day <= b;
+  const done = d.tasks.filter(t => t.section === "termine" && inR(bTaskDoneDay(t), R.from, R.to));
+  const donePrev = R.prevFrom ? d.tasks.filter(t => t.section === "termine" && inR(bTaskDoneDay(t), R.prevFrom, R.prevTo)) : null;
+  const created = d.tasks.filter(t => inR(bCreatedDay(t), R.from, R.to));
+  const lead = done.filter(t => t.created).map(t => Math.max(0, bDaysBetween(bCreatedDay(t), bTaskDoneDay(t))));
+  const avgLead = lead.length ? lead.reduce((a, b) => a + b, 0) / lead.length : null;
+  const withDue = done.filter(t => t.echeance);
+  const onTime = withDue.filter(t => bTaskDoneDay(t) <= t.echeance);
+  const open = d.tasks.filter(t => t.section !== "termine");
+  const noDateDone = d.tasks.filter(t => t.section === "termine" && !t.termineLe).length;
+  return { d, cfg, R, done, donePrev, created, avgLead, withDue, onTime, open, noDateDone };
+}
+function bSeries(done, R){
+  /* par semaine (≤ 3 mois) ou par mois (au-delà) */
+  const today = melloDayStr(0);
+  const byMonth = !R.days || R.days > 120;
+  const out = [];
+  if (byMonth) {
+    let first = R.days ? R.from : (done.map(t => t.termineLe).sort()[0] || today);
+    const a = ntIsoToDate(first), b = ntIsoToDate(today);
+    let y = a.getFullYear(), m = a.getMonth();
+    while (y < b.getFullYear() || (y === b.getFullYear() && m <= b.getMonth())) {
+      const key = y + "-" + String(m + 1).padStart(2, "0");
+      const v = done.filter(t => t.termineLe.slice(0, 7) === key).length;
+      out.push({ label: new Date(y, m, 1).toLocaleDateString("fr-FR", { month: "short" }).replace(".", ""), value: v, tip: new Date(y, m, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" }) + " : " + v + " terminée" + (v > 1 ? "s" : "") });
+      m++; if (m > 11) { m = 0; y++; }
+    }
+    return { series: out.slice(-24), unit: "mois" };
+  }
+  const dow = (ntIsoToDate(today).getDay() + 6) % 7, monday = ntAdd(today, -dow);
+  const nW = Math.ceil(R.days / 7);
+  for (let k = nW - 1; k >= 0; k--) {
+    const a = ntAdd(monday, -7 * k), b = ntAdd(a, 6);
+    const v = done.filter(t => t.termineLe >= a && t.termineLe <= b).length;
+    out.push({ label: ntIsoToDate(a).toLocaleDateString("fr-FR", { day: "numeric", month: "numeric" }), value: v, tip: "Semaine du " + ntIsoToDate(a).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + " : " + v + " terminée" + (v > 1 ? "s" : "") });
+  }
+  return { series: out, unit: "semaine" };
+}
+function bNotionStats(R){
+  if (!notionCfg() || isDemoActive()) return null;
+  const cats = ntCatCfg(), evs = (notionCache() || {}).events || [];
+  const from = R.days ? R.from : (notionCache().from || R.from), to = R.to;
+  const inPer = evs.filter(ev => { const sp = ntSpan(ev); return sp.s <= to && sp.e >= from; });
+  const by = { offre: [], newsletter: [], decompte: [], autre: [] };
+  inPer.forEach(ev => by[ntCatOf(ev, cats).key].push(ev));
+  // jours couverts par au moins une offre
+  const covered = new Set();
+  by.offre.forEach(ev => { const sp = ntSpan(ev); let d = sp.s < from ? from : sp.s; const e = sp.e > to ? to : sp.e; for (let k = 0; k < 400 && d <= e; k++) { covered.add(d); d = ntAdd(d, 1); } });
+  const span = Math.max(1, bDaysBetween(from, to) + 1);
+  return { by, coverage: Math.round(covered.size / span * 100), coveredDays: covered.size, span };
+}
+function pctDelta(cur, prev){
+  if (prev == null) return "";
+  if (prev === 0) return cur ? '<span class="b-delta up">nouveau</span>' : '';
+  const p = Math.round((cur - prev) / prev * 100);
+  return '<span class="b-delta ' + (p >= 0 ? 'up' : 'down') + '">' + (p >= 0 ? '+' : '') + p + ' % vs période préc.</span>';
+}
+function renderBoulotStats(){
+  const S = bStats(), R = S.R;
+  const perLbl = { "30": "30 derniers jours", "90": "3 derniers mois", "365": "12 derniers mois", "all": "depuis le début" }[bStatsPeriod];
+  const sel = '<div class="mello-modes">' + [["30", "30 j"], ["90", "3 mois"], ["365", "12 mois"], ["all", "Tout"]].map(x => '<button class="' + (bStatsPeriod === x[0] ? 'on' : '') + '" data-action="b-period" data-p="' + x[0] + '">' + x[1] + '</button>').join("") + '</div>';
+  const rate = S.withDue.length ? Math.round(S.onTime.length / S.withDue.length * 100) : null;
+  const card = (n, l, extra) => '<div class="b-stat"><div class="n">' + n + '</div><div class="l">' + l + '</div>' + (extra || '') + '</div>';
+  let html = '<div class="row-between"><h1 class="page-title" style="margin:0">Statistiques</h1><div class="header-actions">' + sel + '<button class="btn btn-sm" data-action="b-copy-report" title="Copier un bilan texte à coller dans un mail ou un entretien">Copier le bilan</button></div></div>' +
+    '<p class="b-per">' + perLbl + '</p>' +
+    '<div class="b-stats">' +
+      card(S.done.length, "tâche" + (S.done.length > 1 ? "s" : "") + " terminée" + (S.done.length > 1 ? "s" : ""), pctDelta(S.done.length, S.donePrev ? S.donePrev.length : null)) +
+      card(S.created.length, "nouvelle" + (S.created.length > 1 ? "s" : "") + " tâche" + (S.created.length > 1 ? "s" : "") + " prise" + (S.created.length > 1 ? "s" : "") + " en charge") +
+      card(S.avgLead == null ? "—" : (S.avgLead < 1 ? "< 1 j" : S.avgLead.toFixed(1).replace(".", ",") + " j"), "délai moyen de réalisation") +
+      card(rate == null ? "—" : rate + " %", "des échéances respectées", rate == null ? '' : '<span class="b-delta neutral">' + S.onTime.length + ' / ' + S.withDue.length + ' avec échéance</span>') +
+    '</div>';
+  const ser = bSeries(S.done, R);
+  const best = ser.series.reduce((bi, x, i, arr) => x.value > arr[bi].value ? i : bi, 0);
+  html += '<div class="b-card"><div class="b-h"><span>Tâches terminées par ' + ser.unit + '</span>' + (ser.series.length && ser.series[best].value ? '<span class="b-note">Record : ' + ser.series[best].value + ' (' + mEsc(ser.series[best].tip.split(" : ")[0]) + ')</span>' : '') + '</div>' +
+    (S.done.length ? bSvgBars(ser.series, { hi: best, every: ser.series.length > 14 ? 2 : 1, aria: "Tâches terminées par " + ser.unit }) : '<div class="b-empty">Aucune tâche terminée sur la période (la date de fin est enregistrée depuis la version 5.6).</div>') + '</div>';
+  // projets
+  const projCount = {};
+  S.done.forEach(t => { const ps = melloTaskProjets(t); (ps.length ? ps : ["Sans projet"]).forEach(p => { projCount[p] = (projCount[p] || 0) + 1; }); });
+  const projRows = Object.keys(projCount).map(p => ({ label: p, value: projCount[p], color: melloSafeColor(S.cfg.projets[p]) || (p === "Sans projet" ? "var(--border)" : "var(--brass)"), icon: S.cfg.icones[p] })).sort((a, b) => b.value - a.value).slice(0, 8);
+  // jour de la semaine
+  const dows = [0, 0, 0, 0, 0, 0, 0];
+  S.done.forEach(t => { dows[(ntIsoToDate(t.termineLe).getDay() + 6) % 7]++; });
+  const dn = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+  const topDow = dows.indexOf(Math.max(...dows));
+  // charge actuelle
+  const st = {}; S.open.forEach(t => { st[t.statut] = (st[t.statut] || 0) + 1; });
+  const stRows = S.cfg.statuts.filter(x => st[x.nom]).map(x => ({ label: x.nom, value: st[x.nom], color: melloSafeColor(x.couleur) }));
+  html += '<div class="b-grid">' +
+    '<div class="b-card"><div class="b-h"><span>Projets les plus travaillés</span></div>' + (projRows.length ? bHBars(projRows) : '<div class="b-empty">Pas encore de données.</div>') + '</div>' +
+    '<div class="b-card"><div class="b-h"><span>Charge actuelle</span><span class="b-note">' + S.open.length + ' en cours</span></div>' + (stRows.length ? bHBars(stRows) : '<div class="b-empty">Aucune tâche en cours.</div>') +
+      (S.done.length ? '<div class="b-sub">Rythme</div><div class="b-fact">Jour le plus productif : <b>' + dn[topDow] + '</b> (' + dows[topDow] + ' tâche' + (dows[topDow] > 1 ? 's' : '') + ')</div>' : '') +
+      (R.days ? '<div class="b-fact">Moyenne : <b>' + (S.done.length / (R.days / 7)).toFixed(1).replace(".", ",") + '</b> tâche' + (S.done.length / (R.days / 7) >= 2 ? 's' : '') + ' terminée' + (S.done.length / (R.days / 7) >= 2 ? 's' : '') + ' par semaine</div>' : '') +
+    '</div></div>';
+  // Notion
+  const N = bNotionStats(R);
+  if (N) {
+    const ci = k => ntCatInfo(k);
+    html += '<div class="b-card"><div class="b-h"><span>Offres &amp; newsletters pilotées</span><span class="b-note">d\'après le calendrier Notion</span></div><div class="b-stats in">' +
+      card('<span style="color:' + ci("offre").couleur + '">' + N.by.offre.length + '</span>', "offre" + (N.by.offre.length > 1 ? "s" : "") + " lancée" + (N.by.offre.length > 1 ? "s" : "")) +
+      card('<span style="color:' + ci("newsletter").couleur + '">' + N.by.newsletter.length + '</span>', "newsletter" + (N.by.newsletter.length > 1 ? "s" : "") + (R.days && R.days >= 60 ? '<span class="b-delta neutral">≈ ' + (N.by.newsletter.length / (R.days / 30)).toFixed(1).replace(".", ",") + ' / mois</span>' : '')) +
+      card('<span style="color:' + ci("decompte").couleur + '">' + N.by.decompte.length + '</span>', "décompte" + (N.by.decompte.length > 1 ? "s" : "") + " sur le site") +
+      card(N.coverage + " %", "des jours avec une offre active", '<span class="b-delta neutral">' + N.coveredDays + ' j sur ' + N.span + '</span>') +
+    '</div></div>';
+  }
+  if (S.noDateDone) html += '<p class="cal-foot">' + S.noDateDone + ' tâche' + (S.noDateDone > 1 ? 's' : '') + ' terminée' + (S.noDateDone > 1 ? 's' : '') + ' avant la version 5.6 n\'' + (S.noDateDone > 1 ? 'ont' : 'a') + ' pas de date de fin et ne compte' + (S.noDateDone > 1 ? 'nt' : '') + ' pas ici : ajoute-la dans « Terminé le » si tu veux l\'intégrer.</p>';
+  return html;
+}
+function bReportText(){
+  const S = bStats(), N = bNotionStats(S.R);
+  const per = { "30": "les 30 derniers jours", "90": "les 3 derniers mois", "365": "les 12 derniers mois", "all": "l'ensemble de la période suivie" }[bStatsPeriod];
+  const projCount = {};
+  S.done.forEach(t => melloTaskProjets(t).forEach(p => { projCount[p] = (projCount[p] || 0) + 1; }));
+  const topP = Object.keys(projCount).sort((a, b) => projCount[b] - projCount[a]).slice(0, 3);
+  const rate = S.withDue.length ? Math.round(S.onTime.length / S.withDue.length * 100) : null;
+  const L = ["Bilan sur " + per + " :", "• " + S.done.length + " tâche" + (S.done.length > 1 ? "s" : "") + " menée" + (S.done.length > 1 ? "s" : "") + " à bien" + (S.donePrev && S.donePrev.length ? " (" + (S.done.length >= S.donePrev.length ? "+" : "") + Math.round((S.done.length - S.donePrev.length) / S.donePrev.length * 100) + " % par rapport à la période précédente)" : "")];
+  if (S.avgLead != null) L.push("• Délai moyen de réalisation : " + S.avgLead.toFixed(1).replace(".", ",") + " jours");
+  if (rate != null) L.push("• " + rate + " % des échéances respectées");
+  if (topP.length) L.push("• Projets principaux : " + topP.map(p => p + " (" + projCount[p] + ")").join(", "));
+  if (N) L.push("• " + N.by.offre.length + " offre" + (N.by.offre.length > 1 ? "s" : "") + ", " + N.by.newsletter.length + " newsletter" + (N.by.newsletter.length > 1 ? "s" : "") + " et " + N.by.decompte.length + " décompte" + (N.by.decompte.length > 1 ? "s" : "") + " coordonnés — une offre active " + N.coverage + " % des jours");
+  return L.join("\n");
+}
+async function bCopyReport(){
+  const txt = bReportText();
+  try { await navigator.clipboard.writeText(txt); toast("Bilan copié dans le presse-papiers.", "success"); }
+  catch(e){ openModal('<h3>Bilan</h3><textarea style="width:100%;min-height:180px;font:inherit;font-size:13px;border:0.5px solid var(--border);border-radius:10px;padding:10px;box-sizing:border-box" readonly>' + mEsc(txt) + '</textarea><div class="modal-actions"><button class="btn btn-primary primary" onclick="closeModal()">Fermer</button></div>'); }
 }
 
 /* ============ VUE : BUSINESS ============ */
@@ -5538,6 +5835,13 @@ document.body.addEventListener("click", (e) => {
   else if (action === "mello-add") openMelloForm(null, el.dataset.section, el.dataset.date);
   else if (action === "mello-edit") openMelloForm(id);
   else if (action === "mello-inline") melloInlineEdit(el);
+  else if (action === "b-done") { toggleMelloDone(id); toast("Tâche terminée.", "success"); }
+  else if (action === "b-go-missions") setView("mello");
+  else if (action === "b-go-offres") setView("offres");
+  else if (action === "b-go-stats") setView("boulot-stats");
+  else if (action === "nt-open-day-go") { setView("offres"); ntOpenDay(el.dataset.date); }
+  else if (action === "b-period") { bStatsPeriod = el.dataset.p; const c = melloCollapsed(); c._statsP = bStatsPeriod; saveJSON(MELLO_UI_KEY, c); render(); }
+  else if (action === "b-copy-report") bCopyReport();
   else if (action === "mello-save") saveMelloForm(id || "");
   else if (action === "mello-delete") deleteMelloTask(id);
   else if (action === "mello-toggle-done") celebrateMelloDone(id, el);
