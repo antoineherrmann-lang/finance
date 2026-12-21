@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v5.9.2
+  COCKPIT — v6.1.1
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -435,6 +435,37 @@
   #privacy-shield .ps-btn:hover,#privacy-shield .ps-btn:focus-visible{gap:7px;padding:0 16px 0 13px;background:var(--card);color:var(--ink);border-color:var(--ink-soft);outline:none}
   #privacy-shield .ps-btn:hover .ps-lbl,#privacy-shield .ps-btn:focus-visible .ps-lbl{max-width:80px;opacity:1;transition:max-width .32s cubic-bezier(.3,1.2,.5,1),opacity .25s ease .06s}
   @media (prefers-reduced-motion:reduce){ #app,#privacy-shield,#privacy-shield .ps-inner{transition:opacity .08s linear,visibility 0s !important;transform:none !important} }
+  /* ===== 6.0 : calendrier Notion ===== */
+  .cal-chip.nt{border-left:2.5px solid var(--dot)}
+  .cal-chip.nt b{font-weight:600;opacity:.8}
+  .nt-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;display:inline-block}
+  .nt-item .nt-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .nt-item .mello-title{cursor:pointer;color:var(--ink);text-decoration:none}
+  .nt-item .mello-title::after{content:" ↗";color:var(--muted);font-size:12px}
+  .nt-props{display:flex;flex-wrap:wrap;gap:4px}
+  .nt-prop{font-size:11.5px;color:var(--ink-soft);background:var(--paper-alt);border-radius:6px;padding:1px 7px}
+  .nt-time{font-size:12px;color:var(--muted);white-space:nowrap}
+  .nt-logo{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:4px;background:currentColor;font-size:10px;font-weight:800;font-family:Georgia,serif;line-height:1}
+  .nt-toggle .nt-logo{color:var(--ink)}
+  .nt-toggle.on{color:#fff}
+  .nt-toggle.on .nt-logo{color:#fff}
+  .nt-toggle .nt-logo{background:none;border:1.5px solid currentColor}
+  .nt-refresh{display:inline-flex;align-items:center;justify-content:center;color:var(--ink-soft)}
+  .nt-refresh.spin svg{animation:ntSpin .9s linear infinite}
+  .nt-refresh.err{color:var(--brick);border-color:var(--brick)}
+  @keyframes ntSpin{to{transform:rotate(360deg)}}
+  .nt-toggle{max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1;min-width:0}
+  @media (max-width:760px){ .cal-head{flex-wrap:wrap;gap:6px} .cal-head h2{flex-basis:100%} .cal-head .nt-toggle{max-width:none;flex:1 1 0;justify-content:center} .cal-head .mello-chip{padding:5px 10px} }
+  /* ===== 6.1 : Offres & newsletters ===== */
+  .nt-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+  .nt-src{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:14px}
+  .nt-meta{font-size:12.5px;color:var(--muted)}
+  .nt-meta.err{color:var(--brick)}
+  .nt-bar .nt-search{margin:0 0 0 auto;position:relative;flex:0 1 260px;min-width:160px}
+  .nt-empty{text-align:center;padding:2.4rem 1rem}
+  .nt-empty-ic{display:inline-flex;width:48px;height:48px;border-radius:12px;align-items:center;justify-content:center;background:var(--paper-alt);color:var(--ink)}
+  .nt-empty-ic .nt-logo{width:24px;height:24px;font-size:16px;border:2px solid currentColor;background:none;border-radius:6px}
+  @media (max-width:760px){ .nt-bar .nt-search{margin:0;flex:1 1 100%} }
   .sync-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
   .sync-state i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
   .sync-state.err i{background:var(--brick)}
@@ -915,7 +946,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "5.9.2";
+const APP_VERSION = "6.1.1";
 
 async function checkForUpdate(manual){
   try{
@@ -1033,7 +1064,10 @@ const CHANGELOG = [
   { version: "5.8.1", date: "2026-12-19", notes: "Le bouton qui réduit le menu sort désormais du bord du menu comme une bulle qui se détache, et y rentre quand la souris s'en va. Il ne passe plus sous la page en mode Verre liquide, et il reste visible un instant après un clic au lieu de disparaître sous le curseur." },
   { version: "5.9.0", date: "2026-12-19", notes: "Sécurité : avec Face ID / Touch ID activé, un bouton Afficher dans Réglages > Mot de passe montre ton mot de passe en clair après validation biométrique (masqué de nouveau au bout de 20 s). Confidentialité : appuie deux fois sur Échap (ou Ctrl/Cmd + Maj + U) pour flouter instantanément tout l'écran ; même geste ou bouton Afficher pour revenir." },
   { version: "5.9.1", date: "2026-12-19", notes: "Le bouton bulle disparaît. Au survol du bord droit du menu, un trait apparaît : attrape-le et tire pour ouvrir ou refermer le menu à la main. En le lâchant, il se cale tout seul en position ouverte ou fermée selon la plus proche ou le sens du geste, avec un léger rebond. Un simple clic sur le trait, ou Ctrl/Cmd + B, bascule aussi." },
-  { version: "5.9.2", date: "2026-12-19", notes: "Le trait de redimensionnement du menu passe en gris foncé. Le flou de confidentialité s'anime plus en douceur (la page recule légèrement sous le flou) tout en masquant l'écran quasi immédiatement ; il n'affiche plus que l'heure et une petite icône œil barré, qui révèle le bouton Afficher au survol. Le double Échap fonctionne toujours." }
+  { version: "5.9.2", date: "2026-12-19", notes: "Le trait de redimensionnement du menu passe en gris foncé. Le flou de confidentialité s'anime plus en douceur (la page recule légèrement sous le flou) tout en masquant l'écran quasi immédiatement ; il n'affiche plus que l'heure et une petite icône œil barré, qui révèle le bouton Afficher au survol. Le double Échap fonctionne toujours." },
+  { version: "6.0.0", date: "2026-12-21", notes: "Calendrier Notion : connecte une base Notion (Réglages > Connexions) et ses événements s'affichent en direct dans le calendrier de Boulot, dans leur propre couleur, en lecture seule. Clic sur un événement pour l'ouvrir dans Notion ; bouton pour masquer ou actualiser. La lecture passe par ton Worker Cloudflare, protégée par une clé d'accès." },
+  { version: "6.1.0", date: "2026-12-21", notes: "Boulot se divise en deux onglets, comme Finance : Missions (tes tâches, en liste ou en calendrier, uniquement les tâches) et Offres & newsletters (le calendrier Notion en pleine page, avec recherche et détail du jour). Boulot s'ouvre toujours sur Missions." },
+{ version: "6.1.1", date: "2026-12-21", notes: "L'adresse du Worker Cloudflare est de nouveau pré-remplie (synchronisation et calendrier Notion) : plus besoin de la retaper sur un nouvel appareil." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -1609,7 +1643,7 @@ async function pushToGist(cfg){
 /* ---- Synchronisation Cloudflare (v5) : un Worker + KV, aucune clé à gérer ----
    La phrase secrète sert à deriver (PBKDF2) 2 valeurs : la clé de chiffrement AES-256 et l'identifiant du coffre.
    Le serveur ne voit que du texte chiffré rangé sous un identifiant illisible. Stockage séparé de Comet (préfixe « cockpit: »). */
-const DEFAULT_SYNC_URL = "";   // optionnel : URL de ton Worker pré-remplie
+const DEFAULT_SYNC_URL = "https://cockpit-sync.antoine-herrmann.workers.dev";   // optionnel : URL de ton Worker pré-remplie
 async function cfDerive(pass){
   const enc = new TextEncoder();
   const base = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveBits"]);
@@ -1928,7 +1962,7 @@ function confirmEnableDemo(){
 
   closeModal();
   updateDemoBanner(true);
-  toast("Mode demo active.", "success");
+  toast("Mode démo activé.", "success");
   render();
   refreshViewFadeIn();
 }
@@ -1947,7 +1981,7 @@ function disableDemoMode(){
   localStorage.removeItem(DEMO_BACKUP_KEY);
   localStorage.removeItem(DEMO_FLAG_KEY);
   updateDemoBanner(true);
-  toast("Mode demo desactive - tes donnees sont de retour.", "success");
+  toast("Mode démo désactivé — tes données sont de retour.", "success");
   render();
   refreshViewFadeIn();
 }
@@ -2391,11 +2425,12 @@ document.addEventListener("keydown", (e) => {
 applySidebarState();
 
 const FINANCE_VIEWS = ["dashboard", "comptes", "mois"];
+const BOULOT_VIEWS = ["mello", "offres"];
 function setView(view){
   if (view !== "reglages") hidePassword();
   if (view === "finance") view = "dashboard";   // Finance s'ouvre toujours sur le Résumé
   currentView = view;
-  document.querySelectorAll(".nav-item[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === view || (b.dataset.view === "finance" && FINANCE_VIEWS.indexOf(view) !== -1)));
+  document.querySelectorAll(".nav-item[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === view || (b.dataset.view === "finance" && FINANCE_VIEWS.indexOf(view) !== -1) || (b.dataset.view === "mello" && BOULOT_VIEWS.indexOf(view) !== -1)));
   render();
   window.scrollTo(0, 0);
   updateNavPill();
@@ -2599,7 +2634,9 @@ function render(){
   else if (currentView === "business") { view.innerHTML = renderBusiness(); initFlexSearch("business"); }
   else if (currentView === "emploi") { view.innerHTML = renderEmploi(); initFlexSearch("emploi"); }
   else if (currentView === "mello") { view.innerHTML = renderMello(); initMelloSearch(); }
+  else if (currentView === "offres") { view.innerHTML = renderOffres(); initOffresSearch(); }
   else if (currentView === "reglages") view.innerHTML = renderReglages();
+  if (BOULOT_VIEWS.indexOf(currentView) !== -1) view.insertAdjacentHTML("afterbegin", '<div class="finance-tabs"><div class="segmented">' + [["mello", "Missions"], ["offres", "Offres & newsletters"]].map(t => '<button class="segment' + (currentView === t[0] ? ' selected' : '') + '" data-action="finance-tab" data-tab="' + t[0] + '">' + t[1] + '</button>').join("") + '</div></div>');
   if (FINANCE_VIEWS.indexOf(currentView) !== -1) view.insertAdjacentHTML("afterbegin", '<div class="finance-tabs"><div class="segmented">' + [["dashboard", "Résumé"], ["comptes", "Comptes"], ["mois", "Mois"]].map(t => '<button class="segment' + (currentView === t[0] ? ' selected' : '') + '" data-action="finance-tab" data-tab="' + t[0] + '">' + t[1] + '</button>').join("") + '</div></div>');
   attachViewHandlers();
   view.classList.remove("view-enter");
@@ -3771,20 +3808,23 @@ function renderMelloCalendar(d, cfg){
   const total = Math.ceil((startDow + nDays) / 7) * 7;
   const colorOf = t => melloSafeColor((cfg.statuts.find(x => x.nom === t.statut) || {}).couleur);
   const hay = melloHay;
+  const ntDays = {};   // Missions : uniquement les tâches (Notion vit dans « Offres & newsletters »)
   let cells = "";
   for (let i = 0; i < total; i++) {
     const dt = new Date(y, m, i - startDow + 1); const iso = melloIso(dt);
     const list = byDay[iso] || [];
+    const nts = ntDays[iso] || [];
     cells += '<div class="cal-cell' + (dt.getMonth() !== m ? ' out' : '') + (iso === today ? ' today' : '') + (iso === melloCalDay ? ' sel' : '') + '" data-action="mello-cal-day" data-date="' + iso + '"><span class="cal-num">' + dt.getDate() + '</span><div>' +
-      list.slice(0, 3).map(t => { const c = colorOf(t); return '<span class="cal-chip' + (t.section === "termine" ? ' done' : '') + (melloIsLate(t) ? ' late' : '') + '" style="' + melloTint(c) + (c ? ';--dot:' + c : '') + '" data-search="' + hay(t) + '" data-action="mello-edit" data-id="' + t.id + '" title="' + mEsc(t.titre) + '">' + (cfg.icones[melloTaskProjets(t)[0]] ? mEsc(cfg.icones[melloTaskProjets(t)[0]]) + ' ' : '') + mEsc(t.titre) + '</span>'; }).join("") +
-      (list.length > 3 ? '<span class="cal-more">+' + (list.length - 3) + '</span>' : '') + '</div></div>';
+      list.slice(0, Math.max(0, 3 - Math.min(nts.length, 2))).map(t => { const c = colorOf(t); return '<span class="cal-chip' + (t.section === "termine" ? ' done' : '') + (melloIsLate(t) ? ' late' : '') + '" style="' + melloTint(c) + (c ? ';--dot:' + c : '') + '" data-search="' + hay(t) + '" data-action="mello-edit" data-id="' + t.id + '" title="' + mEsc(t.titre) + '">' + (cfg.icones[melloTaskProjets(t)[0]] ? mEsc(cfg.icones[melloTaskProjets(t)[0]]) + ' ' : '') + mEsc(t.titre) + '</span>'; }).join("") + nts.slice(0, Math.min(nts.length, 3 - Math.min(list.length, 3 - Math.min(nts.length, 2)))).map(notionChip).join("") +
+      (list.length + nts.length > 3 ? '<span class="cal-more">+' + (list.length + nts.length - 3) + '</span>' : '') + '</div></div>';
   }
   let dayPanel = "";
   if (melloCalDay) {
     const p = melloCalDay.split("-"); const list = byDay[melloCalDay] || [];
     dayPanel = '<div class="cal-day"><h3>' + new Date(+p[0], +p[1]-1, +p[2]).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + '</h3>' +
       list.map(t => '<div class="cal-item" data-search="' + hay(t) + '"><button class="mello-check' + (t.section === "termine" ? ' done' : '') + '" data-action="mello-cal-toggle" data-id="' + t.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span class="mello-title" data-action="mello-edit" data-id="' + t.id + '"' + (t.section === "termine" ? ' style="color:var(--muted);text-decoration:line-through"' : '') + '>' + mEsc(t.titre) + '</span>' + melloTags(t, cfg) + '<span class="st" style="' + (melloTint(colorOf(t)) || 'background:var(--paper-alt)') + '">' + mEsc(t.statut) + '</span></div>').join("") +
-      (list.length ? '' : '<div class="cal-item" style="color:var(--muted)">Rien de prévu ce jour-là.</div>') +
+      (ntDays[melloCalDay] || []).map(notionItem).join("") +
+      (list.length || (ntDays[melloCalDay] || []).length ? '' : '<div class="cal-item" style="color:var(--muted)">Rien de prévu ce jour-là.</div>') +
       '<button class="mello-add-row" style="padding-left:0" data-action="mello-add" data-section="urgent" data-date="' + melloCalDay + '">+ Nouvelle tâche ce jour</button></div>';
   }
   const undated = shown.filter(t => !t.echeance && t.section !== "termine").length;
@@ -3807,7 +3847,7 @@ function renderMello(){
       '<button class="mello-add-row" data-action="mello-add" data-section="' + sec.key + '">+ Nouvelle tâche</button></div></div></section>';
   }).join("");
   const modes = '<div class="mello-modes"><button class="' + (melloMode === "liste" ? 'on' : '') + '" data-action="mello-mode" data-mode="liste"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Liste</button><button class="' + (melloMode === "cal" ? 'on' : '') + '" data-action="mello-mode" data-mode="cal"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendrier</button></div>';
-  return '<div class="row-between"><h1 class="page-title" style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px">Boulot<button class="btn-ghost btn-sm settings-shortcut" data-action="go-reglages" title="Réglages"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></button></h1>' +
+  return '<div class="row-between"><h1 class="page-title" style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px">Missions<button class="btn-ghost btn-sm settings-shortcut" data-action="go-reglages" title="Réglages"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></button></h1>' +
     '<div class="header-actions"><button class="btn btn-sm" data-action="mello-customize"><svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px;margin-right:5px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Personnaliser</button><button class="btn btn-primary btn-sm primary" data-action="mello-add" data-section="urgent">+ Nouvelle tâche</button></div></div>' +
     renderMelloAttention(d) +
     '<div class="mello-tools">' + (d.tasks.length ? '<div class="field"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="mello-search" placeholder="Rechercher une tâche…" style="padding-left:34px" autocomplete="off"></div>' : '') + modes + '</div>' +
@@ -3953,6 +3993,187 @@ function generateDemoMello(){
     mk("Photos collection", "termine", "Terminé"),
     mk("Page avis", "termine", "Terminé")
   ] };
+}
+
+/* ============ CALENDRIER NOTION (lecture seule, via le Worker Cloudflare) ============ */
+const NOTION_CACHE_KEY = "finance_notion_cache";
+let notionLoading = false;
+function notionCfg(){ const n = getMello().notion; return n && n.url && n.key && n.db ? n : null; }
+function notionCache(){ return loadJSON(NOTION_CACHE_KEY, null); }
+function notionWindow(){
+  const t = new Date();
+  const a = new Date(t.getFullYear(), t.getMonth() - 6, 1), b = new Date(t.getFullYear(), t.getMonth() + 13, 0);
+  return { from: melloIso(a), to: melloIso(b) };
+}
+async function notionRequest(cfg){
+  const w = notionWindow();
+  const u = cfUrlJoin(cfg.url) + "/notion/events?db=" + encodeURIComponent(cfg.db) + "&from=" + w.from + "&to=" + w.to;
+  let res;
+  try { res = await fetch(u, { headers: { "X-Cockpit-Key": cfg.key }, cache: "no-store" }); }
+  catch(e){ throw new Error("Worker injoignable (réseau ou adresse)."); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || ("Erreur " + res.status));
+  return Object.assign({ at: Date.now() }, w, data);
+}
+function cfUrlJoin(u){ return cfCleanUrl(u); }
+async function notionRefresh(force){
+  const cfg = notionCfg();
+  if (!cfg || isDemoActive() || notionLoading) return;
+  const c = notionCache();
+  if (!force && c && !c.error && Date.now() - c.at < 5 * 60000) return;
+  notionLoading = true;
+  if (currentView === "offres") render();
+  try {
+    const data = await notionRequest(cfg);
+    saveJSON(NOTION_CACHE_KEY, data);
+    if (force) toast(data.count + " événement" + (data.count > 1 ? "s" : "") + " Notion à jour.", "success");
+  } catch(e){
+    const old = notionCache() || { events: [] };
+    old.error = e.message; old.at = Date.now();
+    saveJSON(NOTION_CACHE_KEY, old);
+    if (force) toast("Notion — " + e.message, "error");
+  } finally {
+    notionLoading = false;
+    if (currentView === "offres") render();
+    if (currentView === "reglages") render();
+  }
+}
+function notionShown(){ const n = getMello().notion; return !!notionCfg() && !(n && n.hidden) && !isDemoActive(); }
+function notionColor(){ const n = getMello().notion; return melloSafeColor(n && n.color) || "#7B61FF"; }
+function notionTime(ev){ return ev.allDay ? "" : new Date(ev.start).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
+function notionByDay(all){
+  const out = {};
+  if (all ? !(notionCfg() && !isDemoActive()) : !notionShown()) return out;
+  const c = notionCache();
+  (c && c.events || []).forEach(ev => {
+    const s = ev.allDay ? ev.start : melloIso(new Date(ev.start));
+    let e = ev.end ? (ev.allDay ? ev.end : melloIso(new Date(ev.end))) : s;
+    if (e < s) e = s;
+    const p = s.split("-"); const d = new Date(+p[0], +p[1] - 1, +p[2]);
+    for (let k = 0; k < 62; k++) {
+      const iso = melloIso(d);
+      if (iso > e) break;
+      (out[iso] = out[iso] || []).push(ev);
+      d.setDate(d.getDate() + 1);
+    }
+  });
+  return out;
+}
+function notionHay(ev){ return mEsc((ev.title + " " + Object.values(ev.props || {}).join(" ") + " notion").toLowerCase()); }
+function notionChip(ev){
+  const c = notionColor(), t = notionTime(ev);
+  return '<span class="cal-chip nt" style="' + melloTint(c) + ';--dot:' + c + '" data-search="' + notionHay(ev) + '" data-action="notion-open" data-url="' + mEsc(ev.url || "") + '" title="' + mEsc((t ? t + " · " : "") + ev.title) + ' — Notion">' + (t ? '<b>' + t + '</b> ' : '') + mEsc(ev.title) + '</span>';
+}
+function notionItem(ev){
+  const c = notionColor(), t = notionTime(ev);
+  const props = Object.entries(ev.props || {}).slice(0, 3).map(([k, v]) => '<span class="nt-prop" title="' + mEsc(k) + '">' + mEsc(v.length > 40 ? v.slice(0, 40) + "…" : v) + '</span>').join("");
+  return '<div class="cal-item nt-item" data-search="' + notionHay(ev) + '"><span class="nt-dot" style="background:' + c + '"></span>' +
+    '<span class="nt-main"><a class="mello-title" data-action="notion-open" data-url="' + mEsc(ev.url || "") + '">' + mEsc(ev.title) + '</a>' + (props ? '<span class="nt-props">' + props + '</span>' : '') + '</span>' +
+    (t ? '<span class="nt-time">' + t + '</span>' : '<span class="nt-time">Journée</span>') + '</div>';
+}
+function notionHeaderTools(){
+  if (!notionCfg() || isDemoActive()) return '';
+  const n = getMello().notion, c = notionCache(), err = c && c.error;
+  return '<button class="mello-chip nt-toggle' + (n.hidden ? '' : ' on') + '" data-action="notion-toggle" title="' + (n.hidden ? 'Afficher' : 'Masquer') + ' le calendrier Notion"' + (n.hidden ? '' : ' style="background:' + notionColor() + ';border-color:transparent"') + '>' +
+      '<span class="nt-logo">N</span>' + mEsc(n.label || (c && c.source) || "Notion") + '</button>' +
+    '<button class="cal-nav nt-refresh' + (notionLoading ? ' spin' : '') + (err ? ' err' : '') + '" data-action="notion-refresh" title="' + (err ? mEsc("Erreur : " + err) : "Actualiser Notion" + (c && c.at ? " · mis à jour à " + new Date(c.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "")) + '" aria-label="Actualiser Notion"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>';
+}
+function saveNotionCfg(patch){
+  const d = getMello();
+  d.notion = patch === null ? null : Object.assign({}, d.notion || {}, patch);
+  if (!d.notion) delete d.notion;
+  setMello(d); syncAfterChange();
+}
+function openNotionForm(){
+  const n = getMello().notion || {};
+  const sc = getSyncConfig();
+  const url = n.url || (sc && sc.kind === "cf" ? sc.url : DEFAULT_SYNC_URL) || "";
+  openModal(
+    '<h3>Calendrier Notion</h3>' +
+    '<div class="field"><label>Adresse du Worker Cloudflare</label><input type="url" id="nt-url" value="' + mEsc(url) + '" placeholder="https://ton-worker.ton-compte.workers.dev" autocapitalize="off" autocorrect="off" spellcheck="false"></div>' +
+    '<div class="field"><label>Clé d\'accès (la valeur de COCKPIT_KEY)</label><input type="password" id="nt-key" value="' + mEsc(n.key || "") + '" autocapitalize="off" autocorrect="off" spellcheck="false"></div>' +
+    '<div class="field"><label>Lien de la base Notion</label><input type="url" id="nt-db" value="' + mEsc(n.db || "") + '" placeholder="https://www.notion.so/…" autocapitalize="off" autocorrect="off" spellcheck="false"></div>' +
+    '<div class="field-row"><div class="field"><label>Nom affiché (facultatif)</label><input type="text" id="nt-label" value="' + mEsc(n.label || "") + '" placeholder="Nom de la base" maxlength="24"></div>' +
+    '<div class="field" style="max-width:110px"><label>Couleur</label><input type="color" id="nt-color" class="mc-color" style="width:44px;height:36px;border-radius:10px" value="' + (melloSafeColor(n.color) || "#7B61FF") + '"></div></div>' +
+    '<p style="font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 .6rem">Lecture seule. Le lien s\'obtient sur le bloc calendrier : ••• › Ouvrir en pleine page, puis copier le lien. Ces réglages voyagent avec ta synchro chiffrée.</p>' +
+    '<div class="modal-actions"><button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary primary" data-action="notion-save">Tester et enregistrer</button></div>'
+  );
+}
+async function submitNotionForm(){
+  const cfg = { url: cfCleanUrl(document.getElementById("nt-url").value), key: document.getElementById("nt-key").value.trim(), db: document.getElementById("nt-db").value.trim(), label: document.getElementById("nt-label").value.trim(), color: document.getElementById("nt-color").value };
+  if (!cfg.url || !cfg.key || !cfg.db) { toast("Remplis l'adresse du Worker, la clé et le lien de la base.", "error"); return; }
+  const btn = document.querySelector('[data-action="notion-save"]'); if (btn) { btn.disabled = true; btn.textContent = "Test en cours…"; }
+  try {
+    const data = await notionRequest(cfg);
+    saveJSON(NOTION_CACHE_KEY, data);
+    saveNotionCfg(Object.assign(cfg, { hidden: false }));
+    closeModal();
+    toast("Connecté à « " + (data.source || "Notion") + " » — " + data.count + " événement" + (data.count > 1 ? "s" : "") + ".", "success");
+    render();
+  } catch(e){
+    toast("Connexion impossible — " + e.message, "error");
+    if (btn) { btn.disabled = false; btn.textContent = "Tester et enregistrer"; }
+  }
+}
+function renderNotionCard(){
+  const cfg = notionCfg(), c = notionCache();
+  if (!cfg) return '<div class="card"><div class="settings-row"><div><div style="font-weight:500;font-size:14px">Calendrier Notion</div><div class="desc">Affiche les événements d\'une base Notion dans le calendrier de Boulot, en lecture seule.</div></div>' +
+    '<button class="btn btn-sm btn-primary primary" data-action="notion-connect">Connecter</button></div></div>';
+  const st = c && c.error ? '<span style="color:var(--brick)">' + mEsc(c.error) + '</span>' : (c ? (c.count || 0) + ' événement' + ((c.count || 0) > 1 ? 's' : '') + ' · mis à jour ' + new Date(c.at).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : 'Pas encore chargé');
+  return '<div class="card"><div class="settings-row"><div><div style="font-weight:500;font-size:14px;display:flex;align-items:center;gap:7px"><span class="nt-dot" style="background:' + notionColor() + '"></span>Calendrier Notion · ' + mEsc(cfg.label || (c && c.source) || "Notion") + '</div><div class="desc">' + st + '</div></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" data-action="notion-refresh">Actualiser</button><button class="btn btn-sm" data-action="notion-connect">Modifier</button><button class="btn btn-sm btn-danger danger" data-action="notion-disconnect">Déconnecter</button></div></div></div>';
+}
+
+/* ============ BOULOT › OFFRES & NEWSLETTERS (calendrier Notion) ============ */
+let ntCalMonth = null, ntCalDay = null, ntQuery = "";
+function notionDaysAll(){ return notionByDay(true); }   // ici le calendrier Notion est toujours affiché
+function ntCalGo(k){
+  if (k === 0) { const t = new Date(); ntCalMonth = { y: t.getFullYear(), m: t.getMonth() }; ntCalDay = melloIso(t); }
+  else { const dt = new Date(ntCalMonth.y, ntCalMonth.m + k, 1); ntCalMonth = { y: dt.getFullYear(), m: dt.getMonth() }; }
+  render();
+}
+function renderOffres(){
+  const head = '<div class="row-between"><h1 class="page-title" style="margin:0">Offres &amp; newsletters</h1></div>';
+  if (isDemoActive()) return head + '<div class="empty-state"><p>Le calendrier Notion est masqué en mode démo.</p></div>';
+  if (!notionCfg()) return head + '<div class="empty-state nt-empty"><div class="nt-empty-ic"><span class="nt-logo">N</span></div><h3 style="margin:.4rem 0 .3rem">Calendrier Notion</h3><p style="color:var(--ink-soft);max-width:420px;margin:0 auto 1rem;line-height:1.5">Connecte la base Notion des offres et newsletters pour voir ses événements ici, mis à jour automatiquement.</p><button class="btn btn-primary primary" data-action="notion-connect">Connecter le calendrier Notion</button></div>';
+  setTimeout(() => notionRefresh(false), 0);
+  const c = notionCache() || {}, n = getMello().notion;
+  const today = melloDayStr(0);
+  if (!ntCalMonth) { const t = new Date(); ntCalMonth = { y: t.getFullYear(), m: t.getMonth() }; }
+  const y = ntCalMonth.y, m = ntCalMonth.m;
+  const days = notionDaysAll();
+  const startDow = (new Date(y, m, 1).getDay() + 6) % 7, nDays = new Date(y, m + 1, 0).getDate(), total = Math.ceil((startDow + nDays) / 7) * 7;
+  let cells = "";
+  for (let i = 0; i < total; i++) {
+    const dt = new Date(y, m, i - startDow + 1), iso = melloIso(dt), list = days[iso] || [];
+    cells += '<div class="cal-cell' + (dt.getMonth() !== m ? ' out' : '') + (iso === today ? ' today' : '') + (iso === ntCalDay ? ' sel' : '') + '" data-action="nt-cal-day" data-date="' + iso + '"><span class="cal-num">' + dt.getDate() + '</span><div>' +
+      list.slice(0, 3).map(notionChip).join("") + (list.length > 3 ? '<span class="cal-more">+' + (list.length - 3) + '</span>' : '') + '</div></div>';
+  }
+  let panel = "";
+  if (ntCalDay) {
+    const p = ntCalDay.split("-"), list = days[ntCalDay] || [];
+    panel = '<div class="cal-day"><h3>' + new Date(+p[0], +p[1]-1, +p[2]).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + '</h3>' +
+      (list.length ? list.map(notionItem).join("") : '<div class="cal-item" style="color:var(--muted)">Rien de prévu ce jour-là.</div>') + '</div>';
+  }
+  const err = c.error, at = c.at ? new Date(c.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : null;
+  return head +
+    '<div class="nt-bar"><span class="nt-src"><span class="nt-dot" style="background:' + notionColor() + '"></span>' + mEsc(n.label || c.source || "Notion") + '</span>' +
+      '<span class="nt-meta' + (err ? ' err' : '') + '">' + (notionLoading ? 'Actualisation…' : err ? mEsc(err) : at ? (c.count || 0) + ' événement' + ((c.count || 0) > 1 ? 's' : '') + ' · à jour à ' + at : '') + '</span>' +
+      '<div class="field nt-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="nt-search" placeholder="Rechercher…" style="padding-left:34px" autocomplete="off"></div></div>' +
+    '<div class="cal-head"><h2>' + new Date(y, m, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" }) + '</h2>' +
+      '<button class="cal-nav nt-refresh' + (notionLoading ? ' spin' : '') + (err ? ' err' : '') + '" data-action="notion-refresh" title="Actualiser" aria-label="Actualiser"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>' +
+      '<button class="mello-chip" data-action="nt-cal-go" data-n="0">Aujourd\'hui</button><button class="cal-nav" data-action="nt-cal-go" data-n="-1" aria-label="Mois précédent">‹</button><button class="cal-nav" data-action="nt-cal-go" data-n="1" aria-label="Mois suivant">›</button></div>' +
+    '<div class="cal-grid">' + ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"].map(x => '<div class="cal-dow">' + x + '</div>').join("") + cells + '</div>' + panel +
+    '<div class="cal-foot">Lecture seule · clic sur un événement pour l\'ouvrir dans Notion · <a data-action="notion-connect" style="color:var(--brass);cursor:pointer">Réglages de la connexion</a></div>';
+}
+function applyOffresQuery(){
+  const q = ntQuery.trim().toLowerCase();
+  document.querySelectorAll('#view .cal-chip.nt, #view .nt-item').forEach(el => { el.style.display = !q || (el.dataset.search || "").indexOf(q) !== -1 ? "" : "none"; });
+}
+function initOffresSearch(){
+  const inp = document.getElementById("nt-search"); if (!inp) return;
+  inp.value = ntQuery; applyOffresQuery();
+  inp.addEventListener("input", () => { ntQuery = inp.value; applyOffresQuery(); });
 }
 
 /* ============ VUE : BUSINESS ============ */
@@ -4268,6 +4489,9 @@ function renderReglages(){
       '<div><div style="font-weight:500;font-size:14px">Flou de confidentialité</div><div class="desc">Appuie deux fois sur <b>Échap</b> (ou <b>Ctrl/Cmd + Maj + U</b>) pour flouter tout l\'écran instantanément. Même geste pour revenir.</div></div>' +
       '<button class="btn btn-sm" data-action="privacy-on">Flouter maintenant</button>' +
     '</div></div>' +
+
+    '<div class="settings-section-title">Connexions</div>' +
+    renderNotionCard() +
 
     '<div class="settings-section-title">Données</div>' +
     '<div class="card"><div class="settings-row">' +
@@ -4703,6 +4927,14 @@ document.body.addEventListener("click", (e) => {
   else if (action === "finance-tab") setView(el.dataset.tab);
   else if (action === "mello-mode") setMelloMode(el.dataset.mode);
   else if (action === "mello-cal-go") melloCalGo(+el.dataset.n);
+  else if (action === "notion-open") { if (el.dataset.url) window.open(el.dataset.url, "_blank", "noopener"); }
+  else if (action === "nt-cal-go") ntCalGo(+el.dataset.n);
+  else if (action === "nt-cal-day") { ntCalDay = ntCalDay === el.dataset.date ? null : el.dataset.date; render(); }
+  else if (action === "notion-toggle") { const n = getMello().notion; saveNotionCfg({ hidden: !(n && n.hidden) }); render(); }
+  else if (action === "notion-refresh") notionRefresh(true);
+  else if (action === "notion-connect") openNotionForm();
+  else if (action === "notion-save") submitNotionForm();
+  else if (action === "notion-disconnect") { saveNotionCfg(null); localStorage.removeItem(NOTION_CACHE_KEY); toast("Calendrier Notion déconnecté.", "success"); render(); }
   else if (action === "mello-cal-day") { melloCalDay = melloCalDay === el.dataset.date ? null : el.dataset.date; render(); }
   else if (action === "mello-cal-toggle") toggleMelloDone(id);
   else if (action === "mello-date-clear") { const i = document.getElementById("mt-echeance"); if (i) { i.value = ""; i.classList.add("date-empty"); } }
