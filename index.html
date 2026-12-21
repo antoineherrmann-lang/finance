@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.6.0
+  COCKPIT — v6.6.1
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -686,6 +686,12 @@
   .finance-tabs .segmented::-webkit-scrollbar{display:none}
   @media (max-width:900px){ .b-kpis,.b-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .b-grid{grid-template-columns:1fr} }
   @media (max-width:760px){ .finance-tabs .segmented{flex-wrap:nowrap} .b-xax span:nth-child(even){visibility:hidden} .b-chart,.b-yax{height:130px} .b-xax span{font-size:9.5px} .finance-tabs .segment{white-space:nowrap} }
+  /* ===== 6.6.1 : commentaire sur une ligne, fondu au bord ===== */
+  .mello-table td.c-cmt{width:38%;max-width:0}
+  .cmt-clip{white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
+  .mello-proj{white-space:nowrap}
+  .mello-proj .ic{display:inline}
+  @media (max-width:760px){ .mello-table td.c-cmt{width:auto;max-width:none;min-width:0;overflow:hidden} }
   .sync-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
   .sync-state i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
   .sync-state.err i{background:var(--brick)}
@@ -1166,7 +1172,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.6.0";
+const APP_VERSION = "6.6.1";
 
 async function checkForUpdate(manual){
   try{
@@ -1291,7 +1297,8 @@ const CHANGELOG = [
   { version: "6.3.0", date: "2026-12-21", notes: "Offres & newsletters : chaque événement Notion est classé automatiquement en Offre, Décompte ou Newsletter d'après son titre (NL, countdown, promo, soldes…), avec une couleur par catégorie. Tu peux le reclasser d'un clic dans le détail du jour, filtrer par catégorie, et régler couleurs, mots-clés et délais dans « Catégories & rappels ». Nouveau bloc « À prévoir » : rappels intelligents (préparer une NL la veille, installer un décompte 2 jours avant, préparer une offre 3 jours avant, retirer bannières et décomptes le dernier jour), aussi envoyés dans les notifications Boulot." },
   { version: "6.4.0", date: "2026-12-21", notes: "Missions : une nouvelle tâche s'ajoute désormais tout en haut de son tableau, avec une animation d'arrivée (les autres lignes glissent vers le bas, la nouvelle apparaît en surbrillance). Si sa section était repliée, elle se déplie ; si un filtre la masque, un message le signale." },
   { version: "6.5.0", date: "2026-12-21", notes: "Missions : un clic n'importe où dans la case du titre ouvre la tâche (fenêtre renommée « Détails de la tâche ») ; un clic sur le commentaire ou l'échéance permet de les saisir ou modifier directement dans le tableau. Offres & newsletters : les offres ressortent en barres pleines plus hautes, en haut de chaque semaine, avec un repère « Début » et la date de fin, et une teinte qui alterne d'une offre à la suivante pour voir le changement ; newsletters et décomptes passent en barres fines plus discrètes." },
-  { version: "6.6.0", date: "2026-12-21", notes: "Boulot s'ouvre désormais sur un Résumé : chiffres clés, tâches à traiter (en retard, aujourd'hui, cette semaine), offre en cours avec sa progression, prochaine offre, rappels et prochaines newsletters. Nouvel onglet Statistiques : tâches terminées et évolution, délai moyen, échéances respectées, projets les plus travaillés, rythme, offres/newsletters/décomptes pilotés et part des jours avec une offre active, sur 30 jours, 3 mois, 12 mois ou depuis le début, avec un bouton pour copier un bilan texte." }
+  { version: "6.6.0", date: "2026-12-21", notes: "Boulot s'ouvre désormais sur un Résumé : chiffres clés, tâches à traiter (en retard, aujourd'hui, cette semaine), offre en cours avec sa progression, prochaine offre, rappels et prochaines newsletters. Nouvel onglet Statistiques : tâches terminées et évolution, délai moyen, échéances respectées, projets les plus travaillés, rythme, offres/newsletters/décomptes pilotés et part des jours avec une offre active, sur 30 jours, 3 mois, 12 mois ou depuis le début, avec un bouton pour copier un bilan texte." },
+  { version: "6.6.1", date: "2026-12-21", notes: "Missions : un long commentaire reste sur une seule ligne et s'estompe en fondu au bord de sa colonne au lieu d'agrandir la ligne ; le texte complet s'affiche au survol et à l'édition. Correction : l'icône d'un projet ne passe plus sur une ligne séparée de son nom." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -3907,7 +3914,7 @@ function renderMelloRow(t, cfg){
     '<td class="c-lead" style="width:38px;padding-right:0"><button class="mello-check' + (done ? ' done' : '') + '" data-action="mello-toggle-done" data-id="' + t.id + '" title="' + (done ? 'Rouvrir' : 'Marquer comme terminé') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></td>' +
     '<td class="c-title" data-action="mello-edit" data-id="' + t.id + '" title="Ouvrir les détails"><span class="mello-title" data-action="mello-edit" data-id="' + t.id + '"' + (done ? ' style="color:var(--muted);text-decoration:line-through"' : '') + '>' + mEsc(t.titre) + '</span></td>' +
     '<td class="c-status"><select class="mello-status" style="' + melloTint(sc) + '" data-id="' + t.id + '">' + names.map(x => '<option' + (x === t.statut ? ' selected' : '') + '>' + mEsc(x) + '</option>').join("") + '</select></td>' +
-    (cfg.cols.commentaire ? '<td class="c-cmt mello-cmt q-edit' + (t.commentaire ? '' : ' is-empty') + '" data-action="mello-inline" data-field="commentaire" data-id="' + t.id + '" title="Cliquer pour modifier le commentaire">' + (t.commentaire ? mEsc(t.commentaire) : '<span class="q-ph">+ Commentaire</span>') + '</td>' : '') +
+    (cfg.cols.commentaire ? '<td class="c-cmt mello-cmt q-edit' + (t.commentaire ? '' : ' is-empty') + '" data-action="mello-inline" data-field="commentaire" data-id="' + t.id + '" title="' + (t.commentaire ? mEsc(t.commentaire) : 'Cliquer pour ajouter un commentaire') + '">' + (t.commentaire ? '<div class="cmt-clip">' + mEsc(t.commentaire) + '</div>' : '<span class="q-ph">+ Commentaire</span>') + '</td>' : '') +
     (cfg.cols.echeance ? '<td class="c-date mello-date q-edit' + (late ? ' late' : '') + (t.echeance ? '' : ' is-empty') + '" style="white-space:nowrap" data-action="mello-inline" data-field="echeance" data-id="' + t.id + '" title="Cliquer pour changer l\'échéance">' + (t.echeance ? melloFmtDate(t.echeance) : '<span class="q-ph">+ Date</span>') + '</td>' : '') +
     (cfg.cols.projet ? '<td class="c-proj">' + melloTags(t, cfg) + '</td>' : '') +
     (done ? '<td class="c-fin"><span class="fin-lbl">Terminé le </span><input type="date" class="mello-fin' + (t.termineLe ? '' : ' date-empty') + '" data-id="' + t.id + '" value="' + mEsc(t.termineLe || "") + '" title="Terminé le" aria-label="Terminé le"></td>' : '') +
