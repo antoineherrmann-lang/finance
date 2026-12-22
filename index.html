@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.7.0
+  COCKPIT — v6.7.1
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -767,6 +767,12 @@
   .b-offer .b-pill{background:var(--oc,#FF9F0A)}
   .b-offer .b-bar{background:color-mix(in srgb,var(--oc,#FF9F0A) 22%,transparent)}
   .b-offer .b-bar i{background:var(--oc,#FF9F0A)}
+  /* 6.7.1 : balayage des calendriers */
+  html,body{overscroll-behavior-x:none}
+  .cal-grid,.ntm,.ntd,.nty,.hm-card{transition:none;will-change:auto}
+  .sw-back{transition:transform .3s cubic-bezier(.3,1.3,.5,1),opacity .3s ease !important}
+  .sw-in{animation:swIn .36s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes swIn{from{opacity:0;transform:translateX(calc(var(--sw-dir,1) * 40px))}to{opacity:1;transform:none}}
   .sync-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
   .sync-state i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
   .sync-state.err i{background:var(--brick)}
@@ -1247,7 +1253,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.7.0";
+const APP_VERSION = "6.7.1";
 
 async function checkForUpdate(manual){
   try{
@@ -1374,7 +1380,8 @@ const CHANGELOG = [
   { version: "6.5.0", date: "2026-12-21", notes: "Missions : un clic n'importe où dans la case du titre ouvre la tâche (fenêtre renommée « Détails de la tâche ») ; un clic sur le commentaire ou l'échéance permet de les saisir ou modifier directement dans le tableau. Offres & newsletters : les offres ressortent en barres pleines plus hautes, en haut de chaque semaine, avec un repère « Début » et la date de fin, et une teinte qui alterne d'une offre à la suivante pour voir le changement ; newsletters et décomptes passent en barres fines plus discrètes." },
   { version: "6.6.0", date: "2026-12-21", notes: "Boulot s'ouvre désormais sur un Résumé : chiffres clés, tâches à traiter (en retard, aujourd'hui, cette semaine), offre en cours avec sa progression, prochaine offre, rappels et prochaines newsletters. Nouvel onglet Statistiques : tâches terminées et évolution, délai moyen, échéances respectées, projets les plus travaillés, rythme, offres/newsletters/décomptes pilotés et part des jours avec une offre active, sur 30 jours, 3 mois, 12 mois ou depuis le début, avec un bouton pour copier un bilan texte." },
   { version: "6.6.1", date: "2026-12-21", notes: "Missions : un long commentaire reste sur une seule ligne et s'estompe en fondu au bord de sa colonne au lieu d'agrandir la ligne ; le texte complet s'affiche au survol et à l'édition. Correction : l'icône d'un projet ne passe plus sur une ligne séparée de son nom." },
-  { version: "6.7.0", date: "2026-12-22", notes: "Missions : titre, commentaire et projets restent toujours sur une seule ligne, avec un fondu au bord de la colonne. Offres : chaque offre peut recevoir sa propre couleur et un emoji affiché devant son nom (bouton 🎨 dans le détail du jour). Statistiques : nouvelle carte d'activité de l'année, jour par jour (tâches terminées, newsletters et offres parues), avec le détail d'un jour au clic. Onglets de Boulot et Finance redessinés : plus compacts, avec un indicateur qui glisse d'un onglet à l'autre et une transition de page orientée ; ils n'utilisent plus l'effet Verre liquide, qui se comportait mal à cet endroit." }
+  { version: "6.7.0", date: "2026-12-22", notes: "Missions : titre, commentaire et projets restent toujours sur une seule ligne, avec un fondu au bord de la colonne. Offres : chaque offre peut recevoir sa propre couleur et un emoji affiché devant son nom (bouton 🎨 dans le détail du jour). Statistiques : nouvelle carte d'activité de l'année, jour par jour (tâches terminées, newsletters et offres parues), avec le détail d'un jour au clic. Onglets de Boulot et Finance redessinés : plus compacts, avec un indicateur qui glisse d'un onglet à l'autre et une transition de page orientée ; ils n'utilisent plus l'effet Verre liquide, qui se comportait mal à cet endroit." },
+  { version: "6.7.1", date: "2026-12-22", notes: "Calendriers : balayage horizontal à deux doigts sur le trackpad pour passer à la période précédente ou suivante (Missions, Offres & newsletters en vue Jour, Mois et Année, carte d'activité des Statistiques). Le calendrier suit le doigt puis la nouvelle période glisse en place ; le geste « page précédente » du navigateur ne se déclenche plus par erreur." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -4819,6 +4826,51 @@ function ntCalGo(k){
   else { const dt = new Date(ntCalMonth.y, ntCalMonth.m + k, 1); ntCalMonth = { y: dt.getFullYear(), m: dt.getMonth() }; }
   render();
 }
+/* Balayage horizontal au trackpad : période précédente / suivante */
+const CAL_SWIPE = [
+  { sel: ".cal-grid", go: n => melloCalGo(n) },
+  { sel: ".ntm, .ntd, .nty", go: n => ntCalGo(n) },
+  { sel: ".hm-card", go: n => { const y = bHeatYear + n; if (y > new Date().getFullYear()) return false; bHeatYear = y; bHeatDay = null; render(); } }
+];
+let calSw = null;   // { cfg, el, acc, fired, timer }
+function calSwipeScrollable(t, dx){
+  for (let e = t; e && e !== document.body; e = e.parentElement) {
+    if (e.scrollWidth > e.clientWidth + 1) { const ox = getComputedStyle(e).overflowX; if (ox === "auto" || ox === "scroll") { if (dx > 0 ? e.scrollLeft + e.clientWidth < e.scrollWidth - 1 : e.scrollLeft > 0) return true; } }
+  }
+  return false;
+}
+function calSwipeEnd(){
+  if (!calSw) return;
+  const el = calSw.el;
+  if (!calSw.fired && el && el.isConnected) { el.classList.add("sw-back"); el.style.transform = ""; el.style.opacity = ""; setTimeout(() => el.classList.remove("sw-back"), 320); }
+  calSw = null;
+}
+document.addEventListener("wheel", e => {
+  const ax = Math.abs(e.deltaX), ay = Math.abs(e.deltaY);
+  if (calSw) {   // geste en cours (y compris l'inertie) : on l'absorbe jusqu'à la pause
+    if (ax > ay) e.preventDefault();
+    clearTimeout(calSw.timer); calSw.timer = setTimeout(calSwipeEnd, 160);
+    if (calSw.fired || ax <= ay) return;
+    calSw.acc += e.deltaX;
+  } else {
+    if (ax < 2 || ax <= ay * 1.2 || e.ctrlKey) return;
+    const view = document.getElementById("view"); if (!view || !view.contains(e.target)) return;
+    const cfg = CAL_SWIPE.find(c => e.target.closest(c.sel)); if (!cfg) return;
+    if (calSwipeScrollable(e.target, e.deltaX)) return;
+    e.preventDefault();
+    calSw = { cfg, el: e.target.closest(cfg.sel), acc: e.deltaX, fired: false, timer: setTimeout(calSwipeEnd, 160) };
+  }
+  const el = calSw.el, a = calSw.acc, TH = 90;
+  if (Math.abs(a) < TH) {
+    if (!melloReducedMotion()) { el.style.transform = "translateX(" + (-Math.sign(a) * Math.min(48, Math.abs(a) * 0.45)) + "px)"; el.style.opacity = String(1 - Math.min(0.35, Math.abs(a) / 300)); }
+    return;
+  }
+  calSw.fired = true;
+  const dir = a > 0 ? 1 : -1, sel = calSw.cfg.sel;
+  if (calSw.cfg.go(dir) === false) { calSw.fired = false; calSw.acc = 0; calSwipeEnd(); return; }
+  const nx = document.querySelector("#view " + sel.split(",").map(x => x.trim()).join(", #view "));
+  if (nx && !melloReducedMotion()) { nx.style.setProperty("--sw-dir", dir); nx.classList.add("sw-in"); setTimeout(() => nx.classList.remove("sw-in"), 420); }
+}, { passive: false });
 function ntOpenDay(iso){ ntCalDay = iso; setNtMode("jour"); }
 function ntOpenMonth(y, m){ ntCalMonth = { y, m }; ntMode = "mois"; const c = melloCollapsed(); c._ntMode = "mois"; saveJSON(MELLO_UI_KEY, c); render(); }
 
