@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.7.1
+  COCKPIT — v6.9.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -696,9 +696,9 @@
   @media (max-width:760px){ .mello-table td.c-cmt{width:auto;max-width:none;min-width:0;overflow:hidden} }
   /* ===== 6.7 : une seule ligne partout ===== */
   .mello-table{table-layout:auto}
-  .mello-table td.c-title{width:30%;max-width:0}
+  .mello-table td.c-title{width:26%;max-width:0}
   .mello-table td.c-title .mello-title{display:block;width:auto;max-width:none;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
-  .mello-table td.c-cmt{width:30%}
+  .mello-table td.c-cmt{width:36%}
   .mello-table td.c-proj{width:15%;max-width:0;min-width:0}
   .proj-clip{display:flex;flex-wrap:nowrap;gap:4px;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
   .proj-clip .mello-proj{margin:0 !important;flex-shrink:0}
@@ -773,6 +773,103 @@
   .sw-back{transition:transform .3s cubic-bezier(.3,1.3,.5,1),opacity .3s ease !important}
   .sw-in{animation:swIn .36s cubic-bezier(.2,.8,.25,1) both}
   @keyframes swIn{from{opacity:0;transform:translateX(calc(var(--sw-dir,1) * 40px))}to{opacity:1;transform:none}}
+  #mt-commentaire{width:100%;min-height:96px;resize:vertical;font:inherit;font-size:14px;line-height:1.45;padding:10px 12px;border-radius:10px;border:0.5px solid var(--border);background:var(--paper-alt);color:var(--ink);box-sizing:border-box}
+  #mt-commentaire:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--brass-soft)}
+  .b-tog{display:inline-flex;gap:2px;padding:2px;border-radius:9px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-weight:500}
+  .b-tog button{border:none;background:none;font:inherit;font-size:12px;padding:3px 10px;border-radius:7px;color:var(--ink-soft);cursor:pointer}
+  .b-tog button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,0.12)}
+  .b-h-r{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  /* ===== 6.9 : ouverture + écran Aujourd'hui ===== */
+  .brand[data-action="open-today"]{cursor:pointer;border-radius:10px;transition:opacity .2s}
+  .brand[data-action="open-today"]:hover{opacity:.75}
+  #auth-screen.auth-leave{pointer-events:none}
+  #auth-screen.auth-leave .auth-card{animation:authOut .38s cubic-bezier(.4,0,.2,1) forwards}
+  #auth-screen.auth-leave .auth-logo{animation:logoPop .38s cubic-bezier(.3,1.4,.5,1) forwards}
+  #auth-screen.auth-leave{animation:authBgOut .38s ease forwards}
+  @keyframes authOut{to{opacity:0;transform:scale(1.06) translateY(-6px);filter:blur(10px)}}
+  @keyframes logoPop{40%{transform:scale(1.18)}100%{transform:scale(1.35);opacity:0}}
+  @keyframes authBgOut{to{opacity:0}}
+  #app.app-enter .sidebar{animation:sbIn .7s cubic-bezier(.2,.9,.25,1) both}
+  #app.app-enter #view > *{animation:viewRise .7s cubic-bezier(.2,.9,.25,1) both}
+  #app.app-enter #view > :nth-child(2){animation-delay:.06s}
+  #app.app-enter #view > :nth-child(3){animation-delay:.12s}
+  #app.app-enter #view > :nth-child(4){animation-delay:.18s}
+  #app.app-enter #view > :nth-child(n+5){animation-delay:.24s}
+  @keyframes sbIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+  @keyframes viewRise{from{opacity:0;transform:translateY(16px) scale(.99);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes sbInM{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @media (max-width:760px){ #app.app-enter .sidebar{animation-name:sbInM} }
+  body.td-open{overflow:hidden}
+  #today-screen{position:fixed;inset:0;z-index:180;overflow-y:auto;background:color-mix(in srgb,var(--paper) 72%,transparent);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5)}
+  #today-screen.td-in{animation:tdBg .5s ease both}
+  #today-screen.td-out{animation:tdBgOut .36s ease forwards;pointer-events:none}
+  @keyframes tdBg{from{opacity:0}to{opacity:1}}
+  @keyframes tdBgOut{to{opacity:0;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+  .td-wrap{min-height:100%;max-width:1120px;margin:0 auto;padding:clamp(28px,7vh,72px) 28px 40px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+  .td-head{margin-bottom:26px}
+  .td-date{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:.01em}
+  .td-date::first-letter{text-transform:uppercase}
+  .td-hello{font-size:clamp(30px,4.2vw,44px);font-weight:700;letter-spacing:-.025em;margin:4px 0 6px;color:var(--ink)}
+  .td-sum{font-size:15px;color:var(--ink-soft)}
+  .td-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px;align-items:stretch}
+  .td-card{background:var(--card);border-radius:20px;padding:18px 18px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.07);border:0.5px solid var(--border);display:flex;flex-direction:column;min-width:0}
+  .td-ch{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;margin-bottom:12px}
+  .td-ic{width:24px;height:24px;border-radius:7px;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+  .td-count{margin-left:auto;background:var(--paper-alt);border-radius:999px;padding:1px 9px;font-size:12.5px;color:var(--ink-soft)}
+  .td-eye{margin-left:auto;border:none;background:none;color:var(--muted);cursor:pointer;padding:4px;border-radius:8px;display:inline-flex}
+  .td-eye:hover{background:var(--paper-alt);color:var(--ink)}
+  .td-tasks{display:flex;flex-direction:column}
+  .td-task{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:0.5px solid var(--border);transition:opacity .4s ease,transform .4s ease}
+  .td-task:first-child{border-top:none}
+  .td-task.is-done{opacity:.35;transform:translateX(6px)}
+  .td-task.is-done .td-tt{text-decoration:line-through}
+  .td-task.is-done .mello-check{background:var(--green);border-color:var(--green);color:#fff}
+  .td-task-t{flex:1;min-width:0;border:none;background:none;text-align:left;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:1px}
+  .td-tt{font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .td-tm{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .td-late{color:var(--brick);font-weight:600}
+  .td-task-t:hover .td-tt{color:var(--brass)}
+  .td-hint{font-size:12.5px;color:var(--muted);margin:-4px 0 6px}
+  .td-more{font-size:12.5px;color:var(--muted);padding-top:4px}
+  .td-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--muted);font-size:14px;padding:18px 0}
+  .td-empty span{font-size:26px}
+  .td-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
+  .td-foot > span{min-width:0;line-height:1.4}
+  .td-link{border:none;background:none;color:var(--brass);font:inherit;font-weight:600;font-size:12.5px;cursor:pointer;padding:0;white-space:nowrap}
+  .td-offer{display:flex;flex-direction:column;gap:9px;width:100%;text-align:left;border:none;cursor:pointer;font:inherit;color:inherit;border-radius:14px;padding:14px;background:color-mix(in srgb,var(--oc) 13%,transparent);transition:transform .2s}
+  .td-offer:hover{transform:translateY(-1px)}
+  .td-ot{font-size:18px;font-weight:700;letter-spacing:-.01em;color:color-mix(in srgb,var(--oc) 70%,var(--ink));line-height:1.25}
+  .td-bar{height:6px;border-radius:3px;background:color-mix(in srgb,var(--oc) 22%,transparent);overflow:hidden}
+  .td-bar i{display:block;height:100%;border-radius:3px;background:var(--oc)}
+  .td-om{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;font-size:12.5px;color:var(--ink-soft)}
+  .td-om > span{white-space:nowrap}
+  .td-sub{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px}
+  .td-ev{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .td-solde{display:flex;flex-direction:column;gap:6px;border:none;background:none;text-align:left;padding:6px 0;cursor:pointer;font:inherit;color:inherit}
+  .td-amt{font-size:clamp(28px,3.2vw,36px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .td-amt.masked{letter-spacing:.08em;color:var(--muted)}
+  .td-diff{font-size:13px;font-weight:500}
+  .td-diff.up{color:var(--green)} .td-diff.down{color:var(--brick)}
+  .td-bottom{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:28px}
+  .td-enter{padding:11px 26px;font-size:15px;border-radius:14px}
+  .td-enter:focus{outline:none}
+  .td-enter:focus-visible{outline:none;box-shadow:0 0 0 4px var(--brass-soft)}
+  .td-kbd{font-size:12.5px;color:var(--muted)}
+  .td-kbd kbd{font:inherit;font-size:11.5px;border:0.5px solid var(--border);border-bottom-width:1.5px;border-radius:5px;padding:1px 6px;background:var(--card)}
+  #today-screen.td-in .td-head > *{animation:tdRise .7s cubic-bezier(.2,.9,.25,1) both}
+  #today-screen.td-in .td-head > :nth-child(2){animation-delay:.05s}
+  #today-screen.td-in .td-head > :nth-child(3){animation-delay:.1s}
+  #today-screen.td-in .td-card{animation:tdRise .75s cubic-bezier(.2,.9,.25,1) both}
+  #today-screen.td-in .td-card:nth-child(1){animation-delay:.14s}
+  #today-screen.td-in .td-card:nth-child(2){animation-delay:.22s}
+  #today-screen.td-in .td-card:nth-child(3){animation-delay:.30s}
+  #today-screen.td-in .td-bottom{animation:tdRise .7s cubic-bezier(.2,.9,.25,1) .4s both}
+  @keyframes tdRise{from{opacity:0;transform:translateY(22px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  #today-screen.td-out .td-wrap{animation:tdLeave .34s cubic-bezier(.4,0,.2,1) forwards}
+  @keyframes tdLeave{to{opacity:0;transform:translateY(-14px) scale(.985)}}
+  @media (max-width:900px){ .td-grid{grid-template-columns:1fr 1fr} .td-c-tasks{grid-column:1/-1} }
+  @media (max-width:600px){ .td-wrap{padding:calc(env(safe-area-inset-top) + 26px) 16px calc(env(safe-area-inset-bottom) + 28px);justify-content:flex-start} .td-grid{grid-template-columns:1fr;gap:12px} .td-head{margin-bottom:18px} .td-bottom{flex-direction:column;gap:8px;margin-top:20px} .td-enter{width:100%} .td-kbd{display:none} }
+  @media (prefers-reduced-motion:reduce){ #today-screen.td-in,#today-screen.td-in *,#app.app-enter *,#auth-screen.auth-leave,#auth-screen.auth-leave *{animation:none !important} }
   .sync-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
   .sync-state i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
   .sync-state.err i{background:var(--brick)}
@@ -1230,7 +1327,7 @@
   <nav class="sidebar">
     <div id="nav-pill"></div>
     <div class="sb-grip" id="sb-grip" role="separator" aria-orientation="vertical" tabindex="0" title="Glisser pour ouvrir ou réduire le menu (Ctrl/Cmd + B)" aria-label="Redimensionner le menu"></div>
-    <div class="brand"><img src="./icon-192.png" alt="" style="width:28px;height:28px;border-radius:7px;object-fit:cover;flex-shrink:0"><span class="brand-text">Cockpit</span></div>
+    <div class="brand" data-action="open-today" title="Aujourd'hui" role="button" tabindex="0"><img src="./icon-192.png" alt="" style="width:28px;height:28px;border-radius:7px;object-fit:cover;flex-shrink:0"><span class="brand-text">Cockpit</span></div>
     <button class="nav-item" data-view="mello" id="nav-mello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span class="nav-label">Boulot</span></button>
     <div class="nav-divider"></div>
     <button class="nav-item" data-view="finance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg><span class="nav-label">Finance</span></button>
@@ -1253,7 +1350,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.7.1";
+const APP_VERSION = "6.9.0";
 
 async function checkForUpdate(manual){
   try{
@@ -1381,7 +1478,10 @@ const CHANGELOG = [
   { version: "6.6.0", date: "2026-12-21", notes: "Boulot s'ouvre désormais sur un Résumé : chiffres clés, tâches à traiter (en retard, aujourd'hui, cette semaine), offre en cours avec sa progression, prochaine offre, rappels et prochaines newsletters. Nouvel onglet Statistiques : tâches terminées et évolution, délai moyen, échéances respectées, projets les plus travaillés, rythme, offres/newsletters/décomptes pilotés et part des jours avec une offre active, sur 30 jours, 3 mois, 12 mois ou depuis le début, avec un bouton pour copier un bilan texte." },
   { version: "6.6.1", date: "2026-12-21", notes: "Missions : un long commentaire reste sur une seule ligne et s'estompe en fondu au bord de sa colonne au lieu d'agrandir la ligne ; le texte complet s'affiche au survol et à l'édition. Correction : l'icône d'un projet ne passe plus sur une ligne séparée de son nom." },
   { version: "6.7.0", date: "2026-12-22", notes: "Missions : titre, commentaire et projets restent toujours sur une seule ligne, avec un fondu au bord de la colonne. Offres : chaque offre peut recevoir sa propre couleur et un emoji affiché devant son nom (bouton 🎨 dans le détail du jour). Statistiques : nouvelle carte d'activité de l'année, jour par jour (tâches terminées, newsletters et offres parues), avec le détail d'un jour au clic. Onglets de Boulot et Finance redessinés : plus compacts, avec un indicateur qui glisse d'un onglet à l'autre et une transition de page orientée ; ils n'utilisent plus l'effet Verre liquide, qui se comportait mal à cet endroit." },
-  { version: "6.7.1", date: "2026-12-22", notes: "Calendriers : balayage horizontal à deux doigts sur le trackpad pour passer à la période précédente ou suivante (Missions, Offres & newsletters en vue Jour, Mois et Année, carte d'activité des Statistiques). Le calendrier suit le doigt puis la nouvelle période glisse en place ; le geste « page précédente » du navigateur ne se déclenche plus par erreur." }
+  { version: "6.7.1", date: "2026-12-22", notes: "Calendriers : balayage horizontal à deux doigts sur le trackpad pour passer à la période précédente ou suivante (Missions, Offres & newsletters en vue Jour, Mois et Année, carte d'activité des Statistiques). Le calendrier suit le doigt puis la nouvelle période glisse en place ; le geste « page précédente » du navigateur ne se déclenche plus par erreur." },
+  { version: "6.7.2", date: "2026-12-22", notes: "Missions : les sections « Urgent » et « Moins urgent » s'appellent désormais « Principale » et « Secondaire » (tableau, calendrier, choix de l'importance, Résumé). Tes tâches ne bougent pas." },
+  { version: "6.8.0", date: "2026-12-22", notes: "Tâches : le commentaire devient une vraie zone de texte sur plusieurs lignes dans « Détails de la tâche », et sa colonne est plus large dans le tableau. Missions : la section « Terminé » devient « Terminée » (ainsi que « Terminée le »). Statistiques : la carte d'activité ne compte plus que les tâches réalisées ; le graphique des tâches terminées peut maintenant s'afficher par semaine ou par jour." },
+  { version: "6.9.0", date: "2026-12-22", notes: "Nouvelle ouverture de l'app : après le mot de passe, l'écran de verrouillage s'efface en douceur et un écran « Aujourd'hui » apparaît avec les tâches du jour (à cocher directement), l'offre en cours et le solde (masquable). Entrée, Échap ou « Entrer dans Cockpit » pour continuer : le menu et la page arrivent ensuite en cascade. L'écran se rouvre en cliquant sur le logo Cockpit et se désactive dans Réglages." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -2786,28 +2886,147 @@ function initAuth(){
   else renderLock(auth.prenom);
 }
 
-function unlockApp(){
+function unlockApp(opts){
+  opts = opts || {};
   const authScreen = document.getElementById("auth-screen");
   const app = document.getElementById("app");
-  authScreen.style.transition = "opacity .22s ease";
-  authScreen.style.opacity = "0";
+  const rm = melloReducedMotion();
+  const showToday = !opts.first && todayPref();
+  authScreen.classList.add("auth-leave");
   setTimeout(() => {
     authScreen.style.display = "none";
     authScreen.innerHTML = "";
-    authScreen.style.opacity = "1";
+    authScreen.classList.remove("auth-leave");
     app.style.display = "flex";
-    app.style.opacity = "0";
-    void app.offsetWidth;
-    app.style.transition = "opacity .3s ease";
+    app.style.opacity = "1";
     window.scrollTo(0, 0);
     applyEmploiVisibility();
     updateDemoBanner();
     setView("boulot-resume");
-    requestAnimationFrame(() => { app.style.opacity = "1"; });
+    if (showToday) openTodayScreen(); else appEnter();
     checkForUpdate(false);
     syncNow(true);
-  }, 180);
+  }, rm ? 0 : 380);
 }
+/* ============ ÉCRAN « AUJOURD'HUI » + ANIMATION D'OUVERTURE ============ */
+const TODAY_PREF_KEY = "finance_today_screen";        // "0" = désactivé
+const TODAY_HIDE_KEY = "finance_today_hide_solde";    // "1" = solde masqué
+function todayPref(){ return localStorage.getItem(TODAY_PREF_KEY) !== "0"; }
+function todayGreeting(){ const h = new Date().getHours(); return h < 5 ? "Bonne nuit" : h < 12 ? "Bonjour" : h < 18 ? "Bon après-midi" : "Bonsoir"; }
+function appEnter(){
+  const app = document.getElementById("app"), view = document.getElementById("view");
+  if (!app || melloReducedMotion()) return;
+  if (view) view.classList.remove("view-enter", "tab-enter");
+  app.classList.remove("app-enter"); void app.offsetWidth; app.classList.add("app-enter");
+  clearTimeout(appEnter._t); appEnter._t = setTimeout(() => app.classList.remove("app-enter"), 1200);
+}
+function todayTaskRow(t, today){
+  const late = t.echeance && t.echeance < today;
+  const projs = melloTaskProjets(t), cfg = melloConfig();
+  return '<div class="td-task" data-id="' + t.id + '"><button class="mello-check" data-td="done" data-id="' + t.id + '" title="Marquer comme terminée" aria-label="Marquer comme terminée"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>' +
+    '<button class="td-task-t" data-td="task" data-id="' + t.id + '"><span class="td-tt">' + mEsc(t.titre) + '</span>' +
+      '<span class="td-tm">' + (late ? '<span class="td-late">En retard · ' + ntIsoToDate(t.echeance).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + '</span>' : t.echeance ? 'Aujourd\'hui' : 'Principale, sans date') +
+      (projs.length ? ' · ' + projs.slice(0, 2).map(p => '<span style="color:' + (melloSafeColor(cfg.projets[p]) || 'inherit') + '">' + (cfg.icones[p] ? cfg.icones[p] + ' ' : '') + mEsc(p) + '</span>').join(", ") : '') + '</span></button></div>';
+}
+function todayHTML(){
+  const today = melloDayStr(0), now = new Date(), auth = getAuth() || {};
+  const d = getMello(), open = d.tasks.filter(t => t.section !== "termine");
+  const late = open.filter(t => t.echeance && t.echeance < today).sort((a, b) => a.echeance < b.echeance ? -1 : 1);
+  const due = open.filter(t => t.echeance === today);
+  let tasks = late.concat(due), fallback = false;
+  if (!tasks.length) { tasks = open.filter(t => t.section === "urgent" && !t.echeance).slice(0, 4); fallback = tasks.length > 0; }
+  const doneToday = d.tasks.filter(t => t.section === "termine" && t.termineLe === today).length;
+  const in7 = open.filter(t => t.echeance && t.echeance > today && t.echeance <= ntAdd(today, 7)).length;
+
+  // Tâches
+  let c1 = '<div class="td-card td-c-tasks"><div class="td-ch"><span class="td-ic" style="background:var(--brass)">✓</span><span>Tâches du jour</span>' + (late.length + due.length ? '<span class="td-count">' + (late.length + due.length) + '</span>' : '') + '</div>';
+  if (tasks.length) c1 += (fallback ? '<div class="td-hint">Rien de daté aujourd\'hui. Tes principales :</div>' : '') + '<div class="td-tasks">' + tasks.slice(0, 7).map(t => todayTaskRow(t, today)).join("") + '</div>' + (tasks.length > 7 ? '<div class="td-more">+ ' + (tasks.length - 7) + ' autres</div>' : '');
+  else c1 += '<div class="td-empty"><span>🌤️</span>Rien d\'urgent aujourd\'hui.</div>';
+  c1 += '<div class="td-foot">' + (doneToday ? '<span><b>' + doneToday + '</b> terminée' + (doneToday > 1 ? 's' : '') + ' aujourd\'hui</span>' : '<span>' + in7 + ' à venir cette semaine</span>') + '<button class="td-link" data-td="go" data-v="mello">Missions →</button></div></div>';
+
+  // Offre en cours
+  let c2 = '<div class="td-card td-c-offer"><div class="td-ch"><span class="td-ic" style="background:' + ntCatInfo("offre").couleur + '">%</span><span>Offre en cours</span></div>';
+  if (!notionCfg()) c2 += '<div class="td-empty"><span>🗓️</span>Calendrier Notion non connecté.</div>';
+  else {
+    const o = bOffersNow();
+    if (o.cur.length) {
+      const x = o.cur[0], total = bDaysBetween(x.s, x.e) + 1, gone = bDaysBetween(x.s, today) + 1, left = bDaysBetween(today, x.e), oc = ntColor(x.ev);
+      c2 += '<button class="td-offer" style="--oc:' + oc + '" data-td="go" data-v="offres"><span class="td-ot">' + mEsc(ntTitle(x.ev)) + '</span>' +
+        '<span class="td-bar"><i style="width:' + Math.round(gone / total * 100) + '%"></i></span>' +
+        '<span class="td-om"><span>' + (left === 0 ? '<b>Se termine aujourd\'hui</b>' : 'Fin dans <b>' + left + ' j</b>') + '</span><span>' + ntIsoToDate(x.s).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + ' → ' + ntIsoToDate(x.e).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + '</span></span></button>';
+      if (o.cur.length > 1) c2 += '<div class="td-hint">+ ' + (o.cur.length - 1) + ' autre' + (o.cur.length > 2 ? 's' : '') + ' offre' + (o.cur.length > 2 ? 's' : '') + ' en parallèle : ' + o.cur.slice(1, 3).map(y => mEsc(ntTitle(y.ev))).join(", ") + '</div>';
+    } else c2 += '<div class="td-empty"><span>🏷️</span>Aucune offre en cours.</div>';
+    const todayEv = ((notionCache() || {}).events || []).filter(ev => { const k = ntCatOf(ev).key, sp = ntSpan(ev); return (k === "newsletter" || k === "decompte") && sp.s <= today && sp.e >= today; });
+    if (todayEv.length) c2 += '<div class="td-sub">Aujourd\'hui</div>' + todayEv.slice(0, 3).map(ev => '<div class="td-ev"><span class="nt-dot" style="background:' + ntColor(ev) + '"></span>' + mEsc(ntTitle(ev)) + '</div>').join("");
+    c2 += '<div class="td-foot"><span>' + (o.next ? 'Ensuite : <b>' + mEsc(ntTitle(o.next.ev)) + '</b> ' + ntRel(o.next.s, today) : '&nbsp;') + '</span><button class="td-link" data-td="go" data-v="offres">Calendrier →</button></div>';
+  }
+  c2 += '</div>';
+
+  // Solde
+  const accounts = getAccounts(), snaps = getSnapshots(), hide = localStorage.getItem(TODAY_HIDE_KEY) === "1";
+  let c3 = '<div class="td-card td-c-solde"><div class="td-ch"><span class="td-ic" style="background:var(--green)">€</span><span>Solde</span><button class="td-eye" data-td="hide" title="' + (hide ? 'Afficher le solde' : 'Masquer le solde') + '" aria-label="' + (hide ? 'Afficher le solde' : 'Masquer le solde') + '">' + (hide ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3.1 3.9M6.6 6.6C3.9 8.4 2.5 12 2.5 12S6 19 12 19a9 9 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>' : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>') + '</button></div>';
+  if (!accounts.length || !snaps.length) c3 += '<div class="td-empty"><span>💶</span>Aucun relevé pour l\'instant.</div><div class="td-foot"><span></span><button class="td-link" data-td="go" data-v="comptes">Comptes →</button></div>';
+  else {
+    const last = snaps[snaps.length - 1], prev = snaps[snaps.length - 2];
+    const total = computeSnapshotTotal(last, accounts), diff = prev ? total - computeSnapshotTotal(prev, accounts) : null;
+    c3 += '<button class="td-solde" data-td="go" data-v="dashboard"><span class="td-amt' + (hide ? ' masked' : '') + '">' + (hide ? '•••••• €' : formatEUR(total)) + '</span>' +
+      (diff !== null ? '<span class="td-diff ' + (diff >= 0 ? 'up' : 'down') + '">' + (hide ? '' : (diff >= 0 ? '▲ +' : '▼ ') + formatEURShort(diff)) + (hide ? 'Évolution masquée' : ' depuis le relevé précédent') + '</span>' : '') + '</button>' +
+      '<div class="td-foot"><span>Relevé du ' + ntIsoToDate(last.date.slice(0, 10)).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + ' · ' + accounts.length + ' compte' + (accounts.length > 1 ? 's' : '') + '</span><button class="td-link" data-td="go" data-v="dashboard">Finance →</button></div>';
+  }
+  c3 += '</div>';
+
+  const dateL = now.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  const n = late.length + due.length;
+  const sum = [n ? n + ' tâche' + (n > 1 ? 's' : '') + ' à traiter' : 'Aucune tâche datée aujourd\'hui'];
+  if (late.length) sum.push(late.length + ' en retard');
+  return '<div class="td-wrap"><div class="td-head"><div class="td-date">' + dateL + '</div><h1 class="td-hello">' + todayGreeting() + (auth.prenom ? ' ' + mEsc(auth.prenom) : '') + '</h1><div class="td-sum">' + sum.join(" · ") + '</div></div>' +
+    '<div class="td-grid">' + c1 + c2 + c3 + '</div>' +
+    '<div class="td-bottom"><button class="btn btn-primary primary td-enter" data-td="close">Entrer dans Cockpit</button><span class="td-kbd">ou appuie sur <kbd>Entrée</kbd></span></div></div>';
+}
+let todayOpenedAt = 0;
+function openTodayScreen(){
+  let el = document.getElementById("today-screen");
+  if (!el) {
+    el = document.createElement("div"); el.id = "today-screen"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Aujourd'hui");
+    document.body.appendChild(el);
+    el.addEventListener("click", todayClick);
+  }
+  el.innerHTML = todayHTML();
+  el.classList.remove("td-out"); void el.offsetWidth; el.classList.add("td-in");
+  document.body.classList.add("td-open");
+  todayOpenedAt = Date.now();
+  if (notionCfg() && !isDemoActive()) { const at0 = (notionCache() || {}).at; Promise.resolve(notionRefresh(false)).then(() => { if (((notionCache() || {}).at) !== at0) setTimeout(todayRefresh, 700); }).catch(() => {}); }
+  setTimeout(() => { const b = el.querySelector(".td-enter"); if (b) b.focus({ preventScroll: true }); }, 50);
+}
+function todayRefresh(){ const el = document.getElementById("today-screen"); if (!el || el.classList.contains("td-out")) return; const sc = el.scrollTop; el.classList.remove("td-in"); el.innerHTML = todayHTML(); el.scrollTop = sc; }
+function closeTodayScreen(then){
+  const el = document.getElementById("today-screen"); if (!el || el.classList.contains("td-out")) { if (then) then(); return; }
+  el.classList.remove("td-in"); el.classList.add("td-out");
+  document.body.classList.remove("td-open");
+  const done = () => { el.remove(); };
+  if (then) then();
+  appEnter();
+  setTimeout(done, melloReducedMotion() ? 0 : 380);
+}
+function todayClick(e){
+  const b = e.target.closest("[data-td]");
+  if (!b) { if (e.target.id === "today-screen" || e.target.classList.contains("td-wrap")) closeTodayScreen(); return; }
+  e.stopPropagation();
+  const a = b.dataset.td, id = b.dataset.id;
+  if (a === "close") closeTodayScreen();
+  else if (a === "go") closeTodayScreen(() => setView(b.dataset.v));
+  else if (a === "task") closeTodayScreen(() => { setView("mello"); setTimeout(() => openMelloForm(id), 60); });
+  else if (a === "hide") { localStorage.setItem(TODAY_HIDE_KEY, localStorage.getItem(TODAY_HIDE_KEY) === "1" ? "0" : "1"); todayRefresh(); }
+  else if (a === "done") {
+    const row = b.closest(".td-task"); if (row) row.classList.add("is-done");
+    toggleMelloDone(id);
+    setTimeout(todayRefresh, melloReducedMotion() ? 0 : 650);
+  }
+}
+document.addEventListener("keydown", e => {
+  const el = document.getElementById("today-screen"); if (!el || el.classList.contains("td-out")) return;
+  if (e.key === "Escape" || (e.key === "Enter" && Date.now() - todayOpenedAt > 500 && !(e.target && e.target.closest && e.target.closest("[data-td]:not(.td-enter)")))) { e.preventDefault(); if (e.key === "Enter") e.stopPropagation(); closeTodayScreen(); }
+}, true);
 
 function renderOnboarding(){
   document.getElementById("app").style.display = "none";
@@ -2842,7 +3061,7 @@ async function submitOnboarding(){
   saveJSON(STORAGE_KEYS.auth, { prenom, salt, hash });
   rememberPassword(pass);
   toast("Bienvenue, " + prenom + " !", "success");
-  unlockApp();
+  unlockApp({ first: true });
 }
 
 function renderLock(prenom){
@@ -3718,9 +3937,9 @@ function renderSyncCard(){
 
 /* ============ VUE : MELLO (tâches, façon Notion) ============ */
 const MELLO_SECTIONS = [
-  { key: "urgent", title: "Urgent", icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="#FF9F0A" stroke="#FF9F0A" stroke-width="1.5" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>' },
-  { key: "moins", title: "Moins urgent", icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"><path d="M3 12c3-4 5-4 9 0s6 4 9 0"/></svg>' },
-  { key: "termine", title: "Terminé", icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="var(--green)"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' }
+  { key: "urgent", title: "Principale", icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="#FF9F0A" stroke="#FF9F0A" stroke-width="1.5" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>' },
+  { key: "moins", title: "Secondaire", icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"><path d="M3 12c3-4 5-4 9 0s6 4 9 0"/></svg>' },
+  { key: "termine", title: "Terminée", icon: '<svg viewBox="0 0 24 24" width="20" height="20" fill="var(--green)"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' }
 ];
 const MELLO_DEFAULT_STATUTS = [
   { nom: "À faire", couleur: "#8E8E93" }, { nom: "En cours", couleur: "#0A84FF" }, { nom: "En attente", couleur: "#FF9F0A" },
@@ -3761,6 +3980,7 @@ function melloInlineEdit(td){
   if (melloInlineOpen || td.querySelector("input")) return;
   const id = td.dataset.id, field = td.dataset.field;
   const t = getMello().tasks.find(x => x.id === id); if (!t) return;
+  if (field === "commentaire" && t.commentaire && (/\n/.test(t.commentaire) || t.commentaire.length > 300)) { openMelloForm(id); setTimeout(() => { const c = document.getElementById("mt-commentaire"); if (c) { c.focus(); c.setSelectionRange(c.value.length, c.value.length); } }, 60); return; }
   melloInlineOpen = true;
   const inp = document.createElement("input");
   inp.className = "q-input" + (field === "echeance" ? " q-date" : "");
@@ -3853,8 +4073,8 @@ function openMelloForm(id, section, date){
     '<div class="field-row"><div class="field"><label>Statut</label><select id="mt-statut">' + melloStatuts().map((x, n) => '<option' + (t && t.statut === x || (!t && n === 0) ? ' selected' : '') + '>' + mEsc(x) + '</option>').join("") + '</select></div>' +
     '<div class="field"><label>Importance</label><select id="mt-section">' + MELLO_SECTIONS.map(x => '<option value="' + x.key + '"' + (x.key === sec ? ' selected' : '') + '>' + x.title + '</option>').join("") + '</select></div></div>' +
     '<div class="field-row"><div class="field"><label>Échéance</label><div class="date-wrap"><input type="date" id="mt-echeance" class="' + (ech ? '' : 'date-empty') + '" value="' + mEsc(ech) + '"><button type="button" class="date-clear" data-action="mello-date-clear" title="Retirer la date" aria-label="Retirer la date">×</button></div></div>' +
-    '<div class="field" id="mt-fin-wrap" style="' + (sec === "termine" ? '' : 'visibility:hidden') + '"><label>Terminé le</label><input type="date" id="mt-fin" value="' + mEsc(t && t.termineLe ? t.termineLe : (sec === "termine" ? melloDayStr(0) : "")) + '"></div></div>' +
-    '<div class="field"><label>Commentaire</label><input type="text" id="mt-commentaire" value="' + mEsc(t ? t.commentaire : "") + '" autocomplete="off"></div>' +
+    '<div class="field" id="mt-fin-wrap" style="' + (sec === "termine" ? '' : 'visibility:hidden') + '"><label>Terminée le</label><input type="date" id="mt-fin" value="' + mEsc(t && t.termineLe ? t.termineLe : (sec === "termine" ? melloDayStr(0) : "")) + '"></div></div>' +
+    '<div class="field"><label>Commentaire</label><textarea id="mt-commentaire" rows="4" placeholder="Notes, liens, contexte…">' + mEsc(t ? t.commentaire : "") + '</textarea></div>' +
     '<div class="modal-actions" style="' + (t ? 'justify-content:space-between' : '') + '">' +
       (t ? '<button class="btn btn-danger danger" data-action="mello-delete" data-id="' + t.id + '">Supprimer</button>' : '') +
       '<span style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary primary" data-action="mello-save" data-id="' + (t ? t.id : "") + '">Enregistrer</button></span>' +
@@ -4025,7 +4245,7 @@ function renderMelloRow(t, cfg){
     (cfg.cols.commentaire ? '<td class="c-cmt mello-cmt q-edit' + (t.commentaire ? '' : ' is-empty') + '" data-action="mello-inline" data-field="commentaire" data-id="' + t.id + '" title="' + (t.commentaire ? mEsc(t.commentaire) : 'Cliquer pour ajouter un commentaire') + '">' + (t.commentaire ? '<div class="cmt-clip">' + mEsc(t.commentaire) + '</div>' : '<span class="q-ph">+ Commentaire</span>') + '</td>' : '') +
     (cfg.cols.echeance ? '<td class="c-date mello-date q-edit' + (late ? ' late' : '') + (t.echeance ? '' : ' is-empty') + '" style="white-space:nowrap" data-action="mello-inline" data-field="echeance" data-id="' + t.id + '" title="Cliquer pour changer l\'échéance">' + (t.echeance ? melloFmtDate(t.echeance) : '<span class="q-ph">+ Date</span>') + '</td>' : '') +
     (cfg.cols.projet ? '<td class="c-proj"><div class="proj-clip">' + melloTags(t, cfg) + '</div></td>' : '') +
-    (done ? '<td class="c-fin"><span class="fin-lbl">Terminé le </span><input type="date" class="mello-fin' + (t.termineLe ? '' : ' date-empty') + '" data-id="' + t.id + '" value="' + mEsc(t.termineLe || "") + '" title="Terminé le" aria-label="Terminé le"></td>' : '') +
+    (done ? '<td class="c-fin"><span class="fin-lbl">Terminée le </span><input type="date" class="mello-fin' + (t.termineLe ? '' : ' date-empty') + '" data-id="' + t.id + '" value="' + mEsc(t.termineLe || "") + '" title="Terminé le" aria-label="Terminé le"></td>' : '') +
     '<td class="c-grip"><span class="mello-grip" title="Glisser pour déplacer"><svg viewBox="0 0 10 16" fill="currentColor"><circle cx="2" cy="2" r="1.4"/><circle cx="8" cy="2" r="1.4"/><circle cx="2" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="2" cy="14" r="1.4"/><circle cx="8" cy="14" r="1.4"/></svg></span></td>' +
   '</tr>';
 }
@@ -4262,7 +4482,7 @@ function renderMello(){
     const tasks = d.tasks.filter(t => t.section === sec.key && melloMatch(t));
     return '<section class="mello-sec' + (collapsed[sec.key] ? ' collapsed' : '') + '" data-section="' + sec.key + '">' +
       '<div class="mello-sec-head"><h2 data-action="mello-toggle-section" data-section="' + sec.key + '">' + chev + sec.icon + sec.title + ' <span class="count">' + tasks.length + '</span></h2></div>' +
-      '<div class="mello-body"><div class="mello-table-wrap"><table class="mello-table' + (cfg.compact ? ' compact' : '') + '"><thead><tr><th></th><th>Titre</th><th>Statut</th>' + (cfg.cols.commentaire ? '<th>Commentaire</th>' : '') + (cfg.cols.echeance ? '<th>Échéance</th>' : '') + (cfg.cols.projet ? '<th>Projet</th>' : '') + (sec.key === "termine" ? '<th>Terminé le</th>' : '') + '<th></th></tr></thead><tbody>' +
+      '<div class="mello-body"><div class="mello-table-wrap"><table class="mello-table' + (cfg.compact ? ' compact' : '') + '"><thead><tr><th></th><th>Titre</th><th>Statut</th>' + (cfg.cols.commentaire ? '<th>Commentaire</th>' : '') + (cfg.cols.echeance ? '<th>Échéance</th>' : '') + (cfg.cols.projet ? '<th>Projet</th>' : '') + (sec.key === "termine" ? '<th>Terminée le</th>' : '') + '<th></th></tr></thead><tbody>' +
       tasks.map(t => renderMelloRow(t, cfg)).join("") + '</tbody></table>' +
       '<button class="mello-add-row" data-action="mello-add" data-section="' + sec.key + '">+ Nouvelle tâche</button></div></div></section>';
   }).join("");
@@ -5087,7 +5307,7 @@ function renderBoulotResume(){
     '<div class="header-actions"><button class="btn btn-primary btn-sm primary" data-action="mello-add" data-section="urgent">+ Nouvelle tâche</button></div></div>';
   html += '<div class="b-kpis">' +
     kpi(open.length, "tâche" + (open.length > 1 ? "s" : "") + " en cours", "", "b-go-missions") +
-    kpi(urgent.length, "urgente" + (urgent.length > 1 ? "s" : ""), urgent.length ? "warn" : "", "b-go-missions") +
+    kpi(urgent.length, "principale" + (urgent.length > 1 ? "s" : ""), urgent.length ? "warn" : "", "b-go-missions") +
     kpi(late.length, "en retard", late.length ? "bad" : "", "b-go-missions") +
     kpi(doneWeek.length, "terminée" + (doneWeek.length > 1 ? "s" : "") + " en 7 jours", doneWeek.length ? "good" : "", "b-go-stats") + '</div>';
 
@@ -5097,7 +5317,7 @@ function renderBoulotResume(){
     (focus.length ? focus.map(bTaskLine).join("") : '<div class="b-empty">Rien en retard ni prévu aujourd\'hui. 👌</div>');
   if (week.length) left += '<div class="b-sub">Cette semaine</div>' + week.slice(0, 6).map(bTaskLine).join("") + (week.length > 6 ? '<div class="b-more">+ ' + (week.length - 6) + ' autres</div>' : '');
   const noDate = urgent.filter(t => !t.echeance);
-  if (noDate.length) left += '<div class="b-sub">Urgent sans date</div>' + noDate.slice(0, 4).map(bTaskLine).join("") + (noDate.length > 4 ? '<div class="b-more">+ ' + (noDate.length - 4) + ' autres</div>' : '');
+  if (noDate.length) left += '<div class="b-sub">Principales sans date</div>' + noDate.slice(0, 4).map(bTaskLine).join("") + (noDate.length > 4 ? '<div class="b-more">+ ' + (noDate.length - 4) + ' autres</div>' : '');
   left += '</div>';
 
   // Colonne droite : offres & newsletters
@@ -5196,6 +5416,16 @@ function bSeries(done, R){
   }
   return { series: out, unit: "semaine" };
 }
+function bSeriesDays(done, R){
+  const today = melloDayStr(0), n = R.days ? Math.min(R.days, 92) : 92, out = [];
+  const cnt = {}; done.forEach(t => { cnt[t.termineLe] = (cnt[t.termineLe] || 0) + 1; });
+  for (let k = n - 1; k >= 0; k--) {
+    const d = ntAdd(today, -k), dt = ntIsoToDate(d), v = cnt[d] || 0;
+    out.push({ label: dt.toLocaleDateString("fr-FR", { day: "numeric", month: "numeric" }), value: v, tip: dt.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + " : " + v + " terminée" + (v > 1 ? "s" : "") });
+  }
+  return { series: out, unit: "jour", capped: !R.days || R.days > 92 };
+}
+let bStatsGrain = (function(){ return (loadJSON(MELLO_UI_KEY, {}) || {})._statsG === "jour" ? "jour" : "auto"; })();
 function bNotionStats(R){
   if (!notionCfg() || isDemoActive()) return null;
   const cats = ntCatCfg(), evs = (notionCache() || {}).events || [];
@@ -5230,10 +5460,11 @@ function renderBoulotStats(){
       card(S.avgLead == null ? "—" : (S.avgLead < 1 ? "< 1 j" : S.avgLead.toFixed(1).replace(".", ",") + " j"), "délai moyen de réalisation") +
       card(rate == null ? "—" : rate + " %", "des échéances respectées", rate == null ? '' : '<span class="b-delta neutral">' + S.onTime.length + ' / ' + S.withDue.length + ' avec échéance</span>') +
     '</div>';
-  const ser = bSeries(S.done, R);
+  const serAuto = bSeries(S.done, R), ser = bStatsGrain === "jour" ? bSeriesDays(S.done, R) : serAuto;
   const best = ser.series.reduce((bi, x, i, arr) => x.value > arr[bi].value ? i : bi, 0);
-  html += '<div class="b-card"><div class="b-h"><span>Tâches terminées par ' + ser.unit + '</span>' + (ser.series.length && ser.series[best].value ? '<span class="b-note">Record : ' + ser.series[best].value + ' (' + mEsc(ser.series[best].tip.split(" : ")[0]) + ')</span>' : '') + '</div>' +
-    (S.done.length ? bSvgBars(ser.series, { hi: best, every: ser.series.length > 14 ? 2 : 1, aria: "Tâches terminées par " + ser.unit }) : '<div class="b-empty">Aucune tâche terminée sur la période (la date de fin est enregistrée depuis la version 5.6).</div>') + '</div>';
+  const tog = '<span class="b-tog" role="group" aria-label="Regrouper par"><button class="' + (bStatsGrain !== "jour" ? 'on' : '') + '" data-action="b-grain" data-g="auto">' + (serAuto.unit === "mois" ? "Mois" : "Semaine") + '</button><button class="' + (bStatsGrain === "jour" ? 'on' : '') + '" data-action="b-grain" data-g="jour">Jour</button></span>';
+  html += '<div class="b-card"><div class="b-h"><span>Tâches terminées par ' + ser.unit + '</span><span class="b-h-r">' + (ser.series.length && ser.series[best].value ? '<span class="b-note">Record : ' + ser.series[best].value + ' (' + mEsc(ser.series[best].tip.split(" : ")[0]) + ')</span>' : '') + tog + '</span></div>' +
+    (S.done.length ? bSvgBars(ser.series, { hi: best, every: ser.series.length > 60 ? 10 : ser.series.length > 28 ? 5 : ser.series.length > 14 ? 2 : 1, aria: "Tâches terminées par " + ser.unit }) + (ser.capped ? '<div class="b-note" style="margin-top:6px">90 derniers jours</div>' : '') : '<div class="b-empty">Aucune tâche terminée sur la période (la date de fin est enregistrée depuis la version 5.6).</div>') + '</div>';
   // projets
   const projCount = {};
   S.done.forEach(t => { const ps = melloTaskProjets(t); (ps.length ? ps : ["Sans projet"]).forEach(p => { projCount[p] = (projCount[p] || 0) + 1; }); });
@@ -5263,7 +5494,7 @@ function renderBoulotStats(){
       card(N.coverage + " %", "des jours avec une offre active", '<span class="b-delta neutral">' + N.coveredDays + ' j sur ' + N.span + '</span>') +
     '</div></div>';
   }
-  if (S.noDateDone) html += '<p class="cal-foot">' + S.noDateDone + ' tâche' + (S.noDateDone > 1 ? 's' : '') + ' terminée' + (S.noDateDone > 1 ? 's' : '') + ' avant la version 5.6 n\'' + (S.noDateDone > 1 ? 'ont' : 'a') + ' pas de date de fin et ne compte' + (S.noDateDone > 1 ? 'nt' : '') + ' pas ici : ajoute-la dans « Terminé le » si tu veux l\'intégrer.</p>';
+  if (S.noDateDone) html += '<p class="cal-foot">' + S.noDateDone + ' tâche' + (S.noDateDone > 1 ? 's' : '') + ' terminée' + (S.noDateDone > 1 ? 's' : '') + ' avant la version 5.6 n\'' + (S.noDateDone > 1 ? 'ont' : 'a') + ' pas de date de fin et ne compte' + (S.noDateDone > 1 ? 'nt' : '') + ' pas ici : ajoute-la dans « Terminée le » si tu veux l\'intégrer.</p>';
   return html;
 }
 function bReportText(){
@@ -5286,21 +5517,12 @@ async function bCopyReport(){
   catch(e){ openModal('<h3>Bilan</h3><textarea style="width:100%;min-height:180px;font:inherit;font-size:13px;border:0.5px solid var(--border);border-radius:10px;padding:10px;box-sizing:border-box" readonly>' + mEsc(txt) + '</textarea><div class="modal-actions"><button class="btn btn-primary primary" onclick="closeModal()">Fermer</button></div>'); }
 }
 
-/* ---- Carte d'activité : réalisations jour par jour (tâches terminées + newsletters et offres parues) ---- */
+/* ---- Carte d'activité : tâches terminées jour par jour ---- */
 let bHeatYear = new Date().getFullYear(), bHeatDay = null;
 function bHeatData(year){
   const map = {};
   const add = (day, kind, label) => { if (!day || day.slice(0, 4) !== String(year)) return; (map[day] = map[day] || { n: 0, t: [], nl: [], of: [] }); map[day].n++; map[day][kind].push(label); };
   getMello().tasks.forEach(t => { if (t.section === "termine" && t.termineLe) add(t.termineLe, "t", t.titre); });
-  if (notionCfg() && !isDemoActive()) {
-    const today = melloDayStr(0), cats = ntCatCfg();
-    ((notionCache() || {}).events || []).forEach(ev => {
-      const k = ntCatOf(ev, cats).key, d = ntSpan(ev).s;
-      if (d > today) return;   // seulement ce qui est déjà paru
-      if (k === "newsletter") add(d, "nl", ev.title);
-      else if (k === "offre") add(d, "of", ev.title);
-    });
-  }
   return map;
 }
 function bHeatTip(day, x){
@@ -5339,12 +5561,12 @@ function renderBoulotHeatmap(){
     detail = '<div class="hm-detail"><b>' + ntIsoToDate(bHeatDay).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + '</b>' +
       (x ? [["t", "✓"], ["nl", "✉"], ["of", "🏷"]].map(([k, ic]) => x[k].map(l => '<div class="hm-row"><span class="hm-ic">' + ic + '</span>' + mEsc(l) + '</div>').join("")).join("") : '<div class="hm-row" style="color:var(--muted)">Aucune réalisation ce jour-là.</div>') + '</div>';
   }
-  return '<div class="b-card hm-card"><div class="b-h"><span>Activité ' + y + '</span><span class="hm-nav"><span class="b-note">' + totalN + ' réalisation' + (totalN > 1 ? 's' : '') + ' sur ' + activeDays + ' jour' + (activeDays > 1 ? 's' : '') + '</span>' +
+  return '<div class="b-card hm-card"><div class="b-h"><span>Activité ' + y + '</span><span class="hm-nav"><span class="b-note">' + totalN + ' tâche' + (totalN > 1 ? 's' : '') + ' terminée' + (totalN > 1 ? 's' : '') + ' sur ' + activeDays + ' jour' + (activeDays > 1 ? 's' : '') + '</span>' +
       '<button class="cal-nav" data-action="b-heat-year" data-n="-1" aria-label="Année précédente">‹</button><button class="cal-nav" data-action="b-heat-year" data-n="1" aria-label="Année suivante"' + (y >= new Date().getFullYear() ? ' disabled style="opacity:.35"' : '') + '>›</button></span></div>' +
     '<div class="hm-scroll"><div class="hm" style="--weeks:' + weeks + '"><div class="hm-months" style="grid-template-columns:repeat(' + weeks + ',var(--hm-cell))">' + months + '</div>' +
       '<div class="hm-days"><span>L</span><span></span><span>M</span><span></span><span>V</span><span></span><span>D</span></div>' +
       '<div class="hm-grid">' + cells + '</div></div></div>' +
-    '<div class="hm-foot"><span>Tâches terminées, newsletters et offres parues, jour par jour.</span><span class="hm-legend">Moins <i class="hm-c l0"></i><i class="hm-c l1"></i><i class="hm-c l2"></i><i class="hm-c l3"></i><i class="hm-c l4"></i> Plus</span></div>' + detail + '</div>';
+    '<div class="hm-foot"><span>Tâches terminées, jour par jour.</span><span class="hm-legend">Moins <i class="hm-c l0"></i><i class="hm-c l1"></i><i class="hm-c l2"></i><i class="hm-c l3"></i><i class="hm-c l4"></i> Plus</span></div>' + detail + '</div>';
 }
 
 /* ============ VUE : BUSINESS ============ */
@@ -5628,6 +5850,10 @@ function renderReglages(){
     '<div class="card"><div class="settings-row inline">' +
       '<div><div style="font-weight:500;font-size:14px">Verre liquide</div><div class="desc">Boutons, sélecteurs et fenêtres en verre translucide, comme sur iOS 26. À couper si l\'app te semble moins fluide.</div></div>' +
       '<label class="sw" data-glass-switch><input type="checkbox" id="glass-toggle" aria-label="Verre liquide"' + (glassPref() ? ' checked' : '') + '><span class="sw-track"></span></label>' +
+    '</div></div>' +
+    '<div class="card"><div class="settings-row inline">' +
+      '<div><div style="font-weight:500;font-size:14px">Écran « Aujourd\'hui » à l\'ouverture</div><div class="desc">Tâches du jour, offre en cours et solde juste après le mot de passe. Tu peux aussi l\'ouvrir en cliquant sur le logo Cockpit.</div></div>' +
+      '<label class="sw"><input type="checkbox" id="today-toggle" aria-label="Écran Aujourd\'hui à l\'ouverture"' + (todayPref() ? ' checked' : '') + '><span class="sw-track"></span></label>' +
     '</div></div>' +
     '<div class="card"><div class="settings-row">' +
       '<div><div style="font-weight:500;font-size:14px">Onglet Projet</div><div class="desc">' + (hideEmploi ? "Masqué du menu — tes données restent intactes." : "Visible dans le menu, après Auto-entreprise.") + '</div></div>' +
@@ -6085,11 +6311,13 @@ document.body.addEventListener("click", (e) => {
   else if (action === "mello-add") openMelloForm(null, el.dataset.section, el.dataset.date);
   else if (action === "mello-edit") openMelloForm(id);
   else if (action === "mello-inline") melloInlineEdit(el);
+  else if (action === "open-today") openTodayScreen();
   else if (action === "b-done") { toggleMelloDone(id); toast("Tâche terminée.", "success"); }
   else if (action === "b-go-missions") setView("mello");
   else if (action === "b-go-offres") setView("offres");
   else if (action === "b-go-stats") setView("boulot-stats");
   else if (action === "nt-open-day-go") { setView("offres"); ntOpenDay(el.dataset.date); }
+  else if (action === "b-grain") { bStatsGrain = el.dataset.g === "jour" ? "jour" : "auto"; const c = melloCollapsed(); c._statsG = bStatsGrain; saveJSON(MELLO_UI_KEY, c); render(); }
   else if (action === "b-period") { bStatsPeriod = el.dataset.p; const c = melloCollapsed(); c._statsP = bStatsPeriod; saveJSON(MELLO_UI_KEY, c); render(); }
   else if (action === "b-copy-report") bCopyReport();
   else if (action === "b-heat-day") { bHeatDay = bHeatDay === el.dataset.date ? null : el.dataset.date; render(); }
@@ -6158,6 +6386,9 @@ document.body.addEventListener("change", (e) => {
   } else if (e.target.classList.contains("mello-status")) {
     if (e.target.value === "Terminé") { const b = e.target.closest("tr").querySelector(".mello-check"); celebrateMelloDone(e.target.dataset.id, b); }
     else updateMelloTask(e.target.dataset.id, { statut: e.target.value });
+  } else if (e.target.id === "today-toggle") {
+    localStorage.setItem(TODAY_PREF_KEY, e.target.checked ? "1" : "0");
+    toast(e.target.checked ? "L'écran « Aujourd'hui » s'affichera à l'ouverture." : "L'écran « Aujourd'hui » ne s'affichera plus à l'ouverture.", "success");
   } else if (e.target.id === "glass-toggle") {
     setGlassEnabled(e.target.checked);
   }
