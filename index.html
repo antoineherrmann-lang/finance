@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.10.0
+  COCKPIT — v6.11.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -202,9 +202,6 @@
   }
   @media (min-width:761px) and (hover:none){ .sb-grip::after{opacity:.35;transform:none} }
   @media (prefers-reduced-motion:reduce){ .sidebar,.sidebar .nav-label,.sidebar .brand-text{transition:none !important} }
-  @media (max-width:430px){
-    .nav-item{min-width:54px !important;padding:7px 2px !important;font-size:9.5px !important}
-  }
   .mello-sec{margin-bottom:1.5rem}
   .mello-sec-head{display:flex;align-items:center;gap:10px;margin:0 0 8px}
   .mello-sec-head h2{font-size:19px;font-weight:700;margin:0;letter-spacing:-0.01em;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
@@ -414,7 +411,7 @@
   @property --p{syntax:"<percentage>";inherits:false;initial-value:100%}
   @keyframes pwTimer{to{--p:0%}}
   #privacy-shield{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
-    background:color-mix(in srgb,var(--paper) 42%,transparent);-webkit-backdrop-filter:blur(30px) saturate(1.25);backdrop-filter:blur(30px) saturate(1.25);
+    background:color-mix(in srgb,var(--paper) 58%,transparent);-webkit-backdrop-filter:blur(38px) saturate(1.3);backdrop-filter:blur(38px) saturate(1.3);
     opacity:0;visibility:hidden;transition:opacity .26s cubic-bezier(.4,0,.2,1),visibility 0s linear .26s}
   html.privacy #privacy-shield{opacity:1;visibility:visible;transition:opacity .15s cubic-bezier(.05,.75,.25,1),visibility 0s}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ #privacy-shield{background:var(--paper)} }
@@ -426,14 +423,21 @@
   }
   #privacy-shield .ps-inner{display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;transform:translateY(8px) scale(.94);transition:opacity .18s ease,transform .3s cubic-bezier(.4,0,.2,1)}
   html.privacy #privacy-shield .ps-inner{opacity:1;transform:none;transition:opacity .3s ease .06s,transform .55s cubic-bezier(.25,1.35,.45,1) .04s}
-  #privacy-shield .ps-time{font-size:clamp(64px,11vw,124px);font-weight:600;letter-spacing:-0.04em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;text-shadow:0 1px 18px color-mix(in srgb,var(--paper) 60%,transparent)}
-  #privacy-shield .ps-btn{display:inline-flex;align-items:center;gap:0;height:38px;min-width:38px;padding:0 10px;border-radius:999px;border:0.5px solid var(--border);
-    background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink-soft);font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;
-    box-shadow:0 2px 12px rgba(0,0,0,0.08);transition:gap .3s cubic-bezier(.3,1.3,.5,1),padding .3s cubic-bezier(.3,1.3,.5,1),background .2s ease,color .2s ease,border-color .2s ease}
-  #privacy-shield .ps-btn svg{width:18px;height:18px;flex-shrink:0}
-  #privacy-shield .ps-lbl{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .32s cubic-bezier(.3,1.2,.5,1),opacity .2s ease}
-  #privacy-shield .ps-btn:hover,#privacy-shield .ps-btn:focus-visible{gap:7px;padding:0 16px 0 13px;background:var(--card);color:var(--ink);border-color:var(--ink-soft);outline:none}
-  #privacy-shield .ps-btn:hover .ps-lbl,#privacy-shield .ps-btn:focus-visible .ps-lbl{max-width:80px;opacity:1;transition:max-width .32s cubic-bezier(.3,1.2,.5,1),opacity .25s ease .06s}
+  #privacy-shield .ps-date{font-size:clamp(16px,1.7vw,21px);font-weight:500;color:var(--ink-soft)}
+  #privacy-shield .ps-date::first-letter{text-transform:uppercase}
+  #privacy-shield .ps-time{font-size:clamp(92px,17vw,196px);font-weight:600;letter-spacing:-0.045em;line-height:.95;color:var(--ink);font-variant-numeric:tabular-nums}
+  #privacy-shield .ps-notifs{display:flex;flex-direction:column;gap:7px;align-items:center}
+  #privacy-shield .ps-notifs:empty{display:none}
+  .ps-n{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:14px;background:color-mix(in srgb,var(--card) 72%,transparent);font-size:14px;font-weight:500;color:var(--ink);box-shadow:0 2px 14px rgba(0,0,0,.06)}
+  .ps-n i{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .ps-form{display:flex;align-items:center;gap:2px;width:min(300px,80vw);margin-top:14px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--card) 80%,transparent);border:0.5px solid var(--border);box-shadow:0 4px 22px rgba(0,0,0,.08);transition:border-color .2s,box-shadow .2s}
+  .ps-form:focus-within{border-color:var(--brass);box-shadow:0 0 0 4px var(--brass-soft),0 4px 22px rgba(0,0,0,.08)}
+  .ps-form input{flex:1;min-width:0;border:none !important;background:none !important;outline:none;box-shadow:none !important;font:inherit;font-size:16px;color:var(--ink);padding:8px 6px 8px 15px}
+  .ps-form button{border:none;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
+  .ps-form button[hidden]{display:none}
+  .ps-bio{background:none;color:var(--brass)} .ps-bio:hover{background:var(--brass-soft)}
+  .ps-go{background:var(--brass);color:#fff}
+  .ps-form.shake{animation:shake .4s}
   @media (prefers-reduced-motion:reduce){ #app,#privacy-shield,#privacy-shield .ps-inner{transition:opacity .08s linear,visibility 0s !important;transform:none !important} }
   /* ===== 6.0 : calendrier Notion ===== */
   .cal-chip.nt{border-left:2.5px solid var(--dot)}
@@ -910,25 +914,9 @@
   .alert-x:hover{background:var(--paper-alt);color:var(--ink)}
   .nav-item.has-alert{position:relative}
   .nav-item.has-alert::after{content:"";position:absolute;top:9px;left:28px;width:8px;height:8px;border-radius:50%;background:#FF9F0A;box-shadow:0 0 0 2px var(--paper)}
-  @media (max-width:760px){ .nav-item.has-alert::after{left:auto;right:calc(50% - 16px);top:6px} .alert{flex-wrap:wrap} .alert-b{flex-basis:calc(100% - 70px)} }
+  @media (max-width:760px){ .nav-item.has-alert::after{left:auto;right:calc(50% - 18px);top:8px} .alert{flex-wrap:wrap} .alert-b{flex-basis:calc(100% - 70px)} }
   .td-alert{display:flex;gap:8px;align-items:flex-start;text-align:left;border:none;width:100%;font:inherit;font-size:12.5px;line-height:1.35;padding:8px 10px;border-radius:10px;margin-top:8px;cursor:pointer;background:color-mix(in srgb,#FF9F0A 12%,transparent);color:var(--ink)}
   .td-alert.a-bad{background:color-mix(in srgb,var(--brick) 11%,transparent)} .td-alert.a-good{background:color-mix(in srgb,var(--green) 12%,transparent)}
-  /* ===== verrouillage ===== */
-  body.app-locked #app{visibility:hidden}
-  .td-sens{transition:filter .55s ease,opacity .55s ease}
-  #today-screen.td-locked{background:color-mix(in srgb,var(--paper) 96%,transparent)}
-  #today-screen.td-locked .td-sens{filter:blur(9px);opacity:.75;pointer-events:none;user-select:none}
-  #today-screen.td-locked .td-card button,#today-screen.td-locked .td-task-t,#today-screen.td-locked .td-offer{pointer-events:none}
-  #today-screen.td-locked .td-task .mello-check,#today-screen.td-locked .td-link,#today-screen.td-locked .td-eye{visibility:hidden}
-  .td-unlock{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:380px}
-  .td-lockmsg{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
-  .td-pw{display:flex;gap:8px;width:100%}
-  .td-pw input{flex:1;min-width:0;font:inherit;font-size:15px;padding:11px 14px;border-radius:12px;border:0.5px solid var(--border);background:var(--card);color:var(--ink)}
-  .td-pw input:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--brass-soft)}
-  .td-pw .btn{border-radius:12px;padding:0 18px}
-  .td-bio{border:none;background:none;color:var(--brass);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
-  .td-unlock.shake{animation:shake .4s}
-  .td-pop{animation:tdRise .5s cubic-bezier(.2,.9,.25,1) both}
   /* ===== réglages ===== */
   .s-page{max-width:760px;margin:0 auto}
   .s-hero{display:flex;align-items:center;gap:14px;padding:18px;border-radius:20px;background:var(--card);border:0.5px solid var(--border);margin-bottom:14px}
@@ -1100,6 +1088,56 @@
     .qn-kbd{display:none}
   }
 
+  /* ===== 6.11 : ajustements du tour d'interface ===== */
+  :root{--seg-on:var(--card)}
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){--seg-on:#48484A} }
+  :root[data-theme="dark"]{--seg-on:#48484A}
+  .ctab-ind,.mello-modes button.on,.b-tog button.on,.ctab-side.on{background:var(--seg-on) !important}
+  /* le contenu est aussi flouté à la source : rien ne reste lisible si le navigateur rend mal le voile */
+  html.privacy #view,html.privacy #today-screen > *,html.privacy .modal,html.privacy .qn-card,html.privacy .note-pop,html.privacy .sidebar{filter:blur(16px) !important}
+  main{overflow-x:clip}   /* une page qui glisse ne doit pas élargir l'écran */
+  .note-ed-wrap{border-top:0.5px solid var(--border);box-shadow:inset 0 4px 0 var(--nc),0 1px 2px rgba(0,0,0,.03)}
+  .ntd-lbl{white-space:nowrap;width:auto;min-width:46px}
+  .ntd-hour span{background:none}
+  .ntd-hour{border-top-color:transparent}
+  .ntd-hour::after{content:"";position:absolute;left:46px;right:0;top:-0.5px;border-top:0.5px solid var(--border)}
+  .ctab-side.on{color:var(--ink)}
+  .b-delta.up{color:var(--green)}
+  .ntu-toggle{display:none}
+  @media (max-width:760px){
+    .row-between > .page-title{width:100%}
+    .mello-tools .field{width:100% !important;max-width:none !important;flex:1 1 100%}
+    .finance-tabs{gap:8px}
+    .field:has(> input[id^="flex-search"]){width:100% !important;max-width:none !important}
+    .ctab{padding:9px 11px}
+    .ntu-row:nth-of-type(n+6){display:none} .nt-up.open .ntu-row{display:grid}
+    .nt-up:not(.open) .ntu-more{display:none} .nt-up.open .ntu-toggle{display:none}
+    .ntu-toggle{display:block;width:100%;border:none;background:none;color:var(--brass);font:inherit;font-size:13px;font-weight:500;padding:9px 0 3px;cursor:pointer;text-align:left}
+    /* zones tactiles : au moins ~36 px sans changer l'allure */
+    .mello-check{width:23px;height:23px}
+    .mello-check,.b-link,.nt-style-btn,.note-col{position:relative}
+    .mello-check::before,.b-link::before,.nt-style-btn::before{content:"";position:absolute;inset:-9px}
+    .mello-status,.nt-cat{min-height:28px;padding-left:12px;padding-right:12px}
+    .mello-fin{min-height:30px}
+    .nt-style-btn{width:32px;height:28px}
+    .b-tog button{padding:6px 13px;font-size:13px}
+    .nty-t{padding:4px 0 8px}
+    .note-col{width:20px;height:20px}
+    .s-cl-head{min-height:32px}
+  }
+  @media (max-width:389px){ .ctab{padding:9px 9px;font-size:13.5px} }
+  /* ===== 6.11 : calcul dans les notes, menu mobile ===== */
+  .calc-ghost{position:fixed;z-index:410;display:inline-flex;align-items:center;gap:7px;border:none;background:none;padding:0;font-family:inherit;line-height:1.3;color:var(--brass);cursor:pointer;white-space:nowrap}
+  .calc-ghost .cg-v{display:inline-flex}
+  .calc-ghost i{font-style:normal;display:inline-block;animation:cgUp .42s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i) * 28ms)}
+  .calc-ghost kbd{font:inherit;font-size:10.5px;font-weight:600;line-height:1;padding:3px 6px;border-radius:6px;background:var(--brass-soft);animation:cgFade .3s ease .16s both;transition:opacity .12s}
+  .calc-ghost.bubble{background:var(--card);padding:5px 9px;border-radius:10px;box-shadow:0 6px 22px rgba(0,0,0,.16),0 0 0 .5px var(--border)}
+  .calc-ghost.ok{pointer-events:none;animation:cgOk .42s cubic-bezier(.2,.8,.3,1) both;transform-origin:left center}
+  .calc-ghost.ok kbd{opacity:0;animation:none}
+  @keyframes cgUp{from{opacity:0;transform:translateY(.75em) scale(.7);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes cgFade{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+  @keyframes cgOk{0%{opacity:1;transform:scale(1)}35%{opacity:.9;transform:scale(1.16)}100%{opacity:0;transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){ .calc-ghost,.calc-ghost *{animation:none !important} .calc-ghost.ok{display:none} }
   .sync-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
   .sync-state i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
   .sync-state.err i{background:var(--brick)}
@@ -1442,18 +1480,18 @@
     #toast-container{top:calc(90px + env(safe-area-inset-top, 0px));right:14px}
     .sidebar{
       position:fixed;left:50%;bottom:18px;top:auto;transform:translate3d(-50%,0,0);
-      width:auto;max-width:calc(100% - 24px);height:auto;margin:0;
+      width:calc(100% - 28px);max-width:440px;height:auto;margin:0;
       flex-direction:row;align-items:center;justify-content:center;
-      gap:2px;padding:7px 8px;
+      gap:2px;padding:7px;
       background:var(--sidebar-bg-mobile);
       -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
-      border-radius:22px;border:0.5px solid var(--border);
+      border-radius:28px;border:0.5px solid var(--border);
       box-shadow:0 10px 32px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.4), inset 0 0 0 0.5px rgba(255,255,255,0.15);
       z-index:60;
     }
-    #nav-pill{border-radius:15px;transition:transform .4s cubic-bezier(.34,1.15,.64,1), width .35s ease, height .35s ease}
+    #nav-pill{border-radius:21px;transition:transform .4s cubic-bezier(.34,1.15,.64,1), width .35s ease, height .35s ease}
     #mobile-nav-blur{
-      display:block;position:fixed;left:0;right:0;bottom:0;height:100px;
+      display:block;position:fixed;left:0;right:0;bottom:0;height:124px;
       -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
       -webkit-mask-image:linear-gradient(to top, black 35%, transparent 100%);
       mask-image:linear-gradient(to top, black 35%, transparent 100%);
@@ -1463,11 +1501,11 @@
     .nav-spacer{display:none}
     .nav-version{display:none}
     .nav-divider{display:none}
-    .nav-item{flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:68px;padding:7px 6px;border-radius:15px;font-size:10px;text-align:center;transition:color .2s ease,transform .12s ease;position:relative;z-index:1;background:none !important}
+    .nav-item{flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1 1 0;min-width:0;padding:10px 2px 9px;border-radius:21px;font-size:11.5px;text-align:center;transition:color .2s ease,transform .12s ease;position:relative;z-index:1;background:none !important}
     .nav-item:active{transform:scale(0.88)}
     .nav-item svg{transition:transform .35s cubic-bezier(.34,1.4,.64,1)}
     .nav-item.active svg{transform:scale(1.1)}
-    .nav-item svg{width:20px;height:20px}
+    .nav-item svg{width:25px;height:25px}
     .settings-row{flex-direction:column;align-items:flex-start;gap:10px}
     .segmented{background:none;padding:0;gap:8px;width:100%}
     .segment{flex:1;background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:9px 6px;box-shadow:none}
@@ -1475,7 +1513,7 @@
     .mois-date-full{display:none}
     .mois-date-compact{display:inline}
     .main-outer{padding:0;display:block}
-    main{padding:calc(1.25rem + env(safe-area-inset-top, 0px) + 3vh) 1.25rem 6rem;max-width:100%;background:none;border-radius:0;box-shadow:none}
+    main{padding:calc(1.25rem + env(safe-area-inset-top, 0px) + 3vh) 1.25rem 8rem;max-width:100%;background:none;border-radius:0;box-shadow:none}
     .metrics-grid{grid-template-columns:1fr 1fr}
     .page-title{font-size:27px}
     .hero-total{font-size:38px}
@@ -1484,7 +1522,7 @@
   }
 
   @media (max-width:480px){
-    main{padding:calc(1rem + env(safe-area-inset-top, 0px) + 3vh) 1rem 6rem}
+    main{padding:calc(1rem + env(safe-area-inset-top, 0px) + 3vh) 1rem 8rem}
     .hero-total{font-size:32px}
     .metrics-grid{grid-template-columns:1fr 1fr;gap:8px}
     .row-between{align-items:flex-start}
@@ -1577,11 +1615,11 @@
 
 <div id="toast-container"></div>
 <div id="modal-root"></div>
-<div id="privacy-shield" aria-hidden="true"><div class="ps-inner"><div class="ps-time" id="ps-time"></div><button class="ps-btn" data-action="privacy-off" title="Réafficher (Échap × 2)" aria-label="Réafficher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg><span class="ps-lbl">Afficher</span></button></div></div>
+<div id="privacy-shield" role="dialog" aria-label="Cockpit verrouillé" aria-hidden="true"><div class="ps-inner"><div class="ps-date" id="ps-date"></div><div class="ps-time" id="ps-time"></div><div class="ps-notifs" id="ps-notifs"></div><form class="ps-form" id="ps-form"><input type="password" id="ps-pass" placeholder="Mot de passe" autocomplete="current-password" aria-label="Mot de passe"><button type="button" class="ps-bio" id="ps-bio" hidden title="Face ID / Touch ID" aria-label="Déverrouiller avec Face ID ou Touch ID"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 5.5A8.5 8.5 0 0 1 20.5 12v1.5M3.5 12a8.4 8.4 0 0 1 1-4M12 7.5a4.5 4.5 0 0 1 4.5 4.5c0 3-.3 5.2-1 7.5M7.5 12A4.5 4.5 0 0 1 9 8.6M7.5 12c0 2.3-.4 4.2-1.3 6M12 12c0 3.4-.5 6-1.6 8.5"/></svg></button><button type="submit" class="ps-go" aria-label="Déverrouiller"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div></div>
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.10.0";
+const APP_VERSION = "6.11.0";
 
 async function checkForUpdate(manual){
   try{
@@ -1713,7 +1751,8 @@ const CHANGELOG = [
   { version: "6.7.2", date: "2026-12-22", notes: "Missions : les sections « Urgent » et « Moins urgent » s'appellent désormais « Principale » et « Secondaire » (tableau, calendrier, choix de l'importance, Résumé). Tes tâches ne bougent pas." },
   { version: "6.8.0", date: "2026-12-22", notes: "Tâches : le commentaire devient une vraie zone de texte sur plusieurs lignes dans « Détails de la tâche », et sa colonne est plus large dans le tableau. Missions : la section « Terminé » devient « Terminée » (ainsi que « Terminée le »). Statistiques : la carte d'activité ne compte plus que les tâches réalisées ; le graphique des tâches terminées peut maintenant s'afficher par semaine ou par jour." },
   { version: "6.9.0", date: "2026-12-22", notes: "Nouvelle ouverture de l'app : après le mot de passe, l'écran de verrouillage s'efface en douceur et un écran « Aujourd'hui » apparaît avec les tâches du jour (à cocher directement), l'offre en cours et le solde (masquable). Entrée, Échap ou « Entrer dans Cockpit » pour continuer : le menu et la page arrivent ensuite en cascade. L'écran se rouvre en cliquant sur le logo Cockpit et se désactive dans Réglages." },
-  { version: "6.10.0", date: "2026-12-22", notes: "Boulot : nouvel onglet Notes (titres, sous-titres, listes, cases à cocher, liens, surligneurs, encadrés, raccourcis Markdown et menu « / »), avec rattachement aux tâches et transformation d'une ligne en tâche ; note rapide de partout avec ⌥N. Statistiques devient un bouton à part, à droite des onglets. ⌘Z annule la dernière modification. Indicateur de synchro permanent (« synchronisé il y a 2 min », « hors ligne · 3 modifications en attente »). Verrouillage automatique après 4 min d'inactivité (réglable) : retour à l'écran « Aujourd'hui » avec le solde flouté, déverrouillage sur place. Alertes intelligentes dans Finance (relevé du mois non saisi, variation inhabituelle d'un compte, patrimoine en baisse). Réglages entièrement réorganisés." }
+  { version: "6.10.0", date: "2026-12-22", notes: "Boulot : nouvel onglet Notes (titres, sous-titres, listes, cases à cocher, liens, surligneurs, encadrés, raccourcis Markdown et menu « / »), avec rattachement aux tâches et transformation d'une ligne en tâche ; note rapide de partout avec ⌥N. Statistiques devient un bouton à part, à droite des onglets. ⌘Z annule la dernière modification. Indicateur de synchro permanent (« synchronisé il y a 2 min », « hors ligne · 3 modifications en attente »). Verrouillage automatique après 4 min d'inactivité (réglable) : retour à l'écran « Aujourd'hui » avec le solde flouté, déverrouillage sur place. Alertes intelligentes dans Finance (relevé du mois non saisi, variation inhabituelle d'un compte, patrimoine en baisse). Réglages entièrement réorganisés." },
+  { version: "6.11.0", date: "2026-12-23", notes: "Un seul écran de verrouillage, pour l'inactivité comme pour Échap × 2 : l'app floutée, l'heure en grand, les notifications importantes (sans nom ni montant) et le mot de passe ou Touch ID. Au déverrouillage, tu reprends exactement où tu en étais. Notes : calcul automatique, « 12*3= » propose le résultat et Tab l'insère (pourcentages et euros compris). Menu mobile plus grand. Ajustements d'interface." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -2484,10 +2523,10 @@ function shuffledDemo(arr){ return arr.slice().sort(() => Math.random() - 0.5); 
 const DEMO_ACCOUNT_NAMES = ["Livret A", "Compte courant", "PEL", "Assurance vie", "Trade Republic", "Livret jeune", "LDDS"];
 const DEMO_ACCOUNT_TYPES = ["Livret", "Courant", "Epargne", "Assurance vie", "Investissement"];
 const DEMO_BUSINESS_CLIENTS = ["Atelier Nord", "Studio Lumen", "Cabinet Vermeil", "Kastel Digital", "Maison Ferro", "Blanchard et Co", "Nova Craft"];
-const DEMO_BUSINESS_SERVICES = ["Prestation graphique", "Conseil branding", "Creation logo", "Refonte identite", "Site vitrine", "Charte graphique"];
+const DEMO_BUSINESS_SERVICES = ["Prestation graphique", "Conseil branding", "Création logo", "Refonte identité", "Site vitrine", "Charte graphique"];
 const DEMO_JOB_COMPANIES = ["Doctolib", "Back Market", "Ledger", "Alan", "Qonto", "Contentsquare", "PayFit", "Swile"];
-const DEMO_JOB_TITLES = ["Charge de communication", "Brand Manager", "UX Designer", "Chef de projet marketing", "Responsable communication"];
-const DEMO_JOB_STATUSES = ["Envoyee", "Relancee", "Entretien prevu", "En attente", "Refusee"];
+const DEMO_JOB_TITLES = ["Chargé de communication", "Brand Manager", "UX Designer", "Chef de projet marketing", "Responsable communication"];
+const DEMO_JOB_STATUSES = ["Envoyée", "Relancée", "Entretien prévu", "En attente", "Refusée"];
 
 function generateDemoAccountsAndSnapshots(){
   const numAccounts = randInt(3, 5);
@@ -2517,7 +2556,7 @@ function generateDemoAccountsAndSnapshots(){
 
 function generateDemoFlexData(kind){
   if (kind === "business"){
-    const cols = ["Date", "Libelle", "Montant"].map(function(label){ return { id: uid("col"), label: label }; });
+    const cols = ["Date", "Libellé", "Montant"].map(function(label){ return { id: uid("col"), label: label }; });
     const rows = [];
     const n1 = randInt(4, 7);
     for (let i = 0; i < n1; i++){
@@ -2525,7 +2564,7 @@ function generateDemoFlexData(kind){
       const cells = {};
       cells[cols[0].id] = d.toLocaleDateString("fr-FR");
       cells[cols[1].id] = pickOne(DEMO_BUSINESS_CLIENTS) + " - " + pickOne(DEMO_BUSINESS_SERVICES);
-      cells[cols[2].id] = randInt(150, 3200) + ",00 EUR";
+      cells[cols[2].id] = randInt(150, 3200) + ",00 €";
       rows.push({ id: uid("row"), cells: cells, color: Math.random() < 0.3 ? pickOne(ACCOUNT_COLORS) : null });
     }
     return { tables: [{ id: uid("tbl"), title: "Facturation", columns: cols, rows: rows }] };
@@ -2645,28 +2684,114 @@ async function hashPassword(password, salt){
    Le mot de passe n'est connu qu'au moment où il est tapé : on en garde alors une copie chiffrée (AES-256)
    avec une clé non exportable rangée dans IndexedDB. Jamais synchronisée, jamais exportée. */
 const PW_VAULT_KEY = "finance_pw_vault";
-/* Flou de confidentialité : Échap deux fois de suite (< 0,45 s) ou Ctrl/Cmd + Maj + U */
-let psClock = null;
-function psTick(){ const el = document.getElementById("ps-time"); if (el) el.textContent = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); }
-function setPrivacy(on){
-  clearInterval(psClock);
-  if (on) { psTick(); psClock = setInterval(psTick, 5000); }
-  document.documentElement.classList.toggle("privacy", !!on);
+const SETTINGS_BTN = '<button class="btn-ghost btn-sm settings-shortcut" data-action="go-reglages" title="Réglages"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></button>';
+/* ============ ÉCRAN DE VERROUILLAGE ============
+   Un seul écran pour le verrouillage automatique et pour le raccourci (Échap × 2, Ctrl/Cmd + Maj + U).
+   Il se pose par-dessus l'app sans rien démonter : page, défilement, fenêtre ouverte et curseur
+   se retrouvent tels quels au déverrouillage. */
+let psClock = null, lockBack = null, lockTry = 0;
+var appLockedState = false;
+function psNotifs(){
+  // Volontairement sans nom de tâche, d'offre ni montant : l'écran reste visible de tous.
+  const out = [], today = melloDayStr(0);
+  try {
+    const late = melloAttention(getMello()).late.length;
+    if (late) out.push(["#FF3B30", late + " tâche" + (late > 1 ? "s" : "") + " en retard"]);
+    const acts = ntActions(today, today);
+    const nl = acts.filter(a => a.kind === "start" && a.cat === "newsletter").length;
+    if (nl) out.push(["#0A84FF", nl > 1 ? nl + " newsletters à envoyer aujourd'hui" : "Newsletter à envoyer aujourd'hui"]);
+    const ends = acts.filter(a => a.kind === "end").length;
+    if (ends) out.push(["#FF9F0A", ends > 1 ? ends + " fins d'opération à gérer ce soir" : "Une opération se termine ce soir"]);
+    if (smartAlerts().some(a => /^(releve|stale)-/.test(a.id))) out.push(["#30B0C7", "Relevé du mois à saisir"]);
+    const si = syncInfo(); if (si && si.st === "err") out.unshift(["#FF3B30", "Synchronisation en échec"]);
+  } catch(e){}
+  return out.slice(0, 3);
+}
+function psTick(){
+  const now = new Date(), el = document.getElementById("ps-time"), d = document.getElementById("ps-date"), n = document.getElementById("ps-notifs");
+  if (el) el.textContent = now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  if (d) d.textContent = now.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  if (n) { const h = psNotifs().map(x => '<div class="ps-n"><i style="background:' + x[0] + '"></i>' + mEsc(x[1]) + '</div>').join(""); if (n._h !== h) { n._h = h; n.innerHTML = h; } }
+}
+function lockApp(){
+  const app = document.getElementById("app");
+  if (appLockedState || !app || app.style.display === "none" || !getAuth()) return;
+  const a = document.activeElement, s = getSelection();
+  lockBack = { el: a && a !== document.body ? a : null, id: a && a.id, node: s.rangeCount ? s.anchorNode : null, off: s.anchorOffset, ss: null };
+  try { if (a && a.selectionStart != null) lockBack.ss = [a.selectionStart, a.selectionEnd]; } catch(e){}
+  appLockedState = true;
+  if (typeof calcHide === "function") calcHide();
+  hidePassword();
+  const inp = document.getElementById("ps-pass"), bio = document.getElementById("ps-bio");
+  inp.value = ""; bio.hidden = !hasBiometricEnabled();
+  document.getElementById("ps-form").classList.remove("shake");
+  psTick(); clearInterval(psClock); psClock = setInterval(psTick, 5000);
   const sh = document.getElementById("privacy-shield");
-  if (sh) sh.setAttribute("aria-hidden", on ? "false" : "true");
-  if (on) { hidePassword(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+  Array.from(document.body.children).forEach(c => { if (c !== sh && !/^(SCRIPT|STYLE)$/.test(c.tagName) && !c.inert) { c.inert = true; c._psInert = true; } });
+  sh.setAttribute("aria-hidden", "false");
+  document.documentElement.classList.add("privacy");
+  if (matchMedia("(hover:hover)").matches) inp.focus({ preventScroll: true }); else if (a && a.blur) a.blur();   // sur mobile, le clavier ne s'ouvre qu'au toucher
+}
+function unlockScreen(){
+  if (!appLockedState) return;
+  appLockedState = false; lockTry++; lastActivity = Date.now(); lastEscAt = 0;
+  clearInterval(psClock);
+  const sh = document.getElementById("privacy-shield"), inp = document.getElementById("ps-pass");
+  inp.value = ""; inp.blur();
+  Array.from(document.body.children).forEach(c => { if (c._psInert) { c.inert = false; c._psInert = false; } });
+  document.documentElement.classList.remove("privacy");
+  sh.setAttribute("aria-hidden", "true");
+  const b = lockBack; lockBack = null;
+  if (!b || !b.el) return;
+  const el = b.el.isConnected ? b.el : b.id ? document.getElementById(b.id) : null;
+  if (!el || !el.focus) return;
+  el.focus({ preventScroll: true });
+  try {
+    if (b.ss) el.setSelectionRange(b.ss[0], b.ss[1]);
+    else if (el.isContentEditable && b.node && el.contains(b.node)) noteCaret(b.node, b.off);
+  } catch(e){}
+}
+async function lockCheckPass(final){
+  const auth = getAuth(), inp = document.getElementById("ps-pass"), v = inp.value, n = ++lockTry;
+  if (!auth || !v) { if (final && !v && hasBiometricEnabled()) lockBio(); return; }
+  const h = await hashPassword(v, auth.salt);
+  if (h === auth.hash) { if (appLockedState && (final || n === lockTry)) { rememberPassword(v); unlockScreen(); } return; }
+  if (!final || !appLockedState) return;
+  const f = document.getElementById("ps-form"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+  inp.value = ""; inp.placeholder = "Mot de passe incorrect"; inp.focus();
+  setTimeout(() => { inp.placeholder = "Mot de passe"; }, 1800);
+}
+let lockBioBusy = false;
+async function lockBio(){
+  if (lockBioBusy || !appLockedState) return;
+  lockBioBusy = true;
+  const ok = await biometricCheck();
+  lockBioBusy = false;
+  if (ok) unlockScreen();
+  else if (appLockedState) { const inp = document.getElementById("ps-pass"); if (matchMedia("(hover:hover)").matches) inp.focus(); }
 }
 let lastEscAt = 0;
 document.addEventListener("keydown", (e) => {
-  const on = document.documentElement.classList.contains("privacy");
-  if ((e.metaKey || e.ctrlKey) && e.shiftKey && !e.altKey && e.code === "KeyU") { e.preventDefault(); e.stopImmediatePropagation(); setPrivacy(!on); return; }
+  const on = appLockedState;
+  if ((e.metaKey || e.ctrlKey) && e.shiftKey && !e.altKey && e.code === "KeyU") { e.preventDefault(); e.stopImmediatePropagation(); if (!on) lockApp(); return; }
   if (e.key === "Escape" && !e.repeat) {
     const now = performance.now();
-    if (now - lastEscAt < 450) { lastEscAt = 0; e.preventDefault(); e.stopImmediatePropagation(); setPrivacy(!on); return; }
+    if (now - lastEscAt < 450) {
+      lastEscAt = 0; e.preventDefault(); e.stopImmediatePropagation();
+      if (!on) lockApp(); else if (hasBiometricEnabled()) lockBio();   // Échap × 2 sur l'écran verrouillé : demande Touch ID
+      return;
+    }
     lastEscAt = now;
   }
-  if (on) { e.preventDefault(); e.stopImmediatePropagation(); }   // pendant le flou, le clavier ne touche pas à l'app
+  if (!on) return;
+  const inp = document.getElementById("ps-pass");
+  if (e.target && e.target.closest && e.target.closest("#privacy-shield")) { if (e.key === "Escape") inp.value = ""; e.stopImmediatePropagation(); return; }
+  if (e.key.length === 1 && !e.metaKey && !e.ctrlKey) { inp.focus(); return; }   // taper n'importe où remplit le mot de passe
+  e.preventDefault(); e.stopImmediatePropagation();
 }, true);
+document.getElementById("ps-form").addEventListener("submit", e => { e.preventDefault(); lockCheckPass(true); });
+document.getElementById("ps-pass").addEventListener("input", () => lockCheckPass(false));   // s'ouvre dès que le mot de passe est complet
+document.getElementById("ps-bio").addEventListener("click", lockBio);
 function pwVaultDb(){
   return new Promise((res, rej) => {
     const r = indexedDB.open("cockpit-secure", 1);
@@ -3092,7 +3217,7 @@ function updateNavPill(){
   pill.style.transition = instant ? "none" : "";
   pill.style.width = itemRect.width + "px";
   pill.style.height = itemRect.height + "px";
-  pill.style.transform = "translate(" + (itemRect.left - parentRect.left) + "px, " + (itemRect.top - parentRect.top) + "px)";
+  pill.style.transform = "translate(" + (itemRect.left - parentRect.left - sidebar.clientLeft) + "px, " + (itemRect.top - parentRect.top - sidebar.clientTop) + "px)";
   if (instant) {
     void pill.offsetWidth;
     pill.style.transition = "";
@@ -3210,13 +3335,10 @@ function todayHTML(){
     todayBottomHTML() + '</div>';
 }
 function todayBottomHTML(){
-  if (todayLocked) return '<div class="td-bottom td-unlock-wrap"><div class="td-unlock"><div class="td-lockmsg"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Verrouillé après ' + autoLockMin() + ' min sans activité</div><div class="td-pw"><input type="password" id="td-pass" placeholder="Mot de passe" autocomplete="current-password" aria-label="Mot de passe"><button class="btn btn-primary primary" data-td="unlock">Déverrouiller</button></div>' + (hasBiometricEnabled() ? '<button class="td-bio" data-td="bio">Face ID / Touch ID</button>' : '') + '</div></div>';
   return '<div class="td-bottom"><button class="btn btn-primary primary td-enter" data-td="close">Entrer dans Cockpit</button><span class="td-kbd">ou appuie sur <kbd>Entrée</kbd></span></div>';
 }
-var todayLocked = false;
 let todayOpenedAt = 0;
-function openTodayScreen(opts){
-  todayLocked = !!(opts && opts.locked);
+function openTodayScreen(){
   let el = document.getElementById("today-screen");
   if (!el) {
     el = document.createElement("div"); el.id = "today-screen"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Aujourd'hui");
@@ -3224,16 +3346,14 @@ function openTodayScreen(opts){
     el.addEventListener("click", todayClick);
   }
   el.innerHTML = todayHTML();
-  el.classList.toggle("td-locked", todayLocked);
   el.classList.remove("td-out"); void el.offsetWidth; el.classList.add("td-in");
   document.body.classList.add("td-open");
   todayOpenedAt = Date.now();
   if (notionCfg() && !isDemoActive()) { const at0 = (notionCache() || {}).at; Promise.resolve(notionRefresh(false)).then(() => { if (((notionCache() || {}).at) !== at0) setTimeout(todayRefresh, 700); }).catch(() => {}); }
-  setTimeout(() => { const b = el.querySelector(todayLocked ? "#td-pass" : ".td-enter"); if (b) b.focus({ preventScroll: true }); }, todayLocked ? 400 : 50);
+  setTimeout(() => { const b = el.querySelector(".td-enter"); if (b && !appLockedState) b.focus({ preventScroll: true }); }, 50);
 }
-function todayRefresh(){ const el = document.getElementById("today-screen"); if (!el || el.classList.contains("td-out")) return; const sc = el.scrollTop; const pw = el.querySelector("#td-pass"), pv = pw ? pw.value : "", pf = pw && document.activeElement === pw; el.classList.remove("td-in"); el.innerHTML = todayHTML(); el.scrollTop = sc; const p2 = el.querySelector("#td-pass"); if (p2) { p2.value = pv; if (pf) p2.focus(); } }
+function todayRefresh(){ const el = document.getElementById("today-screen"); if (!el || el.classList.contains("td-out")) return; const sc = el.scrollTop; el.classList.remove("td-in"); el.innerHTML = todayHTML(); el.scrollTop = sc; }
 function closeTodayScreen(then){
-  if (todayLocked) return;
   const el = document.getElementById("today-screen"); if (!el || el.classList.contains("td-out")) { if (then) then(); return; }
   el.classList.remove("td-in"); el.classList.add("td-out");
   document.body.classList.remove("td-open");
@@ -3243,7 +3363,6 @@ function closeTodayScreen(then){
   setTimeout(done, melloReducedMotion() ? 0 : 380);
 }
 function todayClick(e){
-  if (todayLocked) { const lb = e.target.closest("[data-td]"); if (lb && lb.dataset.td === "unlock") todayUnlock(false); else if (lb && lb.dataset.td === "bio") todayUnlock(true); return; }
   const b = e.target.closest("[data-td]");
   if (!b) { if (e.target.id === "today-screen" || e.target.classList.contains("td-wrap")) closeTodayScreen(); return; }
   e.stopPropagation();
@@ -3260,7 +3379,6 @@ function todayClick(e){
 }
 document.addEventListener("keydown", e => {
   const el = document.getElementById("today-screen"); if (!el || el.classList.contains("td-out")) return;
-  if (todayLocked) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); } else if (e.key === "Enter" && e.target && e.target.id === "td-pass") { e.preventDefault(); e.stopPropagation(); todayUnlock(false); } return; }
   if (e.key === "Escape" || (e.key === "Enter" && Date.now() - todayOpenedAt > 500 && !(e.target && e.target.closest && e.target.closest("[data-td]:not(.td-enter)")))) { e.preventDefault(); if (e.key === "Enter") e.stopPropagation(); closeTodayScreen(); }
 }, true);
 
@@ -3423,6 +3541,10 @@ function render(){
     tabSwitch = placeTabs(tabGroup[0], tabGroup[1].indexOf(currentView));
   } else lastTabState = null;
   if (currentView === "dashboard") { const al = renderAlertsHTML(); if (al) { const rb = view.querySelector(".row-between"); if (rb) rb.insertAdjacentHTML("afterend", al); else view.insertAdjacentHTML("afterbegin", al); } }
+  if (currentView !== "reglages" && !view.querySelector(".settings-shortcut")) {
+    const pt = view.querySelector(".page-title");
+    if (pt) { pt.style.display = "flex"; pt.style.alignItems = "center"; pt.style.justifyContent = "space-between"; pt.insertAdjacentHTML("beforeend", SETTINGS_BTN); }
+  }
   if (currentView === "boulot-notes") notesAfterRender();
   updateAlertDot();
   attachViewHandlers();
@@ -5167,7 +5289,7 @@ function renderNtUpcoming(){
     html += '<div class="ntu-row' + (a.day === today ? ' now' : '') + '" data-action="nt-open-day" data-date="' + a.day + '"><span class="ntu-day">' + (a.day !== last ? lbl(a.day) : '') + '</span><span class="ntu-ic" style="color:' + a.color + '">' + icon[a.kind] + '</span><span class="ntu-t">' + mEsc(a.text) + '</span></div>';
     last = a.day;
   });
-  return '<div class="nt-up"><div class="nt-up-h">À prévoir</div>' + html + (acts.length > 8 ? '<div class="ntu-more">+ ' + (acts.length - 8) + ' autres rappels dans les 3 jours</div>' : '') + '</div>';
+  return '<div class="nt-up"><div class="nt-up-h">À prévoir</div>' + html + (acts.length > 8 ? '<div class="ntu-more">+ ' + (acts.length - 8) + ' autre' + (acts.length > 9 ? 's' : '') + ' rappel' + (acts.length > 9 ? 's' : '') + ' dans les 3 jours</div>' : '') + (acts.length > 4 ? '<button class="ntu-toggle" data-action="ntu-open">Tout afficher (' + Math.min(8, acts.length) + ')</button>' : '') + '</div>';
 }
 function renderNtLegend(events){
   const cats = ntCatCfg(), hide = ntHiddenCats(), count = {};
@@ -5692,6 +5814,7 @@ function pctDelta(cur, prev){
   if (prev == null) return "";
   if (prev === 0) return cur ? '<span class="b-delta up">nouveau</span>' : '';
   const p = Math.round((cur - prev) / prev * 100);
+  if (p >= 300) return '<span class="b-delta up">×' + Math.round(cur / prev) + ' vs période préc.</span>';   // « +4400 % » ne parle à personne
   return '<span class="b-delta ' + (p >= 0 ? 'up' : 'down') + '">' + (p >= 0 ? '+' : '') + p + ' % vs période préc.</span>';
 }
 function renderBoulotStats(){
@@ -6129,8 +6252,7 @@ function renderReglages(){
     sGroup("securite", "Sécurité",
       sRow("key", "#8E8E93", "Mot de passe", pwBlock, '<div class="s-btns">' + pwCtl + '</div>', bio ? "stack" : "") +
       sRow("face", "#30D158", "Face ID / Touch ID", bio ? "Actif : déverrouille l'app sans taper le mot de passe." : "Déverrouille l'app avec la biométrie de cet appareil.", bio ? '<button class="btn btn-sm btn-danger danger" data-action="disable-biometric">Désactiver</button>' : '<button class="btn btn-sm" data-action="enable-biometric">Activer</button>') +
-      sRow("lock", "#0A84FF", "Verrouillage automatique", "Après une période sans activité, retour à l'écran « Aujourd'hui » avec le solde flouté.", '<select id="autolock-sel" class="s-select" aria-label="Délai de verrouillage">' + [[0, "Jamais"], [1, "1 min"], [4, "4 min"], [10, "10 min"], [30, "30 min"]].map(o => '<option value="' + o[0] + '"' + (al === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join("") + '</select>') +
-      sRow("blur", "#BF5AF2", "Flou de confidentialité", "Deux fois <kbd>Échap</kbd> ou <kbd>Ctrl/Cmd</kbd> + <kbd>Maj</kbd> + <kbd>U</kbd> floute tout l'écran.", '<button class="btn btn-sm" data-action="privacy-on">Flouter</button>')
+      sRow("lock", "#0A84FF", "Verrouillage", "Floute l'app après un moment sans activité, ou tout de suite avec <kbd>Échap</kbd> deux fois. Tu reprends où tu en étais.", '<select id="autolock-sel" class="s-select" aria-label="Délai de verrouillage">' + [[0, "Jamais"], [1, "1 min"], [4, "4 min"], [10, "10 min"], [30, "30 min"]].map(o => '<option value="' + o[0] + '"' + (al === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join("") + '</select>')
     ) +
 
     sGroup("connexions", "Connexions",
@@ -6494,8 +6616,6 @@ document.body.addEventListener("click", (e) => {
   else if (action === "change-password") openChangePasswordForm();
   else if (action === "reveal-password") revealPassword();
   else if (action === "hide-password") hidePassword();
-  else if (action === "privacy-off") setPrivacy(false);
-  else if (action === "privacy-on") setPrivacy(true);
   else if (action === "enable-biometric") enableBiometricUnlock();
   else if (action === "disable-biometric") disableBiometricUnlock();
   else if (action === "save-password") savePasswordChange();
@@ -6546,7 +6666,8 @@ document.body.addEventListener("click", (e) => {
   else if (action === "open-today") openTodayScreen();
   else if (action === "alert-go") setView(el.dataset.v);
   else if (action === "alert-dismiss") { const dd = loadJSON(ALERTS_DISMISS_KEY, {}) || {}; dd[el.dataset.id] = Date.now(); localStorage.setItem(ALERTS_DISMISS_KEY, JSON.stringify(dd)); const card = el.closest(".alert"); if (card) { card.classList.add("out"); setTimeout(render, 220); } else render(); }
-  else if (action === "lock-now") { lockToToday(); }
+  else if (action === "lock-now") lockApp();
+  else if (action === "ntu-open") { const u = el.closest(".nt-up"); if (u) u.classList.add("open"); }
   else if (action === "s-jump") { const t = document.getElementById("sg-" + el.dataset.id); if (t) t.scrollIntoView({ behavior: melloReducedMotion() ? "auto" : "smooth", block: "start" }); }
   else if (action === "note-new") noteNew();
   else if (action === "note-open") noteOpen(id);
@@ -6801,48 +6922,16 @@ window.addEventListener("online", () => { refreshSyncInd(); if (syncPending() > 
 /* ============ VERROUILLAGE AUTOMATIQUE ============ */
 const AUTOLOCK_KEY = "finance_autolock_min";
 function autoLockMin(){ const v = localStorage.getItem(AUTOLOCK_KEY); return v === null ? 4 : (+v || 0); }
-var lastActivity = Date.now(), appLockedState = false, lastMoveAct = 0;
+var lastActivity = Date.now(), lastMoveAct = 0;
 ["pointerdown", "keydown", "wheel", "touchstart", "scroll", "input"].forEach(ev => document.addEventListener(ev, () => { lastActivity = Date.now(); }, { passive: true, capture: true }));
 document.addEventListener("pointermove", () => { const n = Date.now(); if (n - lastMoveAct > 1000) { lastMoveAct = n; lastActivity = n; } }, { passive: true });
 function autoLockCheck(){
   const m = autoLockMin(); if (!m || appLockedState) return;
   const app = document.getElementById("app"); if (!app || app.style.display === "none" || !getAuth()) return;
-  if (Date.now() - lastActivity >= m * 60000) lockToToday();
+  if (Date.now() - lastActivity >= m * 60000) lockApp();
 }
 setInterval(autoLockCheck, 5000);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") autoLockCheck(); });
-function lockToToday(){
-  if (appLockedState) return;
-  if (typeof qnClose === "function") qnClose(true);
-  try { closeModal(); } catch(e){}
-  appLockedState = true;
-  document.body.classList.add("app-locked");
-  openTodayScreen({ locked: true });
-}
-async function todayUnlock(viaBio){
-  const auth = getAuth(); if (!auth) return;
-  if (viaBio) {
-    if (!(await biometricCheck())) { toast("Authentification impossible — utilise ton mot de passe.", "error"); return; }
-  } else {
-    const inp = document.getElementById("td-pass"); if (!inp) return;
-    const h = await hashPassword(inp.value, auth.salt);
-    if (h !== auth.hash) {
-      toast("Mot de passe incorrect.", "error");
-      const f = document.querySelector(".td-unlock"); if (f) { f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); }
-      inp.value = ""; inp.focus(); return;
-    }
-    rememberPassword(inp.value);
-  }
-  appLockedState = false; lastActivity = Date.now();
-  document.body.classList.remove("app-locked");
-  const el = document.getElementById("today-screen"); if (!el) return;
-  todayLocked = false;
-  el.classList.remove("td-locked");
-  const b = el.querySelector(".td-bottom");
-  if (b) { b.outerHTML = todayBottomHTML(); const nb = el.querySelector(".td-bottom"); if (nb) { nb.classList.add("td-pop"); const e2 = nb.querySelector(".td-enter"); if (e2) e2.focus({ preventScroll: true }); } }
-  todayOpenedAt = Date.now();
-}
-
 /* ============ ALERTES INTELLIGENTES (Finance) ============ */
 const ALERTS_DISMISS_KEY = "finance_alerts_dismissed";
 function monthsBetween(a, b){ const [ya, ma] = a.split("-").map(Number), [yb, mb] = b.split("-").map(Number); return (yb - ya) * 12 + (mb - ma); }
@@ -7012,7 +7101,7 @@ function renderBoulotNotes(){
       '<button class="note-ic" data-action="note-delete" title="Supprimer la note"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div></div>' +
     noteTasksHTML(n) + noteToolbarHTML() +
     '<div class="note-ed" id="note-ed" data-id="' + n.id + '" contenteditable="true" spellcheck="true" data-ph="Écris ici… tape / pour insérer un bloc">' + noteSanitize(n.html) + '</div>' +
-    '<div class="note-foot"><span>Modifiée ' + noteRel(n.updated) + '</span><span class="note-hint"><kbd>#</kbd> titre · <kbd>-</kbd> liste · <kbd>[]</kbd> case · <kbd>/</kbd> menu · <kbd>⌥N</kbd> note rapide</span></div></div>';
+    '<div class="note-foot"><span>Modifiée ' + noteRel(n.updated) + '</span><span class="note-hint"><kbd>#</kbd> titre · <kbd>-</kbd> liste · <kbd>[]</kbd> case · <kbd>/</kbd> menu · <kbd>2+2=</kbd> calcul · <kbd>⌥N</kbd> note rapide</span></div></div>';
   return '<div class="row-between"><h1 class="page-title" style="margin:0">Notes</h1><div class="header-actions"><button class="btn btn-primary btn-sm primary" data-action="note-new" title="Nouvelle note (⌥N pour une note rapide)">+ Nouvelle note</button></div></div>' +
     '<div class="notes-layout' + (n ? ' has-note' : '') + '"><aside class="notes-side"><div class="notes-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="notes-q" type="search" placeholder="Rechercher" value="' + mEsc(notesQ) + '" autocomplete="off"></div><div class="notes-list" id="notes-list">' + noteListHTML() + '</div></aside>' +
     '<section class="notes-main">' + main + '</section></div>';
@@ -7215,7 +7304,11 @@ function noteEditorInit(ed, onChange){
     if (e.inputType === "insertText" && e.data === "/") { const b = noteBlockOf(ed); const bt = (b ? b.textContent : "").replace(/\u00a0/g, " ").trim(); if (bt === "/" || /\s\/$/.test((b ? b.textContent : ""))) noteSlashMenu(ed); }
     changed();
   });
+  ed.addEventListener("input", () => calcCheck(ed));
+  ed.addEventListener("blur", calcHide);
   ed.addEventListener("keydown", e => {
+    if (calcCur && e.key === "Tab" && !e.shiftKey) { e.preventDefault(); calcAccept(); return; }
+    if (calcCur && e.key === "Escape") { e.preventDefault(); e.stopPropagation(); calcHide(); return; }
     if (e.key === "Enter" && !e.shiftKey) {
       const b = noteBlockOf(ed);
       if (b && b.textContent.replace(/\u00a0/g, " ").trim() === "---" && b.tagName === "P") { e.preventDefault(); b.outerHTML = "<hr><p><br></p>"; const np = ed.querySelector("hr + p"); if (np) { const r = document.createRange(); r.setStart(np, 0); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } changed(); return; }
@@ -7250,6 +7343,93 @@ function noteBindToolbar(wrap, ed){
   if (!wrap) return;
   wrap.querySelectorAll(".tb-b").forEach(b => { if (b._b) return; b._b = true; b.addEventListener("mousedown", e => e.preventDefault()); b.addEventListener("click", () => noteExec(ed, b.dataset.nt)); });
 }
+/* --- Calcul automatique dans les notes : « 12*3= » propose le résultat, Tab l'insère --- */
+function calcEval(src){
+  let s = src, i = 0, ops = 0;
+  const ws = () => { while (s[i] === " ") i++; };
+  const num = () => {
+    ws(); const m = s.slice(i).match(/^(?:\d{1,3}(?: \d{3})+(?!\d)|\d+)(?:[.,]\d+)?|^[.,]\d+/); if (!m) throw 0;
+    i += m[0].length; return parseFloat(m[0].replace(/ /g, "").replace(",", "."));
+  };
+  const atom = () => {   // { v, pct }
+    ws();
+    if (s[i] === "-") { i++; const a = atom(); return { v: -a.v, pct: a.pct }; }
+    let v;
+    if (s[i] === "(") { i++; v = sum(); ws(); if (s[i] !== ")") throw 0; i++; } else v = num();
+    ws(); if (s[i] === "^") { i++; ops++; v = Math.pow(v, atom().v); ws(); }
+    if (s[i] === "%") { i++; return { v: v / 100, pct: true }; }
+    return { v, pct: false };
+  };
+  const prod = () => {
+    let a = atom();
+    for (;;) { ws(); const o = s[i]; if (o !== "*" && o !== "/") return a; i++; ops++; const b = atom(); a = { v: o === "*" ? a.v * b.v : a.v / b.v, pct: false }; }
+  };
+  const sum = () => {
+    let v = prod().v;
+    for (;;) { ws(); const o = s[i]; if (o !== "+" && o !== "-") return v; i++; ops++; const b = prod(), d = b.pct ? v * b.v : b.v; v = o === "+" ? v + d : v - d; }
+  };
+  const v = sum(); ws();
+  if (i < s.length || !ops || !isFinite(v)) throw 0;
+  return v;
+}
+function calcFromText(before){
+  const t = before.replace(/[\u00a0\u202f\u2009]/g, " ");
+  const m = t.match(/=( ?)$/); if (!m) return null;
+  let e = t.slice(0, t.length - m[0].length);
+  const spaced = / $/.test(e);
+  e = e.replace(/%\s*(?:de|du|des|sur)\s+/gi, "%*").replace(/[×✕]/g, "*").replace(/÷/g, "/").replace(/[−–]/g, "-").replace(/([\d)%€] ?)[xX](?= ?[\d(.,])/g, "$1*");
+  const suf = (e.match(/[\d\s.,+\-*\/^%()€]+$/) || [""])[0], euro = suf.indexOf("€") !== -1;
+  const x = suf.replace(/€/g, "").replace(/\s+/g, " ").trim(); if (!x || x.length > 200) return null;
+  for (let k = 0; k < x.length; k++) {
+    if (!/[\d(.,]/.test(x[k]) && !(x[k] === "-" && /[\d(]/.test(x[k + 1] || ""))) continue;
+    if (k && /[\d.,]/.test(x[k - 1])) continue;
+    try {
+      const v = calcEval(x.slice(k));
+      const r = (Math.abs(v) < 1e-9 ? 0 : v).toLocaleString("fr-FR", { minimumFractionDigits: euro && Math.abs(v % 1) > 0.004 && Math.abs(v % 1) < 0.996 ? 2 : 0, maximumFractionDigits: euro ? 2 : 4 }) + (euro ? "\u00a0€" : "");
+      return { txt: r, lead: spaced && !m[1] ? " " : "" };
+    } catch(err){}
+  }
+  return null;
+}
+var calcCur = null;   // { ed, el, res, key }
+function calcHide(){ if (calcCur) { calcCur.el.remove(); calcCur = null; } }
+function calcBefore(ed){
+  const s = getSelection(); if (!s.rangeCount || !s.isCollapsed || !ed.contains(s.anchorNode)) return null;
+  const c = s.getRangeAt(0), blk = noteBlockOf(ed) || ed, r = document.createRange();
+  r.selectNodeContents(blk); r.setEnd(c.startContainer, c.startOffset);
+  const a = document.createRange(); a.selectNodeContents(blk); a.setStart(c.startContainer, c.startOffset);
+  let rect = c.getBoundingClientRect();
+  if (!rect.height && c.startContainer.nodeType === 3 && c.startOffset) { const q = document.createRange(); q.setStart(c.startContainer, c.startOffset - 1); q.setEnd(c.startContainer, c.startOffset); const b = q.getBoundingClientRect(); rect = { left: b.right, top: b.top, height: b.height, bottom: b.bottom }; }
+  return { text: r.toString(), after: a.toString().trim(), rect, host: c.startContainer.nodeType === 1 ? c.startContainer : c.startContainer.parentElement };
+}
+function calcCheck(ed){
+  const b = calcBefore(ed), res = b && b.rect.height ? calcFromText(b.text) : null;
+  if (!res) { calcHide(); return; }
+  const key = b.text + "|" + Math.round(b.rect.left) + "|" + Math.round(b.rect.top);
+  if (calcCur && calcCur.key === key) return;
+  calcHide();
+  const el = document.createElement("button"); el.type = "button"; el.tabIndex = -1; el.className = "calc-ghost"; el.setAttribute("aria-label", "Insérer le résultat " + res.txt);
+  el.innerHTML = '<span class="cg-v">' + Array.from(res.txt).map((c, i) => '<i style="--i:' + i + '">' + (/\s/.test(c) ? "&nbsp;" : mEsc(c)) + '</i>').join("") + '</span><kbd>' + (matchMedia("(hover:hover)").matches ? "Tab" : "Insérer") + '</kbd>';
+  const cs = getComputedStyle(b.host); el.style.fontSize = cs.fontSize; el.style.fontWeight = cs.fontWeight;
+  document.body.appendChild(el);
+  let x = b.rect.left + (res.lead ? 5 : 1), y = b.rect.top + b.rect.height / 2 - el.offsetHeight / 2;
+  if (b.after || x + el.offsetWidth > Math.min(innerWidth - 8, ed.getBoundingClientRect().right + 8)) { el.classList.add("bubble"); x = Math.max(8, Math.min(x, innerWidth - el.offsetWidth - 8)); y = b.rect.bottom + 6; }
+  el.style.left = x + "px"; el.style.top = y + "px";
+  el.addEventListener("pointerdown", e => e.preventDefault());
+  el.addEventListener("mousedown", e => e.preventDefault());
+  el.addEventListener("click", calcAccept);
+  calcCur = { ed, el, res, key };
+}
+function calcAccept(){
+  if (!calcCur) return;
+  const { ed, el, res } = calcCur; calcCur = null;
+  if (document.activeElement !== ed) ed.focus();
+  el.classList.add("ok"); setTimeout(() => el.remove(), 420);
+  document.execCommand("insertText", false, res.lead + res.txt);
+}
+document.addEventListener("selectionchange", () => { if (calcCur && document.activeElement === calcCur.ed) calcCheck(calcCur.ed); });
+document.addEventListener("scroll", e => { if (calcCur && e.target !== calcCur.ed) calcHide(); else if (calcCur) calcHide(); }, true);
+window.addEventListener("resize", () => calcHide());
 /* Rattacher des tâches */
 function noteTaskPicker(anchor, linked, onToggle){
   const d = getMello();
