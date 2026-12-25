@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.12.0
+  COCKPIT — v6.13.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -1099,11 +1099,6 @@
   @keyframes ulOut{to{opacity:0;transform:translateY(6px)}}
   @keyframes ulTime{0%{opacity:1;transform:scale(1)}55%{opacity:.75}100%{opacity:0;transform:scale(.22)}}
   @keyframes ulSharp{from{filter:blur(16px)}to{filter:blur(0)}}
-  .modal-backdrop.morph{opacity:1;transition:none}
-  .modal-backdrop .modal.morphing{transition:none;transform:none;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .modal-backdrop.morph .modal{transition:none;transform:none;opacity:1}
-  .morph-g{position:fixed;overflow:hidden;pointer-events:none}
-  .morph-g span{position:absolute;white-space:nowrap}
   .hm-grid.wave .hm-c:not(.hm-void){animation:hmIn .46s cubic-bezier(.3,1.5,.5,1) var(--w,0ms) both}
   .hm-grid.wave .hm-c.l0{animation-name:hmIn0}
   @keyframes hmIn{0%{opacity:0;transform:scale(.2)}60%{opacity:1;filter:brightness(1.35)}100%{opacity:1;transform:none;filter:none}}
@@ -1571,6 +1566,85 @@
     html[data-dg] .settings-row .dg-host.dg-seg{display:flex;width:100%}
     html[data-dg] .settings-row .dg-host.dg-seg .lg-track{width:100%}
   }
+  /* ===== 6.13 : fenêtres sobres, filtres repliés, notes ===== */
+  .modal-backdrop{transition:opacity .22s ease}
+  .modal{transform:translateY(12px) scale(.975);transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+  .modal-backdrop.closing{opacity:0;pointer-events:none;transition:opacity .17s ease}
+  .modal-backdrop.closing .modal{transform:translateY(5px) scale(.988);opacity:0;transition:transform .17s ease-in,opacity .15s ease}
+  /* filtres */
+  .f-btn{position:relative;width:38px;height:38px;flex-shrink:0;border-radius:11px;border:0.5px solid var(--border);background:var(--paper-alt);color:var(--ink-soft);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s,color .2s,border-color .2s}
+  .f-btn:hover{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+  .f-btn line{vector-effect:non-scaling-stroke;transform-origin:12px 12px;transition:transform .34s cubic-bezier(.3,1.2,.4,1),opacity .18s}
+  .mello-fwrap.open .f-btn{background:var(--seg-on);color:var(--ink)}
+  .mello-fwrap.open .f-btn .l1{transform:rotate(45deg) translateY(5px) scaleX(.84)}
+  .mello-fwrap.open .f-btn .l2{opacity:0;transform:scaleX(.2)}
+  .mello-fwrap.open .f-btn .l3{transform:rotate(-45deg) translateY(-5px) scaleX(3.4)}
+  .mello-fwrap.has .f-btn{color:var(--brass);border-color:color-mix(in srgb,var(--brass) 45%,transparent);background:var(--brass-soft)}
+  .f-n{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;border-radius:9px;background:var(--brass);color:#fff;font-size:10.5px;font-weight:700;line-height:17px;text-align:center;padding:0 4px;box-shadow:0 0 0 2px var(--card)}
+  .f-act{display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;transition:opacity .2s}
+  .f-act .mello-chip{padding:4px 7px 4px 10px} .f-act .x{margin:0}
+  .f-clear{border:none;background:none;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;padding:4px} .f-clear:hover{color:var(--ink)}
+  .mello-fwrap.open .f-act{display:none}
+  .f-panel{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .36s cubic-bezier(.2,.8,.2,1),opacity .22s ease,visibility 0s .36s}
+  .mello-fwrap.open .f-panel{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .36s cubic-bezier(.2,.8,.2,1),opacity .28s ease,visibility 0s}
+  .f-in{overflow:hidden;min-height:0}
+  .f-box{display:flex;flex-direction:column;gap:9px;padding:13px 14px;margin:0 0 18px;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+  .f-box .mello-bar{margin:0} .f-box .lbl{width:52px;margin:0;text-transform:none;letter-spacing:0;font-size:12.5px}
+  .mello-fwrap.anim .f-box .mello-chip{animation:fChip .34s cubic-bezier(.2,.8,.2,1) calc(60ms + var(--i,0) * 18ms) both}
+  @keyframes fChip{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .mello-fwrap .mello-tools{margin-bottom:22px} .mello-fwrap.open .mello-tools{margin-bottom:12px}
+  @media (max-width:760px){ .mello-fwrap .mello-tools .field{width:auto !important;flex:1 1 calc(100% - 60px) !important;min-width:0} .f-btn{width:42px;height:42px} .mello-fwrap .mello-modes{flex-basis:auto} .f-act{flex-basis:100%;order:3} .mello-fwrap .mello-modes{order:4;flex:1 1 100%} .mello-fwrap .mello-modes button{flex:1;justify-content:center} .f-box .lbl{width:100%} }
+  /* notes : couleur fondue dans la carte */
+  .note-ed-wrap{border:0.5px solid var(--border);box-shadow:0 1px 2px rgba(0,0,0,.03);transition:background-color .35s ease,border-color .35s ease}
+  .note-ed-wrap.tinted{--brass:color-mix(in srgb,var(--nc) 74%,var(--ink));--brass-soft:color-mix(in srgb,var(--nc) 20%,transparent);background:color-mix(in srgb,var(--nc) 9%,var(--card));border-color:color-mix(in srgb,var(--nc) 26%,transparent)}
+  .note-ed-wrap .note-tb{transition:background-color .35s ease}
+  .note-ed-wrap.tinted .note-tb{background:color-mix(in srgb,var(--nc) 13%,var(--card))}
+  .note-ed-wrap.tinted .note-foot{border-top-color:color-mix(in srgb,var(--nc) 22%,transparent)}
+  .note-ed-wrap.tinted .note-title{caret-color:var(--nc)} .note-ed-wrap.tinted .note-ed{caret-color:var(--nc)}
+  .notes-list{position:relative}
+  .note-item{padding:10px 12px;transition:background-color .2s ease,transform .2s cubic-bezier(.2,.8,.2,1)} .note-item::before{display:none}
+  .note-item:active{transform:scale(.985)}
+  .note-item.on{background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:none}
+  .note-item.tinted{background:color-mix(in srgb,var(--nc) 8%,transparent)}
+  .note-item.tinted:hover{background:color-mix(in srgb,var(--nc) 13%,transparent)}
+  .note-item.tinted.on{background:color-mix(in srgb,var(--nc) 22%,transparent)}
+  .ni-t{display:flex;align-items:center;gap:7px} .ni-tt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .ni-dot{width:8px;height:8px;border-radius:50%;background:var(--nc);flex-shrink:0}
+  .ni-pin{margin:0 0 0 auto;color:var(--muted);flex-shrink:0;transform:rotate(35deg)} .note-item.tinted .ni-pin{color:var(--nc)}
+  .note-acts{gap:3px}
+  .note-ic{width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;opacity:1;color:var(--muted);transition:background .18s,color .18s}
+  .note-ic:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+  .note-pin .ni-pin{margin:0;color:inherit;transform:none;fill:none;transition:transform .34s cubic-bezier(.3,1.5,.5,1),fill .2s} .note-pin.on{background:none;color:var(--brass)} .note-pin.on .ni-pin{fill:currentColor;transform:rotate(35deg)}
+  .note-pal{display:flex;align-items:center;border-radius:999px;transition:background .25s} .note-pal.open{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .note-sws{display:flex;align-items:center;gap:8px;max-width:0;overflow:hidden;padding:5px 0;transition:max-width .36s cubic-bezier(.2,.8,.2,1),padding .36s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+  .note-pal.open .note-sws{max-width:230px;padding:5px 4px 5px 11px;visibility:visible}
+  .note-col{width:18px;height:18px;flex-shrink:0;opacity:0;transform:scale(.3);transition:transform .3s cubic-bezier(.3,1.4,.5,1),opacity .2s;box-shadow:none}
+  .note-pal.open .note-col{opacity:1;transform:none;transition-delay:calc(var(--i) * 22ms)}
+  .note-pal.open .note-col:hover{transform:scale(1.18);transition-delay:0s}
+  .note-col.on{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--c)}
+  .note-col.none{background:none;box-shadow:inset 0 0 0 1.5px var(--muted)} .note-col.none.on{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .note-dot i{width:17px;height:17px;border-radius:50%;background:conic-gradient(#FF9F0A,#FF375F,#BF5AF2,#0A84FF,#30D158,#FF9F0A);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+  .note-dot:hover i{transform:scale(1.1)} .tinted .note-dot i{background:var(--nc)}
+  .note-pop{transform-origin:20px 0;animation:popIn .2s cubic-bezier(.2,.8,.2,1)} .note-pop.out{opacity:0;transform:translateY(-3px) scale(.985);transition:opacity .12s ease,transform .12s ease;pointer-events:none}
+  .note-ed ul.chk > li{transition:color .25s ease}
+  .note-ed ul.chk > li.tick::before{animation:nTick .3s cubic-bezier(.3,1.4,.5,1)}
+  @keyframes nTick{0%{transform:scale(.7)}60%{transform:scale(1.14)}100%{transform:none}}
+  .nt-task,.note-ed .ntask{animation:nChip .24s cubic-bezier(.2,.8,.2,1)}
+  @keyframes nChip{from{opacity:0;transform:scale(.9)}}
+  .qn-card{transform:translateY(14px) scale(.98);opacity:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+  .qn-back.on .qn-card{opacity:1}
+  .qn-back.saved .qn-card{transform:translateY(-16px) scale(.97);opacity:0;transition:transform .2s ease-in,opacity .18s ease}
+  /* notes supprimées */
+  .bin-link{display:flex;align-items:center;gap:9px;width:100%;border:none;background:none;font:inherit;font-size:13px;color:var(--muted);padding:9px 12px;border-radius:11px;cursor:pointer;transition:background .18s,color .18s}
+  .bin-link:hover{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
+  .bin-link em{font-style:normal;margin-left:auto;font-size:12px}
+  .bin-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:13.5px;padding:2px 4px 4px}
+  .bin-head button{border:none;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--brass);cursor:pointer;padding:5px 4px;justify-self:start} .bin-head .bin-empty{justify-self:end;color:var(--brick)}
+  .bin-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:6px 0 12px;margin-bottom:12px;border-bottom:0.5px solid var(--border)} .bin-bar span{flex:1 1 200px}
+  .is-bin .note-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .is-bin .note-ed{opacity:.75} .is-bin .note-ed li::before{pointer-events:none}
+  .ne-bin svg{width:34px;height:34px;opacity:.6}
+  @media (max-width:760px){ .note-ic{width:38px;height:38px} .note-col{width:24px;height:24px} .note-pal{position:relative} .note-pal.open{background:none} .note-sws{position:absolute;z-index:5;right:-8px;top:42px;border-radius:999px;background:var(--card);box-shadow:0 8px 26px rgba(0,0,0,.28),0 0 0 .5px var(--border)} .note-pal.open .note-sws{max-width:260px;padding:9px 13px} }
+  @media (prefers-reduced-motion:reduce){ .modal,.qn-card,.f-panel,.f-btn line,.note-sws,.note-col,.note-pop{transition:none !important;animation:none !important} .mello-fwrap.anim .f-box .mello-chip,.nt-task,.ntask,li.tick::before{animation:none !important} }
 </style>
 <script>
 (function(){
@@ -1646,7 +1720,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.12.0";
+const APP_VERSION = "6.13.0";
 
 async function checkForUpdate(manual){
   try{
@@ -1781,7 +1855,8 @@ const CHANGELOG = [
   { version: "6.10.0", date: "2026-12-22", notes: "Boulot : nouvel onglet Notes (titres, sous-titres, listes, cases à cocher, liens, surligneurs, encadrés, raccourcis Markdown et menu « / »), avec rattachement aux tâches et transformation d'une ligne en tâche ; note rapide de partout avec ⌥N. Statistiques devient un bouton à part, à droite des onglets. ⌘Z annule la dernière modification. Indicateur de synchro permanent (« synchronisé il y a 2 min », « hors ligne · 3 modifications en attente »). Verrouillage automatique après 4 min d'inactivité (réglable) : retour à l'écran « Aujourd'hui » avec le solde flouté, déverrouillage sur place. Alertes intelligentes dans Finance (relevé du mois non saisi, variation inhabituelle d'un compte, patrimoine en baisse). Réglages entièrement réorganisés." },
   { version: "6.11.0", date: "2026-12-23", notes: "Un seul écran de verrouillage, pour l'inactivité comme pour Échap × 2 : l'app floutée, l'heure en grand, les notifications importantes (sans nom ni montant) et le mot de passe ou Touch ID. Au déverrouillage, tu reprends exactement où tu en étais. Notes : calcul automatique, « 12*3= » propose le résultat et Tab l'insère (pourcentages et euros compris). Menu mobile plus grand. Ajustements d'interface." },
   { version: "6.11.1", date: "2026-12-25", notes: "Écran de connexion : les boutons ont leur forme arrondie dès le premier affichage, sans saut au chargement du Verre liquide. Bas du menu sur deux lignes : Réglages avec la version à droite, puis l'état de la synchro." },
-  { version: "6.12.0", date: "2026-12-25", notes: "Trois animations. Déverrouillage : l'heure rétrécit et s'efface pendant que l'app redevient nette. Tâches : la fenêtre se déploie depuis la ligne cliquée et y retourne en se fermant. Statistiques : les cases de la carte d'activité s'allument en vague. Corrigé : quand le calendrier Notion était injoignable, l'app relançait la connexion en boucle." }
+  { version: "6.12.0", date: "2026-12-25", notes: "Trois animations. Déverrouillage : l'heure rétrécit et s'efface pendant que l'app redevient nette. Tâches : la fenêtre se déploie depuis la ligne cliquée et y retourne en se fermant. Statistiques : les cases de la carte d'activité s'allument en vague. Corrigé : quand le calendrier Notion était injoignable, l'app relançait la connexion en boucle." },
+  { version: "6.13.0", date: "2026-12-25", notes: "Missions : les filtres se rangent derrière une icône et se déploient au clic ; un filtre actif reste visible à côté. Notes : les notes supprimées sont gardées 30 jours, avec restauration ou suppression définitive ; la couleur teinte toute la note et se choisit dans une palette repliée ; toutes les animations sont revues. L'ouverture d'une tâche redevient sobre." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -3539,83 +3614,16 @@ function toast(message, type){
 }
 
 /* ============ MODALE ============ */
-/* Ouverture d'une tâche : la fenêtre se déploie depuis la ligne cliquée et y retourne en se fermant.
-   Un panneau (.morph-g) voyage entre la ligne et la fenêtre ; la fenêtre, déjà à sa place, est révélée par une découpe qui le suit. */
-var modalFrom = null, morph = null;   // modalFrom : { id } de la tâche ; morph : animation en cours
-const MORPH_ROW = "tr,.b-line,.cal-item,.cal-chip";
-const morphKind = r => MORPH_ROW.split(",").find(k => r.matches(k)) || "";
-function morphRow(id, near, kind){
-  const els = near && near.isConnected ? [near] : Array.from(document.querySelectorAll('#view [data-action="mello-edit"][data-id="' + id + '"]'));
-  for (const e of els) {
-    const r = e.closest(MORPH_ROW) || e, b = r.getBoundingClientRect();
-    if (kind !== undefined && morphKind(r) !== kind) continue;   // la même tâche peut figurer aussi dans le bandeau du haut
-    if (b.width && b.height && b.bottom > 8 && b.top < innerHeight - 8) return r;
-  }
-  return null;
-}
-function morphStop(){
-  if (!morph) return;
-  const m = morph; morph = null;
-  m.anims.forEach(a => { a.onfinish = null; a.cancel(); });
-  m.g.remove(); m.modal.classList.remove("morphing");
-  if (m.row) m.row.style.opacity = "";
-}
-function morphRun(modal, row, opening, done){
-  const back = modal.parentNode, cs = getComputedStyle(modal), radius = parseFloat(cs.borderRadius) || 20;
-  const live = morph ? morph.g.getBoundingClientRect() : null, liveO = morph ? +getComputedStyle(modal).opacity : 1;   // fermeture pendant l'ouverture : on repart d'où on en est
-  morphStop();
-  back.classList.add("morph"); modal.classList.add("morphing");
-  const M = modal.getBoundingClientRect(), R = row.getBoundingClientRect();
-  const g = document.createElement("div"); g.className = "morph-g";
-  modal.classList.remove("morphing");
-  const c2 = getComputedStyle(modal); g.style.background = c2.backgroundColor; const sh1 = c2.boxShadow, sh0 = sh1.replace(/rgba?\([^)]+\)/g, "rgba(0, 0, 0, 0)"); g.style.webkitBackdropFilter = g.style.backdropFilter = c2.backdropFilter || c2.webkitBackdropFilter || "";
-  modal.classList.add("morphing");
-  const src = row.querySelector(".mello-title,.b-t") || row, sr = src.getBoundingClientRect(), sc = getComputedStyle(src);
-  const lab = document.createElement("span"); lab.textContent = src.textContent.trim();
-  lab.style.cssText = "left:" + (sr.left - R.left) + "px;top:" + (sr.top - R.top) + "px;font:" + sc.font + ";color:" + sc.color;
-  g.appendChild(lab); back.insertBefore(g, modal);
-  const box = r => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
-  const clip = (r, q) => "inset(" + (r.top - M.top) + "px " + (M.right - r.right) + "px " + (M.bottom - r.bottom) + "px " + (r.left - M.left) + "px round " + q + "px)";
-  const A = opening ? R : (live || M), B = opening ? M : R, ra = opening ? 10 : radius, rb = opening ? radius : 10;
-  const o = { duration: opening ? 440 : 340, easing: opening ? "cubic-bezier(.22,1,.36,1)" : "cubic-bezier(.4,0,.15,1)", fill: "both" };
-  const clear = { backgroundColor: "rgba(0,0,0,0)", backdropFilter: "blur(0px)", webkitBackdropFilter: "blur(0px)" };
-  row.style.opacity = "0";
-  const main = g.animate([Object.assign(box(A), { borderRadius: ra + "px", boxShadow: opening ? sh0 : sh1 }), Object.assign(box(B), { borderRadius: rb + "px", boxShadow: opening ? sh1 : sh0 })], o);
-  const anims = [main,
-    modal.animate([{ clipPath: clip(A, ra) }, { clipPath: clip(B, rb) }], o),
-    modal.animate(opening ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: liveO }, { opacity: 0 }], { duration: opening ? 220 : 170, delay: opening ? 60 : 0, easing: "ease", fill: "both" }),
-    lab.animate(opening ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 150, delay: opening ? 0 : 170, easing: "ease", fill: "both" }),
-    back.animate(opening ? [clear, {}] : [{}, clear], { duration: o.duration, easing: "ease", fill: "both" })];
-  morph = { g, modal, row, anims };
-  main.onfinish = () => { if (done) done(); morphStop(); };
-}
 function closeModal(){
-  const backdrop = document.querySelector(".modal-backdrop");
-  if (!backdrop || backdrop._closing) return;
-  backdrop._closing = true; backdrop.style.pointerEvents = "none";
-  const from = modalFrom; modalFrom = null;
-  const plain = () => { morphStop(); backdrop.classList.remove("morph", "open"); setTimeout(() => backdrop.remove(), 160); };
-  if (!from || melloReducedMotion()) { plain(); return; }
-  // après l'enregistrement la page est redessinée : on retrouve la ligne à sa nouvelle place
-  queueMicrotask(() => {
-    if (!backdrop.isConnected) return;
-    const row = morphRow(from.id, null, from.kind);
-    if (row) morphRun(backdrop.querySelector(".modal"), row, false, () => backdrop.remove()); else plain();
-  });
+  const b = document.querySelector(".modal-backdrop");
+  if (!b || b._closing) return;
+  b._closing = true; b.classList.add("closing");
+  setTimeout(() => b.remove(), 180);
 }
 function openModal(html){
-  morphStop(); modalFrom = null;
   document.getElementById("modal-root").innerHTML =
     '<div class="modal-backdrop" onclick="if(event.target===this) closeModal()"><div class="modal">' + html + '</div></div>';
   requestAnimationFrame(() => { const b = document.querySelector(".modal-backdrop"); if (b && !b._closing) b.classList.add("open"); });
-}
-function openMelloFrom(id, el){
-  const row = morphRow(id, el);
-  openMelloForm(id);
-  const modal = document.querySelector("#modal-root .modal");
-  if (!row || !modal || melloReducedMotion()) return;
-  modalFrom = { id, kind: morphKind(row) };
-  morphRun(modal, row, true);
 }
 
 /* ============ RENDU PRINCIPAL ============ */
@@ -4474,7 +4482,7 @@ function melloInlineEdit(td){
   if (melloInlineOpen || td.querySelector("input")) return;
   const id = td.dataset.id, field = td.dataset.field;
   const t = getMello().tasks.find(x => x.id === id); if (!t) return;
-  if (field === "commentaire" && t.commentaire && (/\n/.test(t.commentaire) || t.commentaire.length > 300)) { openMelloFrom(id, td); setTimeout(() => { const c = document.getElementById("mt-commentaire"); if (c) { c.focus(); c.setSelectionRange(c.value.length, c.value.length); } }, 60); return; }
+  if (field === "commentaire" && t.commentaire && (/\n/.test(t.commentaire) || t.commentaire.length > 300)) { openMelloForm(id); setTimeout(() => { const c = document.getElementById("mt-commentaire"); if (c) { c.focus(); c.setSelectionRange(c.value.length, c.value.length); } }, 60); return; }
   melloInlineOpen = true;
   const inp = document.createElement("input");
   inp.className = "q-input" + (field === "echeance" ? " q-date" : "");
@@ -4699,6 +4707,21 @@ document.addEventListener("keydown", (e) => {
     else if (e.key === "Escape") { melloNaming = false; render(); }
   }
 });
+/* Filtres repliés derrière une icône ; ceux qui sont actifs restent visibles à côté */
+let melloFOpen = false;
+function melloFilterBtn(){
+  const cfg = melloConfig(), F = melloFilter, k = F.statuts.length + F.projets.length + (F.late ? 1 : 0);
+  const chip = (kind, val, txt, dot) => '<button class="mello-chip" data-action="mello-filter" data-kind="' + kind + '" data-val="' + mEsc(val) + '" title="Retirer ce filtre">' + (dot || '') + mEsc(txt) + '<span class="x">×</span></button>';
+  return '<button class="f-btn" data-action="mello-fopen" title="Filtrer les tâches" aria-label="Filtrer les tâches" aria-expanded="' + melloFOpen + '"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line class="l1" x1="4" y1="7" x2="20" y2="7"/><line class="l2" x1="7" y1="12" x2="17" y2="12"/><line class="l3" x1="10" y1="17" x2="14" y2="17"/></svg>' + (k ? '<span class="f-n">' + k + '</span>' : '') + '</button>' +
+    (k ? '<div class="f-act">' + F.statuts.map(x => chip("statut", x, x, '<span class="mello-dot" style="background:' + melloSafeColor((cfg.statuts.find(y => y.nom === x) || {}).couleur) + '"></span>')).join("") + F.projets.map(x => chip("projet", x, (cfg.icones[x] ? cfg.icones[x] + " " : "") + x)).join("") + (F.late ? chip("late", "", "En retard") : "") + (k > 1 ? '<button class="f-clear" data-action="mello-view" data-id="">Tout effacer</button>' : '') + '</div>' : '');
+}
+function toggleMelloFilters(){
+  const w = document.querySelector("#view .mello-fwrap"); if (!w) return;
+  melloFOpen = !melloFOpen;
+  w.querySelectorAll(".f-box [data-i]").forEach(b => b.style.setProperty("--i", b.dataset.i));
+  w.classList.toggle("anim", melloFOpen); w.classList.toggle("open", melloFOpen);
+  w.querySelector(".f-btn").setAttribute("aria-expanded", melloFOpen);
+}
 function renderMelloBars(d){
   const cfg = melloConfig(d);
   const views = d.views || [];
@@ -4715,12 +4738,14 @@ function renderMelloBars(d){
   }
   const projets = Array.from(new Set(melloProjets(d).concat(melloFilter.projets)));
   const lateCount = d.tasks.filter(melloIsLate).length;
-  const filters = '<span class="lbl">Filtrer</span>' +
+  const filters = '<div class="mello-bar"><span class="lbl">Statut</span>' +
     cfg.statuts.filter(x => x.nom !== "Terminé").map(x => '<button class="mello-chip' + (melloFilter.statuts.indexOf(x.nom) !== -1 ? ' on' : '') + '" data-action="mello-filter" data-kind="statut" data-val="' + mEsc(x.nom) + '"><span class="mello-dot" style="background:' + melloSafeColor(x.couleur) + '"></span>' + mEsc(x.nom) + '</button>').join("") +
-    (projets.length ? '<span class="sep"></span>' + projets.map(p => { const on = melloFilter.projets.indexOf(p) !== -1; const c = melloSafeColor(cfg.projets[p]); const ic = cfg.icones[p];
-      return '<button class="mello-chip proj' + (on ? ' on' : '') + '" style="' + (on ? 'background:' + (c || 'var(--ink)') + ';border-color:transparent' : melloTint(c)) + '" data-action="mello-filter" data-kind="projet" data-val="' + mEsc(p) + '">' + (ic ? '<span class="ic">' + mEsc(ic) + '</span>' : '<span class="hash">#</span>') + mEsc(p) + '</button>'; }).join("") : '') +
-    '<span class="sep"></span><button class="mello-chip' + (melloFilter.late ? ' on' : '') + '" data-action="mello-filter" data-kind="late" data-val="">En retard' + (lateCount ? ' · ' + lateCount : '') + '</button>';
-  return '<div class="mello-bar" id="mello-views">' + viewsHtml + '</div><div class="mello-bar" id="mello-filters" style="margin-bottom:18px">' + filters + '</div>';
+    '<button class="mello-chip' + (melloFilter.late ? ' on' : '') + '" data-action="mello-filter" data-kind="late" data-val="">En retard' + (lateCount ? ' · ' + lateCount : '') + '</button></div>' +
+    (projets.length ? '<div class="mello-bar"><span class="lbl">Projet</span>' + projets.map(p => { const on = melloFilter.projets.indexOf(p) !== -1; const c = melloSafeColor(cfg.projets[p]); const ic = cfg.icones[p];
+      return '<button class="mello-chip proj' + (on ? ' on' : '') + '" style="' + (on ? 'background:' + (c || 'var(--ink)') + ';border-color:transparent' + (c ? '' : ';color:var(--paper)') : melloTint(c)) + '" data-action="mello-filter" data-kind="projet" data-val="' + mEsc(p) + '">' + (ic ? '<span class="ic">' + mEsc(ic) + '</span>' : '<span class="hash">#</span>') + mEsc(p) + '</button>'; }).join("") + '</div>' : '');
+  const num = h => { let k = 0; return h.replace(/<button class="mello-chip/g, () => '<button data-i="' + (k++) + '" class="mello-chip'); };
+  return '<div class="f-panel"><div class="f-in"><div class="f-box" id="mello-filters">' + num(filters +
+    (views.length || active ? '<div class="mello-bar" id="mello-views">' + viewsHtml + '</div>' : '')) + '</div></div></div>';
 }
 function renderMelloRow(t, cfg){
   const late = melloIsLate(t);
@@ -4985,8 +5010,8 @@ function renderMello(){
   return '<div class="row-between"><h1 class="page-title" style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px">Missions<button class="btn-ghost btn-sm settings-shortcut" data-action="go-reglages" title="Réglages"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></button></h1>' +
     '<div class="header-actions"><button class="btn btn-sm" data-action="mello-customize"><svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px;margin-right:5px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Personnaliser</button><button class="btn btn-primary btn-sm primary" data-action="mello-add" data-section="urgent">+ Nouvelle tâche</button></div></div>' +
     renderMelloAttention(d) +
-    '<div class="mello-tools">' + (d.tasks.length ? '<div class="field"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="mello-search" placeholder="Rechercher une tâche…" style="padding-left:34px" autocomplete="off"></div>' : '') + modes + '</div>' +
-    (d.tasks.length ? renderMelloBars(d) : '') +
+    '<div class="mello-fwrap' + (melloFOpen ? ' open' : '') + (melloFilterActive() ? ' has' : '') + '"><div class="mello-tools">' + (d.tasks.length ? '<div class="field"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="mello-search" placeholder="Rechercher une tâche…" style="padding-left:34px" autocomplete="off"></div>' + melloFilterBtn() : '') + modes + '</div>' +
+    (d.tasks.length ? renderMelloBars(d) : '') + '</div>' +
     sections;
 }
 function applyMelloQuery(){
@@ -6785,7 +6810,7 @@ document.body.addEventListener("click", (e) => {
   else if (action === "cf-join-pull" || action === "cf-join-push") { const c = window._cfPending; window._cfPending = null; if (c) finishCfConnect(c, action === "cf-join-pull" ? "pull" : "push"); }
   else if (action === "show-gist-connect") { const g = document.getElementById("gist-connect"); if (g) g.style.display = g.style.display === "none" ? "block" : "none"; }
   else if (action === "mello-add") openMelloForm(null, el.dataset.section, el.dataset.date);
-  else if (action === "mello-edit") openMelloFrom(id, el);
+  else if (action === "mello-edit") openMelloForm(id);
   else if (action === "mello-inline") melloInlineEdit(el);
   else if (action === "open-today") openTodayScreen();
   else if (action === "alert-go") setView(el.dataset.v);
@@ -6795,14 +6820,20 @@ document.body.addEventListener("click", (e) => {
   else if (action === "s-jump") { const t = document.getElementById("sg-" + el.dataset.id); if (t) t.scrollIntoView({ behavior: melloReducedMotion() ? "auto" : "smooth", block: "start" }); }
   else if (action === "note-new") noteNew();
   else if (action === "note-open") noteOpen(id);
-  else if (action === "note-back") { notesSel = null; notesSkipKeep = true; render(); }
-  else if (action === "note-color") { noteUpdate(notesSel, { couleur: el.dataset.c }, { keepTime: true }); notesSkipKeep = true; render(); }
-  else if (action === "note-pin") { const n = noteGet(notesSel); if (n) { noteUpdate(notesSel, { pin: !n.pin }, { keepTime: true }); notesSkipKeep = true; render(); } }
+  else if (action === "note-back") { if (notesBin) notesBinSel = null; else notesSel = null; notesPaint(); }
+  else if (action === "notes-bin") { notesBin = el.dataset.on === "1"; notesQ = ""; notesBinSel = null; if (innerWidth <= 760) notesSel = null; notesPaint({ swap: notesBin ? 1 : -1 }); }
+  else if (action === "note-bin-open") { notesBinSel = id; notesPaint(); }
+  else if (action === "note-restore") noteRestoreBin(id);
+  else if (action === "note-forever-ask") noteForeverAsk(id);
+  else if (action === "note-forever") noteForever(id);
+  else if (action === "note-pal") notePalette(!el.closest(".note-pal").classList.contains("open"));
+  else if (action === "note-color") noteColorSet(el.dataset.c);
+  else if (action === "note-pin") notePinToggle();
   else if (action === "note-delete") noteDelete(notesSel);
   else if (action === "note-task-open") { setView("mello"); setTimeout(() => openMelloForm(id), 60); }
   else if (action === "note-unlink") noteToggleTask(notesSel, id);
   else if (action === "note-link-pick") { const nid = notesSel; noteTaskPicker(el, () => ((noteGet(nid) || {}).taches || []), tid => noteToggleTask(nid, tid)); }
-  else if (action === "mt-note-open") { closeModal(); notesSel = id; setView("boulot-notes"); }
+  else if (action === "mt-note-open") { closeModal(); notesBin = false; notesSel = id; setView("boulot-notes"); }
   else if (action === "mt-note-new") { const tt = getMello().tasks.find(x => x.id === id); closeModal(); noteNew({ taches: [id], titre: tt ? "Point · " + tt.titre.slice(0, 60) : "" }, false); }
   else if (action === "b-done") { toggleMelloDone(id); toast("Tâche terminée.", "success"); }
   else if (action === "b-go-missions") setView("mello");
@@ -6820,6 +6851,7 @@ document.body.addEventListener("click", (e) => {
   else if (action === "mello-delete") deleteMelloTask(id);
   else if (action === "mello-toggle-done") celebrateMelloDone(id, el);
   else if (action === "mello-toggle-section") toggleMelloSection(el.dataset.section);
+  else if (action === "mello-fopen") toggleMelloFilters();
   else if (action === "mello-filter") setMelloFilterPart(el.dataset.kind, el.dataset.val);
   else if (action === "mello-view-delete") deleteMelloView(id);
   else if (action === "mello-view") applyMelloView(id);
@@ -7139,11 +7171,55 @@ function noteCreate(init){
   d.notes.unshift(n); setMello(d); syncAfterChange();
   return n;
 }
-function noteDelete(id){
-  const d = getMello(); d.notes = (d.notes || []).filter(n => n.id !== id); setMello(d); syncAfterChange();
-  if (notesSel === id) notesSel = null;
-  render(); toast("Note supprimée · ⌘Z pour annuler", "success");
+/* --- Corbeille : une note supprimée est gardée 30 jours, puis effacée --- */
+const NOTE_KEEP_DAYS = 30, NOTE_BIN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
+var notesBin = false, notesBinSel = null;
+const noteLeft = n => Math.ceil(NOTE_KEEP_DAYS - (Date.now() - n.deleted) / 86400000);   // jours restants
+function notesTrash(){ return (getMello().notesTrash || []).filter(n => noteLeft(n) > 0).sort((a, b) => b.deleted - a.deleted); }
+function notesPurge(){
+  const d = getMello(); if (!(d.notesTrash || []).some(n => noteLeft(n) <= 0)) return;
+  d.notesTrash = d.notesTrash.filter(n => noteLeft(n) > 0);
+  undoMute++; try { setMello(d); } finally { undoMute--; } syncAfterChange();
 }
+function notesFlush(id){   // enregistre la frappe en cours avant de quitter la note
+  const ed = document.getElementById("note-ed"), t = document.getElementById("note-title");
+  if (!ed || ed.dataset.id !== id || !noteGet(id)) return;
+  const html = ed.innerHTML === "<p><br></p>" ? "" : ed.innerHTML, titre = t.value.trim(), n = noteGet(id);
+  if (titre !== (n.titre || "") || noteText(html) !== noteText(n.html)) noteUpdate(id, { html, titre }, { typing: true });
+}
+function noteDelete(id){
+  notesFlush(id); notesPurge();
+  const L = notesSorted(), i = L.findIndex(n => n.id === id); if (i === -1) return;
+  const d = getMello(), n = d.notes.find(x => x.id === id);
+  d.notes = d.notes.filter(x => x.id !== id);
+  d.notesTrash = (d.notesTrash || []).concat(Object.assign({}, n, { deleted: Date.now() }));
+  setMello(d); syncAfterChange();
+  const nx = L[i + 1] || L[i - 1]; notesSel = nx && innerWidth > 760 ? nx.id : null;
+  notesPaint(); toast("Note déplacée dans « Supprimées » pour 30 jours", "success");
+}
+function noteRestoreBin(id){
+  const d = getMello(), n = (d.notesTrash || []).find(x => x.id === id); if (!n) return;
+  d.notesTrash = d.notesTrash.filter(x => x.id !== id);
+  const c = Object.assign({}, n); delete c.deleted;
+  d.notes = (d.notes || []).concat(c); setMello(d); syncAfterChange();
+  notesBin = false; notesBinSel = null; notesSel = id; notesQ = "";
+  notesPaint({ swap: -1 }); toast("Note restaurée", "success");
+}
+function noteForeverAsk(id){
+  const n = id ? notesTrash().find(x => x.id === id) : null, k = notesTrash().length;
+  openModal('<h3>' + (id ? 'Supprimer définitivement ?' : 'Vider les notes supprimées ?') + '</h3><p style="margin:0 0 1.2rem;font-size:14px;color:var(--ink-soft)">' +
+    (id ? '« ' + mEsc(noteName(n)) + ' » sera effacée' : k + ' note' + (k > 1 ? 's seront effacées' : ' sera effacée')) + ' sur tous tes appareils. Impossible de revenir en arrière.</p>' +
+    '<div class="modal-actions"><button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-danger danger" data-action="note-forever" data-id="' + (id || "") + '">Supprimer</button></div>');
+}
+function noteForever(id){
+  const d = getMello(); d.notesTrash = id ? (d.notesTrash || []).filter(x => x.id !== id) : [];
+  undoMute++; try { setMello(d); } finally { undoMute--; }
+  undoStack.length = 0;   // sinon ⌘Z ferait revenir la note
+  syncAfterChange(); notesBinSel = null; closeModal(); notesPaint(); toast(id ? "Note supprimée définitivement" : "Notes supprimées définitivement", "success");
+}
+const notesSorted = () => notesAll().slice().sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.updated - a.updated);
+const noteName = n => (n && (n.titre || noteText(n.html).slice(0, 40))) || "Note sans titre";
+const noteTint = n => n && n.couleur ? ' tinted" style="--nc:' + n.couleur + '"' : '"';
 /* Nettoyage du HTML : seules les balises de l'éditeur passent */
 const NOTE_TAGS = { P:1, H1:1, H2:1, H3:1, B:1, STRONG:1, I:1, EM:1, U:1, S:1, STRIKE:1, MARK:1, UL:1, OL:1, LI:1, A:1, BLOCKQUOTE:1, HR:1, BR:1, DIV:1, SPAN:1, CODE:1 };
 function noteSanitize(html){
@@ -7185,17 +7261,18 @@ function noteTaskSet(){ if (_ntsCache && Date.now() - _ntsAt < 300) return _ntsC
 function notesForTask(id){ return notesAll().filter(n => (n.taches || []).indexOf(id) !== -1); }
 function noteListHTML(){
   const q = notesQ.trim().toLowerCase();
-  let list = notesAll().slice().sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.updated - a.updated);
+  let list = notesBin ? notesTrash() : notesSorted();
   if (q) list = list.filter(n => ((n.titre || "") + " " + noteText(n.html)).toLowerCase().indexOf(q) !== -1);
-  if (!list.length) return '<div class="notes-empty-list">' + (q ? 'Aucune note ne correspond.' : 'Pas encore de note.') + '</div>';
+  if (!list.length) return '<div class="notes-empty-list">' + (q ? 'Aucune note ne correspond.' : notesBin ? 'Aucune note supprimée.' : 'Pas encore de note.') + '</div>';
   return list.map(n => {
-    const txt = noteText(n.html), ck = noteChecks(n.html), nt = (n.taches || []).length;
-    return '<button class="note-item' + (n.id === notesSel ? ' on' : '') + '" data-action="note-open" data-id="' + n.id + '" style="--nc:' + (n.couleur || 'transparent') + '">' +
-      '<span class="ni-t">' + (n.pin ? '<span class="ni-pin">📌</span>' : '') + mEsc(n.titre || txt.slice(0, 40) || "Note sans titre") + '</span>' +
+    const txt = noteText(n.html), ck = noteChecks(n.html), nt = (n.taches || []).length, on = n.id === (notesBin ? notesBinSel : notesSel);
+    return '<button data-action="' + (notesBin ? 'note-bin-open' : 'note-open') + '" data-id="' + n.id + '" class="note-item' + (on ? ' on' : '') + noteTint(n) + '>' +
+      '<span class="ni-t">' + (n.couleur ? '<i class="ni-dot"></i>' : '') + '<span class="ni-tt">' + mEsc(noteName(n)) + '</span>' + (n.pin && !notesBin ? NOTE_PIN : '') + '</span>' +
       '<span class="ni-x">' + mEsc(n.titre ? txt.slice(0, 90) : txt.slice(40, 130)) + '</span>' +
-      '<span class="ni-m"><span>' + noteRel(n.updated) + '</span>' + (ck ? '<span class="ni-chip">☑ ' + ck.k + '/' + ck.t + '</span>' : '') + (nt ? '<span class="ni-chip">↗ ' + nt + ' tâche' + (nt > 1 ? 's' : '') + '</span>' : '') + '</span></button>';
+      '<span class="ni-m"><span>' + (notesBin ? 'Encore ' + noteLeft(n) + ' j' : noteRel(n.updated)) + '</span>' + (ck ? '<span class="ni-chip">☑ ' + ck.k + '/' + ck.t + '</span>' : '') + (nt ? '<span class="ni-chip">↗ ' + nt + ' tâche' + (nt > 1 ? 's' : '') + '</span>' : '') + '</span></button>';
   }).join("");
 }
+const NOTE_PIN = '<svg class="ni-pin" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 15v5" fill="none"/></svg>';
 const NOTE_TOOLBAR = [
   ["h1", "Titre", '<b style="font-size:15px">T</b>'], ["h2", "Sous-titre", '<b style="font-size:12px">T</b>'], ["p", "Texte", '¶'], ["|"],
   ["bold", "Gras (⌘B)", '<b>B</b>'], ["italic", "Italique (⌘I)", '<i>I</i>'], ["underline", "Souligné (⌘U)", '<u>U</u>'], ["strikeThrough", "Barré", '<s>S</s>'], ["hl", "Surligner", '<span class="tb-hl">A</span>'], ["|"],
@@ -7215,30 +7292,111 @@ function noteTasksHTML(n){
   const chips = (n.taches || []).map(id => d.tasks.find(t => t.id === id)).filter(Boolean).map(t => '<span class="nt-task' + (t.section === "termine" ? ' done' : '') + '"><button data-action="note-task-open" data-id="' + t.id + '" title="Ouvrir la tâche">' + (t.section === "termine" ? '✓ ' : '') + mEsc(t.titre) + '</button><button class="x" data-action="note-unlink" data-id="' + t.id + '" title="Détacher" aria-label="Détacher">×</button></span>').join("");
   return '<div class="note-links">' + chips + '<button class="note-link-add" data-action="note-link-pick">+ Rattacher une tâche</button></div>';
 }
-function renderBoulotNotes(){
-  const all = notesAll();
+function notesPick(){
+  notesPurge();
+  if (notesBin) { const T = notesTrash(); if (!T.some(n => n.id === notesBinSel)) notesBinSel = T.length && innerWidth > 760 ? T[0].id : null; return notesBinSel ? T.find(n => n.id === notesBinSel) : null; }
   if (notesSel && !noteGet(notesSel)) notesSel = null;
-  if (!notesSel && all.length && window.innerWidth > 760) notesSel = all.slice().sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.updated - a.updated)[0].id;
-  const n = notesSel ? noteGet(notesSel) : null;
-  let main;
-  if (!n) main = '<div class="notes-empty"><div class="ne-ic">📝</div><div class="ne-t">' + (all.length ? 'Choisis une note' : 'Ta première note') + '</div><div class="ne-d">Prends des notes pour tes points, rattache-les à des tâches.<br>Depuis n\'importe où : <kbd>⌥</kbd> <kbd>N</kbd> pour une note rapide.</div><button class="btn btn-primary primary" data-action="note-new">+ Nouvelle note</button></div>';
-  else main = '<div class="note-ed-wrap" data-id="' + n.id + '" style="--nc:' + (n.couleur || 'transparent') + '">' +
-    '<div class="note-top"><button class="note-back" data-action="note-back" aria-label="Retour à la liste">‹ Notes</button>' +
+  if (!notesSel && innerWidth > 760) { const L = notesSorted(); if (L.length) notesSel = L[0].id; }
+  return notesSel ? noteGet(notesSel) : null;
+}
+function notesMainHTML(n){
+  if (!n && notesBin) return '<div class="notes-empty"><div class="ne-bin">' + NOTE_BIN + '</div><div class="ne-t">' + (notesTrash().length ? 'Choisis une note' : 'Rien ici') + '</div><div class="ne-d">Les notes supprimées restent ici 30 jours,<br>puis s\'effacent toutes seules.</div></div>';
+  if (!n) return '<div class="notes-empty"><div class="ne-ic">📝</div><div class="ne-t">' + (notesAll().length ? 'Choisis une note' : 'Ta première note') + '</div><div class="ne-d">Prends des notes pour tes points, rattache-les à des tâches.<br>Depuis n\'importe où : <kbd>⌥</kbd> <kbd>N</kbd> pour une note rapide.</div><button class="btn btn-primary primary" data-action="note-new">+ Nouvelle note</button></div>';
+  const back = '<button class="note-back" data-action="note-back" aria-label="Retour à la liste">‹ ' + (notesBin ? 'Supprimées' : 'Notes') + '</button>';
+  if (notesBin) return '<div data-id="' + n.id + '" class="note-ed-wrap is-bin' + noteTint(n) + '>' +
+    '<div class="note-top">' + back + '<div class="note-title">' + mEsc(noteName(n)) + '</div></div>' +
+    '<div class="bin-bar"><span>Supprimée ' + noteRel(n.deleted) + ' · effacée dans ' + noteLeft(n) + ' jour' + (noteLeft(n) > 1 ? 's' : '') + '</span><button class="btn btn-sm" data-action="note-restore" data-id="' + n.id + '">Restaurer</button><button class="btn btn-sm btn-danger danger" data-action="note-forever-ask" data-id="' + n.id + '">Supprimer définitivement</button></div>' +
+    '<div class="note-ed">' + noteSanitize(n.html) + '</div></div>';
+  return '<div data-id="' + n.id + '" class="note-ed-wrap' + noteTint(n) + '>' +
+    '<div class="note-top">' + back +
       '<input class="note-title" id="note-title" data-id="' + n.id + '" value="' + mEsc(n.titre || "") + '" placeholder="Titre de la note" autocomplete="off">' +
-      '<div class="note-acts">' + NOTE_COLORS.map(c => '<button class="note-col' + ((n.couleur || "") === c ? ' on' : '') + '" data-action="note-color" data-c="' + c + '" style="--c:' + (c || 'var(--border)') + '" title="' + (c ? 'Couleur' : 'Sans couleur') + '"></button>').join("") +
-      '<button class="note-ic' + (n.pin ? ' on' : '') + '" data-action="note-pin" title="' + (n.pin ? 'Désépingler' : 'Épingler en haut') + '">📌</button>' +
-      '<button class="note-ic" data-action="note-delete" title="Supprimer la note"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button></div></div>' +
+      '<div class="note-acts"><div class="note-pal"><div class="note-sws">' + NOTE_COLORS.map((c, i) => '<button class="note-col' + ((n.couleur || "") === c ? ' on' : '') + (c ? '' : ' none') + '" data-action="note-color" data-c="' + c + '" style="--c:' + (c || 'var(--paper-alt)') + ';--i:' + (NOTE_COLORS.length - i) + '" title="' + (c ? 'Couleur' : 'Sans couleur') + '" tabindex="-1"></button>').join("") + '</div>' +
+        '<button class="note-ic note-dot" data-action="note-pal" title="Couleur de la note" aria-label="Couleur de la note" aria-expanded="false"><i></i></button></div>' +
+      '<button class="note-ic note-pin' + (n.pin ? ' on' : '') + '" data-action="note-pin" title="' + (n.pin ? 'Désépingler' : 'Épingler en haut') + '">' + NOTE_PIN.replace('width="13" height="13"', 'width="17" height="17"') + '</button>' +
+      '<button class="note-ic" data-action="note-delete" title="Supprimer la note">' + NOTE_BIN + '</button></div></div>' +
     noteTasksHTML(n) + noteToolbarHTML() +
     '<div class="note-ed" id="note-ed" data-id="' + n.id + '" contenteditable="true" spellcheck="true" data-ph="Écris ici… tape / pour insérer un bloc">' + noteSanitize(n.html) + '</div>' +
     '<div class="note-foot"><span>Modifiée ' + noteRel(n.updated) + '</span><span class="note-hint"><kbd>#</kbd> titre · <kbd>-</kbd> liste · <kbd>[]</kbd> case · <kbd>/</kbd> menu · <kbd>2+2=</kbd> calcul · <kbd>⌥N</kbd> note rapide</span></div></div>';
-  return '<div class="row-between"><h1 class="page-title" style="margin:0">Notes</h1><div class="header-actions"><button class="btn btn-primary btn-sm primary" data-action="note-new" title="Nouvelle note (⌥N pour une note rapide)">+ Nouvelle note</button></div></div>' +
-    '<div class="notes-layout' + (n ? ' has-note' : '') + '"><aside class="notes-side"><div class="notes-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="notes-q" type="search" placeholder="Rechercher" value="' + mEsc(notesQ) + '" autocomplete="off"></div><div class="notes-list" id="notes-list">' + noteListHTML() + '</div></aside>' +
-    '<section class="notes-main">' + main + '</section></div>';
 }
-function notesRefreshList(){ const l = document.getElementById("notes-list"); if (l) l.innerHTML = noteListHTML(); }
+function notesHeadHTML(){ return notesBin ? '<div class="bin-head"><button data-action="notes-bin" data-on="0">‹ Notes</button><b>Supprimées</b>' + (notesTrash().length ? '<button class="bin-empty" data-action="note-forever-ask" data-id="">Vider</button>' : '<span></span>') + '</div>' : ''; }
+function notesFootHTML(){ const k = notesTrash().length; return notesBin ? '' : '<button class="bin-link" data-action="notes-bin" data-on="1">' + NOTE_BIN + '<span>Supprimées</span>' + (k ? '<em>' + k + '</em>' : '') + '</button>'; }
+function renderBoulotNotes(){
+  const n = notesPick();
+  return '<div class="row-between"><h1 class="page-title" style="margin:0">Notes</h1><div class="header-actions"><button class="btn btn-primary btn-sm primary" data-action="note-new" title="Nouvelle note (⌥N pour une note rapide)">+ Nouvelle note</button></div></div>' +
+    '<div class="notes-layout' + (n ? ' has-note' : '') + '"><aside class="notes-side"><div class="notes-search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="notes-q" type="search" placeholder="Rechercher" value="' + mEsc(notesQ) + '" autocomplete="off"></div><div id="notes-head">' + notesHeadHTML() + '</div><div class="notes-list" id="notes-list">' + noteListHTML() + '</div><div id="notes-foot">' + notesFootHTML() + '</div></aside>' +
+    '<section class="notes-main">' + notesMainHTML(n) + '</section></div>';
+}
+/* Liste : les notes glissent vers leur nouvelle place, arrivent et partent en fondu */
+const NOTE_EASE = "cubic-bezier(.2,.8,.2,1)";
+function notesRefreshList(){
+  const l = document.getElementById("notes-list"); if (!l) return;
+  const old = new Map();
+  l.querySelectorAll(".note-item[data-id]").forEach(e => old.set(e.dataset.id, { top: e.offsetTop, el: e, on: e.classList.contains("on"), bg: getComputedStyle(e).backgroundColor }));
+  l.innerHTML = noteListHTML();
+  if (melloReducedMotion() || !l.offsetWidth) return;
+  const kept = new Set();
+  l.querySelectorAll(".note-item").forEach(e => {
+    const o = old.get(e.dataset.id); kept.add(e.dataset.id);
+    if (!o) { e.animate([{ opacity: 0, transform: "translateY(-6px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: NOTE_EASE }); return; }
+    const dy = o.top - e.offsetTop, bg = getComputedStyle(e).backgroundColor;
+    if (dy) e.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 300, easing: NOTE_EASE });
+    if (bg !== o.bg) e.animate([{ backgroundColor: o.bg }, { backgroundColor: bg }], { duration: 220, easing: "ease" });
+  });
+  old.forEach((o, id) => {
+    if (kept.has(id)) return;
+    const c = o.el; ["data-id", "data-action"].forEach(a => c.removeAttribute(a));
+    c.style.cssText += ";position:absolute;left:0;right:0;top:" + o.top + "px;pointer-events:none";
+    l.appendChild(c); c.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(-14px)" }], { duration: 180, easing: "ease-out", fill: "forwards" }).onfinish = () => c.remove();
+  });
+}
+/* Change de note sans redessiner la page : la carte reste en place, sa teinte fond vers la nouvelle, seul le contenu se renouvelle */
+let notesScroll = 0;
+function notesPaint(o){
+  o = o || {};
+  const lay = document.querySelector("#view .notes-layout");
+  if (currentView !== "boulot-notes" || !lay) { notesSkipKeep = true; render(); return; }
+  if (typeof calcHide === "function") calcHide();
+  const n = notesPick(), main = lay.querySelector(".notes-main"), side = lay.querySelector(".notes-side"), had = lay.classList.contains("has-note"), small = innerWidth <= 760, rm = melloReducedMotion();
+  const w0 = main.querySelector(".note-ed-wrap"), bg0 = w0 && getComputedStyle(w0).backgroundColor, id0 = w0 && w0.dataset.id;
+  if (small && !had && n) notesScroll = scrollY;
+  main.innerHTML = notesMainHTML(n);
+  lay.classList.toggle("has-note", !!n);
+  document.getElementById("notes-head").innerHTML = notesHeadHTML(); document.getElementById("notes-foot").innerHTML = notesFootHTML();
+  const q = document.getElementById("notes-q"); if (q.value !== notesQ) q.value = notesQ;
+  if (o.swap) { const l = document.getElementById("notes-list"); l.innerHTML = noteListHTML(); if (!rm) l.animate([{ opacity: 0, transform: "translateX(" + o.swap * 18 + "px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: NOTE_EASE }); }
+  else notesRefreshList();
+  notesAfterRender();
+  if (small && had !== !!n) { window.scrollTo(0, n ? 0 : notesScroll); if (!rm) (n ? main : side).animate([{ opacity: 0, transform: "translateX(" + (n ? 26 : -26) + "px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: NOTE_EASE }); return; }
+  const w1 = main.querySelector(".note-ed-wrap"); if (rm) return;
+  if (!w1) { main.firstElementChild.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease" }); return; }
+  if (w1.dataset.id === id0) return;
+  if (bg0) w1.animate([{ backgroundColor: bg0 }, { backgroundColor: getComputedStyle(w1).backgroundColor }], { duration: 300, easing: "ease" });
+  Array.from(w1.children).forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 240, delay: Math.min(i, 3) * 22, easing: NOTE_EASE, fill: "backwards" }));
+}
+function notePalette(open){
+  const p = document.querySelector("#view .note-pal"); if (!p) return;
+  p.classList.toggle("open", open); p.querySelector(".note-dot").setAttribute("aria-expanded", open);
+  p.querySelectorAll(".note-col").forEach(b => { b.tabIndex = open ? 0 : -1; });
+}
+document.addEventListener("pointerdown", e => { if (!(e.target.closest && e.target.closest(".note-pal"))) notePalette(false); }, true);
+function noteColorSet(c){   // sur place : la teinte se fond, le texte en cours de frappe n'est pas touché
+  if (!noteUpdate(notesSel, { couleur: c }, { keepTime: true })) return;
+  const w = document.querySelector("#view .note-ed-wrap"); if (!w) return;
+  w.classList.toggle("tinted", !!c); if (c) w.style.setProperty("--nc", c); else w.style.removeProperty("--nc");
+  w.querySelectorAll(".note-col").forEach(b => b.classList.toggle("on", b.dataset.c === c));
+  notesRefreshList(); setTimeout(() => notePalette(false), 160);
+}
+function notePinToggle(){
+  const n = noteGet(notesSel); if (!n) return;
+  noteUpdate(notesSel, { pin: !n.pin }, { keepTime: true });
+  const b = document.querySelector("#view .note-pin"); if (b) { b.classList.toggle("on", !n.pin); b.title = n.pin ? "Épingler en haut" : "Désépingler"; }
+  notesRefreshList();
+}
+/* Sortie douce des petits menus de l'éditeur */
+function notePopOut(p){ const kill = p.remove.bind(p); p.remove = () => { if (p._out) return; p._out = true; p.classList.add("out"); setTimeout(kill, melloReducedMotion() ? 0 : 130); }; }
 function notesAfterRender(){
   const q = document.getElementById("notes-q");
-  if (q) q.addEventListener("input", () => { notesQ = q.value; notesRefreshList(); });
+  if (q && !q._init) q._init = true, q.addEventListener("input", () => { notesQ = q.value; notesRefreshList(); });
   const t = document.getElementById("note-title");
   if (t && !t._init) {
     t._init = true;
@@ -7247,14 +7405,14 @@ function notesAfterRender(){
   }
   const ed = document.getElementById("note-ed");
   if (ed) noteBindToolbar(ed.closest(".note-ed-wrap"), ed);
-  if (ed && !ed._init) ed._init = true, noteEditorInit(ed, html => { noteUpdate(ed.dataset.id, { html }, { typing: true }); notesRefreshList(); const f = document.querySelector(".note-foot span"); if (f) f.textContent = "Modifiée à l'instant"; });
+  if (ed && !ed._init) ed._init = true, noteEditorInit(ed, html => { noteUpdate(ed.dataset.id, { html }, { typing: true }); notesRefreshList(); const f = ed.isConnected && document.querySelector(".note-foot span"); if (f) f.textContent = "Modifiée à l'instant"; });
 }
 function noteCaretStart(ed){ const r = document.createRange(); r.selectNodeContents(ed); r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-function noteOpen(id){ notesSel = id; const c = melloCollapsed(); c._noteSel = id; saveJSON(MELLO_UI_KEY, c); notesSkipKeep = true; render(); }
+function noteOpen(id){ if (id === notesSel && !notesBin && document.getElementById("note-ed")) return; notesBin = false; notesSel = id; const c = melloCollapsed(); c._noteSel = id; saveJSON(MELLO_UI_KEY, c); notesPaint(); }
 function noteNew(init, focusTitle){
   const n = noteCreate(init);
-  notesSel = n.id; notesQ = "";
-  if (currentView !== "boulot-notes") setView("boulot-notes"); else { notesSkipKeep = true; render(); }
+  notesSel = n.id; notesQ = ""; const wasBin = notesBin; notesBin = false;
+  if (currentView !== "boulot-notes") setView("boulot-notes"); else notesPaint(wasBin ? { swap: -1 } : null);
   setTimeout(() => { const el = document.getElementById(focusTitle === false ? "note-ed" : "note-title"); if (el) el.focus(); }, 60);
   return n;
 }
@@ -7318,7 +7476,7 @@ function notePop(ed, html, cls){
   document.querySelectorAll(".note-pop").forEach(p => p.remove());
   const s = getSelection(); const r = s.rangeCount ? s.getRangeAt(0).cloneRange() : null;
   const rect = r && r.getBoundingClientRect && r.getBoundingClientRect().width + r.getBoundingClientRect().height ? r.getBoundingClientRect() : ed.getBoundingClientRect();
-  const p = document.createElement("div"); p.className = "note-pop " + (cls || ""); p.innerHTML = html;
+  const p = document.createElement("div"); p.className = "note-pop " + (cls || ""); notePopOut(p); p.innerHTML = html;
   document.body.appendChild(p);
   const top = Math.min(window.innerHeight - p.offsetHeight - 10, rect.bottom + 8), left = Math.max(10, Math.min(window.innerWidth - p.offsetWidth - 10, rect.left));
   p.style.top = top + "px"; p.style.left = left + "px";
@@ -7464,7 +7622,7 @@ function noteEditorInit(ed, onChange){
     const tk = e.target.closest(".ntask");
     if (tk && tk.dataset.task) { e.preventDefault(); const id = tk.dataset.task; if (ed.closest("#qn")) return; setView("mello"); setTimeout(() => openMelloForm(id), 60); return; }
     const li = e.target.closest("ul.chk > li");
-    if (li) { const r = li.getBoundingClientRect(); if (e.clientX - r.left < 26) { e.preventDefault(); if (li.getAttribute("data-done") === "1") li.removeAttribute("data-done"); else li.setAttribute("data-done", "1"); changed(); } }
+    if (li) { const r = li.getBoundingClientRect(); if (e.clientX - r.left < 26) { e.preventDefault(); if (li.getAttribute("data-done") === "1") li.removeAttribute("data-done"); else li.setAttribute("data-done", "1"); li.classList.add("tick"); setTimeout(() => { li.classList.remove("tick"); if (!li.className) li.removeAttribute("class"); }, 320); changed(); } }
   });
   ed.addEventListener("mouseover", e => { const a = e.target.closest("a[href]"); if (a) a.title = a.href + " — ⌘ + clic pour ouvrir"; });
 }
@@ -7563,7 +7721,7 @@ window.addEventListener("resize", () => calcHide());
 function noteTaskPicker(anchor, linked, onToggle){
   const d = getMello();
   const open = d.tasks.filter(t => t.section !== "termine"), done = d.tasks.filter(t => t.section === "termine").slice(0, 15);
-  const p = document.createElement("div"); p.className = "note-pop tk-pop";
+  const p = document.createElement("div"); p.className = "note-pop tk-pop"; notePopOut(p);
   p.innerHTML = '<input class="tk-q" placeholder="Chercher une tâche…"><div class="tk-list"></div>';
   document.body.appendChild(p);
   const r = anchor.getBoundingClientRect();
@@ -7637,9 +7795,9 @@ function qnSave(){
   if (!ti && !noteText(html) && !tasksFromLines.length) { qnClose(false); return; }
   const links = qnLinks.slice(); tasksFromLines.forEach(id => { if (links.indexOf(id) === -1) links.push(id); });
   const n = noteCreate({ titre: ti, html, taches: links });
-  el.remove();
-  notesSel = n.id;
-  if (currentView === "boulot-notes") { notesSkipKeep = true; render(); }
+  el.id = ""; el.style.pointerEvents = "none"; el.classList.add("saved"); el.classList.remove("on"); setTimeout(() => el.remove(), melloReducedMotion() ? 0 : 210);
+  notesBin = false; notesSel = n.id;
+  if (currentView === "boulot-notes") notesPaint();
   toast("Note enregistrée dans Boulot › Notes", "success");
 }
 function qnClose(save){
