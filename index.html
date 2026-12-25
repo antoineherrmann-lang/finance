@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.11.0
+  COCKPIT — v6.12.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -1088,6 +1088,34 @@
     .qn-kbd{display:none}
   }
 
+  /* ===== 6.12 : déverrouillage, ouverture d'une tâche, vague d'activité ===== */
+  #privacy-shield.cut,#privacy-shield.cut *{transition:none !important}
+  html.unlocking #privacy-shield{opacity:1;visibility:visible;pointer-events:none;transition:none;animation:ulVeil .6s cubic-bezier(.4,0,.2,1) both}
+  html.unlocking #privacy-shield .ps-inner{opacity:1;transform:none;transition:none}
+  html.unlocking #privacy-shield .ps-date,html.unlocking #privacy-shield .ps-notifs,html.unlocking #privacy-shield .ps-form{animation:ulOut .2s ease both}
+  html.unlocking #privacy-shield .ps-time{animation:ulTime .56s cubic-bezier(.45,0,.2,1) both}
+  html.unlocking #view,html.unlocking #today-screen > *,html.unlocking .modal,html.unlocking .qn-card,html.unlocking .sidebar{animation:ulSharp .56s cubic-bezier(.3,0,.2,1) both}
+  @keyframes ulVeil{to{background:transparent;-webkit-backdrop-filter:blur(0) saturate(1);backdrop-filter:blur(0) saturate(1)}}
+  @keyframes ulOut{to{opacity:0;transform:translateY(6px)}}
+  @keyframes ulTime{0%{opacity:1;transform:scale(1)}55%{opacity:.75}100%{opacity:0;transform:scale(.22)}}
+  @keyframes ulSharp{from{filter:blur(16px)}to{filter:blur(0)}}
+  .modal-backdrop.morph{opacity:1;transition:none}
+  .modal-backdrop .modal.morphing{transition:none;transform:none;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .modal-backdrop.morph .modal{transition:none;transform:none;opacity:1}
+  .morph-g{position:fixed;overflow:hidden;pointer-events:none}
+  .morph-g span{position:absolute;white-space:nowrap}
+  .hm-grid.wave .hm-c:not(.hm-void){animation:hmIn .46s cubic-bezier(.3,1.5,.5,1) var(--w,0ms) both}
+  .hm-grid.wave .hm-c.l0{animation-name:hmIn0}
+  @keyframes hmIn{0%{opacity:0;transform:scale(.2)}60%{opacity:1;filter:brightness(1.35)}100%{opacity:1;transform:none;filter:none}}
+  @keyframes hmIn0{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+  /* ===== 6.11.1 : boutons sans saut, bas du menu sur deux lignes ===== */
+  html.glass-on .btn{border-radius:999px}
+  #auth-screen .btn{border-radius:999px;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 .5px rgba(255,255,255,.22),0 6px 18px -6px color-mix(in srgb,var(--brass) 45%,transparent);transition:background .15s ease,transform .25s cubic-bezier(.3,1.5,.5,1)}
+  #auth-screen .btn:active{transform:scale(.975)}
+  .nav-item .nav-version{margin-left:auto;padding:0;font-size:11px;font-weight:400;font-variant-numeric:tabular-nums}
+  .nav-item.active .nav-version{color:rgba(255,255,255,.75)}
+  .sb-sync-wrap{padding:3px 0 8px 18.5px}
+  #sb-sync{gap:9px;font-size:11.5px}
   /* ===== 6.11 : ajustements du tour d'interface ===== */
   :root{--seg-on:var(--card)}
   @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){--seg-on:#48484A} }
@@ -1429,12 +1457,12 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,0.07);
   }
   html[data-dg] .summary-card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,0.75), 0 12px 26px -12px rgba(20,40,80,0.3)}
-  html[data-dg] .modal,html[data-dg] .auth-card{
+  html[data-dg] .modal{
     background:rgba(var(--card-rgb),0.88);
     -webkit-backdrop-filter:blur(34px) saturate(1.8);backdrop-filter:blur(34px) saturate(1.8);
     box-shadow:inset 0 1px 0 rgba(255,255,255,0.8), 0 20px 60px rgba(0,0,0,0.22);
   }
-  html[data-dg][data-theme="dark"] .modal,html[data-dg][data-theme="dark"] .auth-card{
+  html[data-dg][data-theme="dark"] .modal{
     background:rgba(var(--card-rgb),0.8);
     box-shadow:inset 0 1px 0 rgba(255,255,255,0.09), 0 20px 60px rgba(0,0,0,0.5);
   }
@@ -1585,7 +1613,7 @@
   </defs>
 </svg>
 
-<div id="auth-screen" style="display:none"></div>
+<div id="auth-screen" data-glass-skip style="display:none"></div>
 
 <div id="demo-banner" style="display:none">
   <span>🎭 Mode démo actif — données de démonstration, pas les tiennes</span>
@@ -1605,9 +1633,8 @@
     <button class="nav-item" data-view="emploi" id="nav-emploi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 12.5l2 2 4-4.5"/></svg><span class="nav-label">Projet</span></button>
     <div class="nav-spacer"></div>
     <button class="nav-item" id="theme-toggle"></button>
-    <button class="nav-item" data-view="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg><span class="nav-label">Réglages</span></button>
+    <button class="nav-item nav-set" data-view="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg><span class="nav-label">Réglages</span><span class="nav-version" id="nav-version"></span></button>
     <div class="sb-sync-wrap"><span id="sb-sync"></span></div>
-    <div class="nav-version" id="nav-version"></div>
   </nav>
   <div class="main-outer"><main id="view"></main></div>
 </div>
@@ -1619,7 +1646,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.11.0";
+const APP_VERSION = "6.12.0";
 
 async function checkForUpdate(manual){
   try{
@@ -1752,7 +1779,9 @@ const CHANGELOG = [
   { version: "6.8.0", date: "2026-12-22", notes: "Tâches : le commentaire devient une vraie zone de texte sur plusieurs lignes dans « Détails de la tâche », et sa colonne est plus large dans le tableau. Missions : la section « Terminé » devient « Terminée » (ainsi que « Terminée le »). Statistiques : la carte d'activité ne compte plus que les tâches réalisées ; le graphique des tâches terminées peut maintenant s'afficher par semaine ou par jour." },
   { version: "6.9.0", date: "2026-12-22", notes: "Nouvelle ouverture de l'app : après le mot de passe, l'écran de verrouillage s'efface en douceur et un écran « Aujourd'hui » apparaît avec les tâches du jour (à cocher directement), l'offre en cours et le solde (masquable). Entrée, Échap ou « Entrer dans Cockpit » pour continuer : le menu et la page arrivent ensuite en cascade. L'écran se rouvre en cliquant sur le logo Cockpit et se désactive dans Réglages." },
   { version: "6.10.0", date: "2026-12-22", notes: "Boulot : nouvel onglet Notes (titres, sous-titres, listes, cases à cocher, liens, surligneurs, encadrés, raccourcis Markdown et menu « / »), avec rattachement aux tâches et transformation d'une ligne en tâche ; note rapide de partout avec ⌥N. Statistiques devient un bouton à part, à droite des onglets. ⌘Z annule la dernière modification. Indicateur de synchro permanent (« synchronisé il y a 2 min », « hors ligne · 3 modifications en attente »). Verrouillage automatique après 4 min d'inactivité (réglable) : retour à l'écran « Aujourd'hui » avec le solde flouté, déverrouillage sur place. Alertes intelligentes dans Finance (relevé du mois non saisi, variation inhabituelle d'un compte, patrimoine en baisse). Réglages entièrement réorganisés." },
-  { version: "6.11.0", date: "2026-12-23", notes: "Un seul écran de verrouillage, pour l'inactivité comme pour Échap × 2 : l'app floutée, l'heure en grand, les notifications importantes (sans nom ni montant) et le mot de passe ou Touch ID. Au déverrouillage, tu reprends exactement où tu en étais. Notes : calcul automatique, « 12*3= » propose le résultat et Tab l'insère (pourcentages et euros compris). Menu mobile plus grand. Ajustements d'interface." }
+  { version: "6.11.0", date: "2026-12-23", notes: "Un seul écran de verrouillage, pour l'inactivité comme pour Échap × 2 : l'app floutée, l'heure en grand, les notifications importantes (sans nom ni montant) et le mot de passe ou Touch ID. Au déverrouillage, tu reprends exactement où tu en étais. Notes : calcul automatique, « 12*3= » propose le résultat et Tab l'insère (pourcentages et euros compris). Menu mobile plus grand. Ajustements d'interface." },
+  { version: "6.11.1", date: "2026-12-25", notes: "Écran de connexion : les boutons ont leur forme arrondie dès le premier affichage, sans saut au chargement du Verre liquide. Bas du menu sur deux lignes : Réglages avec la version à droite, puis l'état de la synchro." },
+  { version: "6.12.0", date: "2026-12-25", notes: "Trois animations. Déverrouillage : l'heure rétrécit et s'efface pendant que l'app redevient nette. Tâches : la fenêtre se déploie depuis la ligne cliquée et y retourne en se fermant. Statistiques : les cases de la carte d'activité s'allument en vague. Corrigé : quand le calendrier Notion était injoignable, l'app relançait la connexion en boucle." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -2719,6 +2748,7 @@ function lockApp(){
   const a = document.activeElement, s = getSelection();
   lockBack = { el: a && a !== document.body ? a : null, id: a && a.id, node: s.rangeCount ? s.anchorNode : null, off: s.anchorOffset, ss: null };
   try { if (a && a.selectionStart != null) lockBack.ss = [a.selectionStart, a.selectionEnd]; } catch(e){}
+  unlockAnimEnd();
   appLockedState = true;
   if (typeof calcHide === "function") calcHide();
   hidePassword();
@@ -2732,6 +2762,13 @@ function lockApp(){
   document.documentElement.classList.add("privacy");
   if (matchMedia("(hover:hover)").matches) inp.focus({ preventScroll: true }); else if (a && a.blur) a.blur();   // sur mobile, le clavier ne s'ouvre qu'au toucher
 }
+let unlockAnim = null;
+function unlockAnimEnd(){   // retour à l'état masqué sans rejouer la transition du voile
+  clearTimeout(unlockAnim);
+  const sh = document.getElementById("privacy-shield"), root = document.documentElement;
+  if (!root.classList.contains("unlocking")) return;
+  sh.classList.add("cut"); root.classList.remove("unlocking"); void sh.offsetWidth; sh.classList.remove("cut");
+}
 function unlockScreen(){
   if (!appLockedState) return;
   appLockedState = false; lockTry++; lastActivity = Date.now(); lastEscAt = 0;
@@ -2741,6 +2778,10 @@ function unlockScreen(){
   Array.from(document.body.children).forEach(c => { if (c._psInert) { c.inert = false; c._psInert = false; } });
   document.documentElement.classList.remove("privacy");
   sh.setAttribute("aria-hidden", "true");
+  if (!melloReducedMotion()) {
+    document.documentElement.classList.add("unlocking");
+    clearTimeout(unlockAnim); unlockAnim = setTimeout(unlockAnimEnd, 640);
+  }
   const b = lockBack; lockBack = null;
   if (!b || !b.el) return;
   const el = b.el.isConnected ? b.el : b.id ? document.getElementById(b.id) : null;
@@ -3498,20 +3539,100 @@ function toast(message, type){
 }
 
 /* ============ MODALE ============ */
+/* Ouverture d'une tâche : la fenêtre se déploie depuis la ligne cliquée et y retourne en se fermant.
+   Un panneau (.morph-g) voyage entre la ligne et la fenêtre ; la fenêtre, déjà à sa place, est révélée par une découpe qui le suit. */
+var modalFrom = null, morph = null;   // modalFrom : { id } de la tâche ; morph : animation en cours
+const MORPH_ROW = "tr,.b-line,.cal-item,.cal-chip";
+const morphKind = r => MORPH_ROW.split(",").find(k => r.matches(k)) || "";
+function morphRow(id, near, kind){
+  const els = near && near.isConnected ? [near] : Array.from(document.querySelectorAll('#view [data-action="mello-edit"][data-id="' + id + '"]'));
+  for (const e of els) {
+    const r = e.closest(MORPH_ROW) || e, b = r.getBoundingClientRect();
+    if (kind !== undefined && morphKind(r) !== kind) continue;   // la même tâche peut figurer aussi dans le bandeau du haut
+    if (b.width && b.height && b.bottom > 8 && b.top < innerHeight - 8) return r;
+  }
+  return null;
+}
+function morphStop(){
+  if (!morph) return;
+  const m = morph; morph = null;
+  m.anims.forEach(a => { a.onfinish = null; a.cancel(); });
+  m.g.remove(); m.modal.classList.remove("morphing");
+  if (m.row) m.row.style.opacity = "";
+}
+function morphRun(modal, row, opening, done){
+  const back = modal.parentNode, cs = getComputedStyle(modal), radius = parseFloat(cs.borderRadius) || 20;
+  const live = morph ? morph.g.getBoundingClientRect() : null, liveO = morph ? +getComputedStyle(modal).opacity : 1;   // fermeture pendant l'ouverture : on repart d'où on en est
+  morphStop();
+  back.classList.add("morph"); modal.classList.add("morphing");
+  const M = modal.getBoundingClientRect(), R = row.getBoundingClientRect();
+  const g = document.createElement("div"); g.className = "morph-g";
+  modal.classList.remove("morphing");
+  const c2 = getComputedStyle(modal); g.style.background = c2.backgroundColor; const sh1 = c2.boxShadow, sh0 = sh1.replace(/rgba?\([^)]+\)/g, "rgba(0, 0, 0, 0)"); g.style.webkitBackdropFilter = g.style.backdropFilter = c2.backdropFilter || c2.webkitBackdropFilter || "";
+  modal.classList.add("morphing");
+  const src = row.querySelector(".mello-title,.b-t") || row, sr = src.getBoundingClientRect(), sc = getComputedStyle(src);
+  const lab = document.createElement("span"); lab.textContent = src.textContent.trim();
+  lab.style.cssText = "left:" + (sr.left - R.left) + "px;top:" + (sr.top - R.top) + "px;font:" + sc.font + ";color:" + sc.color;
+  g.appendChild(lab); back.insertBefore(g, modal);
+  const box = r => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+  const clip = (r, q) => "inset(" + (r.top - M.top) + "px " + (M.right - r.right) + "px " + (M.bottom - r.bottom) + "px " + (r.left - M.left) + "px round " + q + "px)";
+  const A = opening ? R : (live || M), B = opening ? M : R, ra = opening ? 10 : radius, rb = opening ? radius : 10;
+  const o = { duration: opening ? 440 : 340, easing: opening ? "cubic-bezier(.22,1,.36,1)" : "cubic-bezier(.4,0,.15,1)", fill: "both" };
+  const clear = { backgroundColor: "rgba(0,0,0,0)", backdropFilter: "blur(0px)", webkitBackdropFilter: "blur(0px)" };
+  row.style.opacity = "0";
+  const main = g.animate([Object.assign(box(A), { borderRadius: ra + "px", boxShadow: opening ? sh0 : sh1 }), Object.assign(box(B), { borderRadius: rb + "px", boxShadow: opening ? sh1 : sh0 })], o);
+  const anims = [main,
+    modal.animate([{ clipPath: clip(A, ra) }, { clipPath: clip(B, rb) }], o),
+    modal.animate(opening ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: liveO }, { opacity: 0 }], { duration: opening ? 220 : 170, delay: opening ? 60 : 0, easing: "ease", fill: "both" }),
+    lab.animate(opening ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 150, delay: opening ? 0 : 170, easing: "ease", fill: "both" }),
+    back.animate(opening ? [clear, {}] : [{}, clear], { duration: o.duration, easing: "ease", fill: "both" })];
+  morph = { g, modal, row, anims };
+  main.onfinish = () => { if (done) done(); morphStop(); };
+}
 function closeModal(){
   const backdrop = document.querySelector(".modal-backdrop");
-  if (!backdrop) return;
-  backdrop.classList.remove("open");
-  setTimeout(() => { document.getElementById("modal-root").innerHTML = ""; }, 160);
+  if (!backdrop || backdrop._closing) return;
+  backdrop._closing = true; backdrop.style.pointerEvents = "none";
+  const from = modalFrom; modalFrom = null;
+  const plain = () => { morphStop(); backdrop.classList.remove("morph", "open"); setTimeout(() => backdrop.remove(), 160); };
+  if (!from || melloReducedMotion()) { plain(); return; }
+  // après l'enregistrement la page est redessinée : on retrouve la ligne à sa nouvelle place
+  queueMicrotask(() => {
+    if (!backdrop.isConnected) return;
+    const row = morphRow(from.id, null, from.kind);
+    if (row) morphRun(backdrop.querySelector(".modal"), row, false, () => backdrop.remove()); else plain();
+  });
 }
 function openModal(html){
+  morphStop(); modalFrom = null;
   document.getElementById("modal-root").innerHTML =
     '<div class="modal-backdrop" onclick="if(event.target===this) closeModal()"><div class="modal">' + html + '</div></div>';
-  requestAnimationFrame(() => document.querySelector(".modal-backdrop").classList.add("open"));
+  requestAnimationFrame(() => { const b = document.querySelector(".modal-backdrop"); if (b && !b._closing) b.classList.add("open"); });
+}
+function openMelloFrom(id, el){
+  const row = morphRow(id, el);
+  openMelloForm(id);
+  const modal = document.querySelector("#modal-root .modal");
+  if (!row || !modal || melloReducedMotion()) return;
+  modalFrom = { id, kind: morphKind(row) };
+  morphRun(modal, row, true);
 }
 
 /* ============ RENDU PRINCIPAL ============ */
 let viewsEntered = {};
+/* Carte d'activité : les cases s'allument en diagonale à l'ouverture (et au changement d'année, dans le sens du temps) */
+let hmWaveKey = "";
+function heatWave(hs, back){
+  const grid = hs.querySelector(".hm-grid"); if (!grid || melloReducedMotion()) return;
+  const cells = Array.from(grid.children), step = cells[7] ? cells[7].offsetLeft - cells[0].offsetLeft : 16;
+  const c0 = Math.floor(hs.scrollLeft / step), n = Math.min(Math.ceil(cells.length / 7), Math.ceil(hs.clientWidth / step)), per = 620 / Math.max(1, n);
+  cells.forEach((c, i) => {
+    let col = Math.floor(i / 7) - c0; if (back) col = n - 1 - col;
+    c.style.setProperty("--w", Math.round(140 + Math.max(0, Math.min(n, col)) * per + (i % 7) * 20) + "ms");
+  });
+  grid.classList.add("wave");
+  setTimeout(() => { grid.classList.remove("wave"); cells.forEach(c => c.style.removeProperty("--w")); }, 1450);
+}
 function render(){
   const view = document.getElementById("view");
   const firstEntry = !viewsEntered[currentView];
@@ -3556,7 +3677,10 @@ function render(){
   }
   if (currentView === "dashboard" || currentView === "comptes") initPieAnimation(currentView);
   const hs = view.querySelector(".hm-scroll");
+  const waveKey = currentView === "boulot-stats" ? "y" + bHeatYear : "";
+  const wave = waveKey && waveKey !== hmWaveKey, waveBack = wave && hmWaveKey && +waveKey.slice(1) < +hmWaveKey.slice(1); hmWaveKey = waveKey;
   if (hs && hs.scrollWidth > hs.clientWidth) { const tc = hs.querySelector(".hm-c.sel") || hs.querySelector(".hm-c.today") || hs.querySelector(".hm-c:last-child"); if (tc) hs.scrollLeft = Math.max(0, tc.offsetLeft - hs.clientWidth + 40); }
+  if (hs && wave) heatWave(hs, waveBack);
 }
 
 let pieAnimated = { dashboard: false, comptes: false };
@@ -4350,7 +4474,7 @@ function melloInlineEdit(td){
   if (melloInlineOpen || td.querySelector("input")) return;
   const id = td.dataset.id, field = td.dataset.field;
   const t = getMello().tasks.find(x => x.id === id); if (!t) return;
-  if (field === "commentaire" && t.commentaire && (/\n/.test(t.commentaire) || t.commentaire.length > 300)) { openMelloForm(id); setTimeout(() => { const c = document.getElementById("mt-commentaire"); if (c) { c.focus(); c.setSelectionRange(c.value.length, c.value.length); } }, 60); return; }
+  if (field === "commentaire" && t.commentaire && (/\n/.test(t.commentaire) || t.commentaire.length > 300)) { openMelloFrom(id, td); setTimeout(() => { const c = document.getElementById("mt-commentaire"); if (c) { c.focus(); c.setSelectionRange(c.value.length, c.value.length); } }, 60); return; }
   melloInlineOpen = true;
   const inp = document.createElement("input");
   inp.className = "q-input" + (field === "echeance" ? " q-date" : "");
@@ -5030,7 +5154,7 @@ async function notionRefresh(force){
   const cfg = notionCfg();
   if (!cfg || isDemoActive() || notionLoading) return;
   const c = notionCache();
-  if (!force && c && !c.error && Date.now() - c.at < 5 * 60000) return;
+  if (!force && c && Date.now() - c.at < (c.error ? 60000 : 5 * 60000)) return;   // après un échec : un essai par minute, pas en boucle
   notionLoading = true;
   if (currentView === "offres" || currentView === "boulot-resume") render();
   try {
@@ -6661,7 +6785,7 @@ document.body.addEventListener("click", (e) => {
   else if (action === "cf-join-pull" || action === "cf-join-push") { const c = window._cfPending; window._cfPending = null; if (c) finishCfConnect(c, action === "cf-join-pull" ? "pull" : "push"); }
   else if (action === "show-gist-connect") { const g = document.getElementById("gist-connect"); if (g) g.style.display = g.style.display === "none" ? "block" : "none"; }
   else if (action === "mello-add") openMelloForm(null, el.dataset.section, el.dataset.date);
-  else if (action === "mello-edit") openMelloForm(id);
+  else if (action === "mello-edit") openMelloFrom(id, el);
   else if (action === "mello-inline") melloInlineEdit(el);
   else if (action === "open-today") openTodayScreen();
   else if (action === "alert-go") setView(el.dataset.v);
@@ -6806,8 +6930,12 @@ function glassAllowed(){
   try { if (window.matchMedia && window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return false; } catch (e) {}
   return true;
 }
+/* forme « capsule » posée avant l'arrivée du kit : les boutons ne changent plus de contour au chargement */
+function glassShape(){ document.documentElement.classList.toggle("glass-on", glassAllowed()); }
+glassShape();
 function setGlassEnabled(on){
   localStorage.setItem(GLASS_KEY, on ? "1" : "0");
+  glassShape();
   GlassKitLoader.sync();
 }
 /* la bibliothèque ne lit que [data-theme=dark|light] : en mode « Automatique » on recopie le thème du système
@@ -6893,16 +7021,17 @@ function syncInfo(){
   if (!cfg) return null;
   if (isDemoActive()) return { st: "off", txt: "Mode démo · synchro en pause" };
   const n = syncPending(), pend = n ? n + " modification" + (n > 1 ? "s" : "") + " en attente" : "";
-  if (navigator.onLine === false) return { st: "offline", txt: "Hors ligne" + (pend ? " · " + pend : ""), short: n ? n + " en attente" : "Hors ligne" };
+  if (navigator.onLine === false) return { st: "offline", txt: "Hors ligne" + (pend ? " · " + pend : ""), short: n ? n + " en attente" : "Hors ligne", sb: "Hors ligne" + (n ? " · " + n + " en attente" : "") };
   if (syncStatus === "busy") return { st: "busy", txt: "Synchronisation…" };
-  if (syncStatus === "err") return { st: "err", txt: "Échec de la synchro" + (pend ? " · " + pend : ""), short: "Échec synchro" };
+  if (syncStatus === "err") return { st: "err", txt: "Échec de la synchro" + (pend ? " · " + pend : ""), short: "Échec synchro", sb: "Échec" + (n ? " · " + n + " en attente" : " de la synchro") };
   if (n) return { st: "busy", txt: pend };
   return { st: "ok", txt: cfg.lastSyncedAt ? "Synchronisé " + syncAgo(cfg.lastSyncedAt) : "Synchronisé" };
 }
 function syncIndHTML(id){
   const i = syncInfo();
   if (!i) return '<span id="' + id + '"></span>';
-  return '<span id="' + id + '" class="sync-ind st-' + i.st + '" title="' + mEsc(i.txt) + '"' + (id === "sb-sync" ? ' data-action="sync-now" role="button"' : '') + '><i></i><span class="lbl">' + mEsc(i.txt) + '</span></span>';
+  const lbl = id === "sb-sync" && i.sb ? i.sb : i.txt;   // version courte dans le menu, complète en infobulle
+  return '<span id="' + id + '" class="sync-ind st-' + i.st + '" title="' + mEsc(i.txt) + '"' + (id === "sb-sync" ? ' data-action="sync-now" role="button"' : '') + '><i></i><span class="lbl">' + mEsc(lbl) + '</span></span>';
 }
 function renderSyncState(){ return syncIndHTML("sync-state"); }
 function refreshSyncInd(){
@@ -6917,7 +7046,7 @@ function refreshSyncInd(){
 function setSyncStatus(st){ syncStatus = st; refreshSyncInd(); }
 setInterval(refreshSyncInd, 30000);
 window.addEventListener("offline", refreshSyncInd);
-window.addEventListener("online", () => { refreshSyncInd(); if (syncPending() > 0) syncNow(true); });
+window.addEventListener("online", () => { const nc = notionCache(); if (nc && nc.error) { nc.at = 0; saveJSON(NOTION_CACHE_KEY, nc); notionRefresh(false); } refreshSyncInd(); if (syncPending() > 0) syncNow(true); });
 
 /* ============ VERROUILLAGE AUTOMATIQUE ============ */
 const AUTOLOCK_KEY = "finance_autolock_min";
