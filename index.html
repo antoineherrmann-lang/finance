@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.14.0
+  COCKPIT — v6.16.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -1697,6 +1697,68 @@
     html.ipad .s-nav{background:color-mix(in srgb,var(--paper) 86%,transparent)}
   }
   @media (min-width:761px) and (max-width:800px),(min-width:700px) and (max-width:760px){ html.ipad .mello-table :is(.h-cmt,.c-cmt){display:none} }
+  /* ===== 6.15 : menu de page flottant ===== */
+  :root{--pin:12px;--pin-h:42px;--surf:var(--card)}
+  .finance-tabs,.s-pin{position:sticky;top:var(--pin);z-index:30}
+  .s-pin{margin:0 0 4px}
+  .s-pin .s-nav{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:5px 0}
+  /* voile : flou léger qui se dissout vers le bas, sous le menu et au-dessus de la page */
+  .finance-tabs::before,.s-pin::before{content:"";position:absolute;z-index:-1;left:-60px;right:-60px;top:calc(-1 * var(--pin));height:calc(var(--pin) + var(--pin-h) + 30px);pointer-events:none;opacity:0;transition:opacity .35s ease;
+    background:linear-gradient(color-mix(in srgb,var(--surf) 78%,transparent),color-mix(in srgb,var(--surf) 40%,transparent));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    -webkit-mask-image:linear-gradient(#000 58%,transparent);mask-image:linear-gradient(#000 58%,transparent)}
+  .pin-on::before{opacity:1}
+  .ctabs,.ctab-side,.s-nav button{transition:background-color .35s ease,box-shadow .35s ease,transform .42s cubic-bezier(.2,.8,.2,1),color .2s}
+  .ctabs{transform-origin:0 50%} .ctab-side{transform-origin:100% 50%}
+  .pin-on :is(.ctabs,.ctab-side:not(.on),.s-nav button){background:color-mix(in srgb,color-mix(in srgb,var(--ink) 7%,var(--surf)) 86%,transparent);box-shadow:0 8px 26px rgba(0,0,0,.13),0 1px 3px rgba(0,0,0,.08),0 0 0 .5px var(--border)}
+  .pin-on :is(.ctabs,.ctab-side){transform:scale(.965)}
+  .pin-on .ctab-side.on{box-shadow:0 8px 26px rgba(0,0,0,.13),0 0 0 .5px var(--border)}
+  .pin-now,.pin-now *,.pin-now::before{transition:none !important}
+  .notes-side{top:calc(var(--pin) + var(--pin-h) + 14px);max-height:calc(100dvh - var(--pin) - var(--pin-h) - 40px)}
+  .note-tb{top:calc(var(--pin) + var(--pin-h) + 8px)} .qn-card .note-tb{top:0}
+  .s-group{scroll-margin-top:calc(var(--pin) + 56px)}
+  @media (max-width:760px){
+    :root{--pin:calc(var(--sat) + 8px);--surf:var(--paper)}
+    .s-pin .s-nav{background:none}
+    #view:has(.notes-layout.has-note) .finance-tabs{position:relative;top:0} .note-tb{top:calc(var(--sat) + 6px)}
+  }
+  @media (min-width:761px){
+    html.ipad{--pin:calc(var(--top) + 30px)}
+    html.ipad .notes-side{top:calc(var(--pin) + var(--pin-h) + 14px);max-height:calc(100dvh - var(--pin) - var(--pin-h) - 40px)}
+    html.ipad .note-tb{top:calc(var(--pin) + var(--pin-h) + 8px)} html.ipad .qn-card .note-tb{top:0}
+    html.ipad .s-group{scroll-margin-top:calc(var(--pin) + 56px)} html.ipad .s-pin .s-nav{top:auto;background:none}
+  }
+  @media (min-width:761px) and (orientation:portrait),(min-width:761px) and (max-width:1000px){
+    /* le flou d'iPadOS déborde sous la barre d'état : page et menu commencent nettement plus bas */
+    html.ipad{--pin:calc(var(--top) + 44px);--surf:var(--paper)}
+    html.ipad main,html[data-dg].ipad main{padding-top:calc(var(--top) + 58px)}
+    html.ipad .td-wrap{padding-top:calc(var(--top) + 60px)}
+  }
+  @media (prefers-reduced-motion:reduce){ .finance-tabs::before,.s-pin::before,.ctabs,.ctab-side{transition:none} .pin-on :is(.ctabs,.ctab-side){transform:none} }
+  /* ===== 6.16 : tâche soulevée, retour après une absence, iPad paysage ===== */
+  .mello-lift{position:fixed;left:0;top:0;z-index:170;pointer-events:none;will-change:transform}
+  .mello-lift .ml-in{background:var(--card);border-radius:14px;overflow:hidden;transform:scale(1);box-shadow:0 1px 2px rgba(0,0,0,.05),0 0 0 .5px var(--border);transition:transform .22s cubic-bezier(.2,.9,.25,1.2),box-shadow .22s ease}
+  .mello-lift.up .ml-in{transform:scale(1.018);box-shadow:0 22px 48px rgba(0,0,0,.2),0 6px 14px rgba(0,0,0,.1),0 0 0 .5px var(--border)}
+  @media (prefers-color-scheme:dark){ .mello-lift .ml-in{background:color-mix(in srgb,var(--ink) 9%,var(--card))} .mello-lift.up .ml-in{box-shadow:0 22px 52px rgba(0,0,0,.65),0 0 0 .5px var(--border)} }
+  .mello-lift.land{transition:transform .25s cubic-bezier(.2,.85,.25,1)} .mello-lift.gone{opacity:0;transition:opacity .2s ease}
+  .mello-lift .mello-sec{margin:0} .mello-lift .mello-table{min-width:0 !important;width:100%;margin:0} .mello-lift .mello-table :is(tr,td){border-bottom:none !important}
+  .mello-lift .mello-grip{opacity:1 !important;color:var(--brass)}
+  #view tr.dragging{background:color-mix(in srgb,var(--brass) 7%,transparent)}
+  #view tr.dragging > td{visibility:hidden} #view tr.dragging > td *{visibility:hidden !important}
+  .td-back{display:flex;flex-direction:column;gap:2px;margin:14px 0 0 -10px;max-width:640px}
+  .td-bl{display:flex;align-items:center;gap:12px;width:100%;border:none;background:none;font:inherit;color:var(--ink);text-align:left;padding:7px 10px;border-radius:12px;cursor:pointer;transition:background-color .2s ease}
+  .td-bl:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .td-bl .bi{width:28px;height:28px;border-radius:9px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--bc);background:color-mix(in srgb,var(--bc) 15%,transparent)}
+  .td-bl .bt{min-width:0;display:flex;flex-direction:column;line-height:1.3;font-size:15px;font-weight:500}
+  .td-bl .bt small{font-size:12.5px;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #today-screen.td-in .td-back .td-bl{animation:tdRise .7s cubic-bezier(.2,.9,.25,1) both}
+  #today-screen.td-in .td-bl:nth-child(1){animation-delay:.16s} #today-screen.td-in .td-bl:nth-child(2){animation-delay:.26s} #today-screen.td-in .td-bl:nth-child(3){animation-delay:.36s}
+  @media (min-width:1001px) and (orientation:landscape){
+    /* même dégagement qu'en portrait : rien d'important sous la zone floutée par iPadOS */
+    html.ipad{--pin:calc(var(--top) + 44px)}
+    html.ipad main,html[data-dg].ipad main{padding-top:60px}
+    html.ipad .sidebar{padding-top:calc(var(--top) + 50px)}
+    html.ipad .td-wrap{padding-top:calc(var(--top) + 60px)}
+  }
 </style>
 <script>
 (function(){
@@ -1772,7 +1834,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.14.0";
+const APP_VERSION = "6.16.0";
 
 async function checkForUpdate(manual){
   try{
@@ -1909,7 +1971,9 @@ const CHANGELOG = [
   { version: "6.11.1", date: "2026-12-25", notes: "Écran de connexion : les boutons ont leur forme arrondie dès le premier affichage, sans saut au chargement du Verre liquide. Bas du menu sur deux lignes : Réglages avec la version à droite, puis l'état de la synchro." },
   { version: "6.12.0", date: "2026-12-25", notes: "Trois animations. Déverrouillage : l'heure rétrécit et s'efface pendant que l'app redevient nette. Tâches : la fenêtre se déploie depuis la ligne cliquée et y retourne en se fermant. Statistiques : les cases de la carte d'activité s'allument en vague. Corrigé : quand le calendrier Notion était injoignable, l'app relançait la connexion en boucle." },
   { version: "6.13.0", date: "2026-12-25", notes: "Missions : les filtres se rangent derrière une icône et se déploient au clic ; un filtre actif reste visible à côté. Notes : les notes supprimées sont gardées 30 jours, avec restauration ou suppression définitive ; la couleur teinte toute la note et se choisit dans une palette repliée ; toutes les animations sont revues. L'ouverture d'une tâche redevient sobre." },
-  { version: "6.14.0", date: "2026-12-25", notes: "Version iPad : le contenu ne passe plus sous la barre d'état (haut de page flou), boutons et champs adaptés au doigt. En portrait, le menu devient une colonne flottante à gauche et la page occupe tout l'écran." }
+  { version: "6.14.0", date: "2026-12-25", notes: "Version iPad : le contenu ne passe plus sous la barre d'état (haut de page flou), boutons et champs adaptés au doigt. En portrait, le menu devient une colonne flottante à gauche et la page occupe tout l'écran." },
+  { version: "6.15.0", date: "2026-12-26", notes: "Le menu en haut des pages reste visible au défilement : il se détache et flotte au-dessus d'un léger flou. L'écran « Aujourd'hui » s'affiche au plus une fois toutes les 10 heures à la connexion. iPad en portrait : plus de marge en haut." },
+  { version: "6.16.0", date: "2026-12-26", notes: "Glisser une tâche : elle se soulève, s'incline un peu, et les autres s'écartent. Après deux jours d'absence, Cockpit t'accueille avec trois lignes sur ce qui a bougé. iPad en paysage : plus de marge en haut. Corrigé : un balayage sur la carte d'activité pouvait sauter deux années." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -2630,6 +2694,7 @@ async function syncNow(silent){
       applyEmploiVisibility();
       if (!silent) toast("Données récupérées depuis un autre appareil.", "success");
       render();
+      if (todayBack) setTimeout(todayRefresh, Math.max(0, 1400 - (Date.now() - todayOpenedAt)));   // le résumé tient compte des autres appareils
     } else if (!remoteData || localUpdated >= remoteUpdated) {
       await pushRemote(cfg);
       if (!silent) toast("Données envoyées.", "success");
@@ -2911,6 +2976,7 @@ function unlockScreen(){
     clearTimeout(unlockAnim); unlockAnim = setTimeout(unlockAnimEnd, 640);
   }
   const b = lockBack; lockBack = null;
+  if (welcomeBack()) return;
   if (!b || !b.el) return;
   const el = b.el.isConnected ? b.el : b.id ? document.getElementById(b.id) : null;
   if (!el || !el.focus) return;
@@ -3410,7 +3476,8 @@ function unlockApp(opts){
   const authScreen = document.getElementById("auth-screen");
   const app = document.getElementById("app");
   const rm = melloReducedMotion();
-  const showToday = !opts.first && todayPref();
+  const back = opts.first ? 0 : awaySince(), showToday = !opts.first && todayPref() && (back || todayDue());
+  if (!showToday) seenNow();
   authScreen.classList.add("auth-leave");
   setTimeout(() => {
     authScreen.style.display = "none";
@@ -3422,7 +3489,7 @@ function unlockApp(opts){
     applyEmploiVisibility();
     updateDemoBanner();
     setView("boulot-resume");
-    if (showToday) openTodayScreen(); else appEnter();
+    if (showToday) openTodayScreen(back); else appEnter();
     checkForUpdate(false);
     syncNow(true);
   }, rm ? 0 : 380);
@@ -3430,6 +3497,8 @@ function unlockApp(opts){
 /* ============ ÉCRAN « AUJOURD'HUI » + ANIMATION D'OUVERTURE ============ */
 const TODAY_PREF_KEY = "finance_today_screen";        // "0" = désactivé
 const TODAY_HIDE_KEY = "finance_today_hide_solde";    // "1" = solde masqué
+const TODAY_LAST_KEY = "finance_today_last", TODAY_EVERY = 10 * 3600000;   // à la connexion : au plus une fois toutes les 10 h
+function todayDue(){ const d = Date.now() - (+localStorage.getItem(TODAY_LAST_KEY) || 0); return d >= TODAY_EVERY || d < 0; }
 function todayPref(){ return localStorage.getItem(TODAY_PREF_KEY) !== "0"; }
 function todayGreeting(){ const h = new Date().getHours(); return h < 5 ? "Bonne nuit" : h < 12 ? "Bonjour" : h < 18 ? "Bon après-midi" : "Bonsoir"; }
 function appEnter(){
@@ -3500,7 +3569,7 @@ function todayHTML(){
   const n = late.length + due.length;
   const sum = [n ? n + ' tâche' + (n > 1 ? 's' : '') + ' à traiter' : 'Aucune tâche datée aujourd\'hui'];
   if (late.length) sum.push(late.length + ' en retard');
-  return '<div class="td-wrap"><div class="td-head"><div class="td-date">' + dateL + '</div><h1 class="td-hello">' + todayGreeting() + (auth.prenom ? ' ' + mEsc(auth.prenom) : '') + '</h1><div class="td-sum">' + sum.join(" · ") + '</div></div>' +
+  return '<div class="td-wrap"><div class="td-head"><div class="td-date">' + dateL + '</div><h1 class="td-hello">' + (todayBack ? 'Content de te revoir' : todayGreeting()) + (auth.prenom ? ' ' + mEsc(auth.prenom) : '') + '</h1>' + (todayBack ? backHTML() : '<div class="td-sum">' + sum.join(" · ") + '</div>') + '</div>' +
     '<div class="td-grid">' + c1 + c2 + c3 + '</div>' +
     todayBottomHTML() + '</div>';
 }
@@ -3508,7 +3577,55 @@ function todayBottomHTML(){
   return '<div class="td-bottom"><button class="btn btn-primary primary td-enter" data-td="close">Entrer dans Cockpit</button><span class="td-kbd">ou appuie sur <kbd>Entrée</kbd></span></div>';
 }
 let todayOpenedAt = 0;
-function openTodayScreen(){
+/* Retour après une absence : mémorisée par appareil, à partir de deux jours sans ouvrir Cockpit ici */
+const SEEN_KEY = "finance_last_seen", AWAY_MIN = 48 * 3600000;
+let todayBack = 0;
+function awaySince(){ const t = +localStorage.getItem(SEEN_KEY) || 0; return t && Date.now() - t >= AWAY_MIN ? t : 0; }
+function seenNow(){ localStorage.setItem(SEEN_KEY, String(Date.now())); }
+function seenTick(){
+  const app = document.getElementById("app");
+  if (appLockedState || !app || app.style.display === "none" || document.visibilityState === "hidden" || Date.now() - lastActivity > 60000) return;
+  if (!welcomeBack()) seenNow();
+}
+function welcomeBack(){   // vrai si l'accueil s'affiche
+  const t = awaySince(); if (!t) return false;
+  if (todayPref()) { openTodayScreen(t); return true; }
+  seenNow(); return false;
+}
+function backLines(since){
+  const S = melloIso(new Date(since)), today = melloDayStr(0), out = [], pl = (n, a, b) => n + " " + (n > 1 ? b : a);
+  const names = l => l.slice(0, 3).map(x => mEsc(x)).join(", ") + (l.length > 3 ? "…" : "");
+  const add = (c, ic, t, sub, v) => out.push({ c, ic, t, sub, v });
+  const all = getMello().tasks, open = all.filter(t => t.section !== "termine");
+  const late = open.filter(t => t.echeance && t.echeance >= S && t.echeance < today);
+  if (late.length) add("var(--brick)", "!", pl(late.length, "tâche a dépassé son échéance", "tâches ont dépassé leur échéance"), names(late.map(t => t.titre)), "mello");
+  const o = bOffersNow(), evs = notionCfg() && !isDemoActive() ? ((notionCache() || {}).events || []) : [], cats = ntCatCfg();
+  const offers = evs.filter(ev => ntCatOf(ev, cats).key === "offre").map(ev => Object.assign({ ev }, ntSpan(ev)));
+  const began = offers.filter(x => x.s > S && x.s <= today && x.e >= today), ended = offers.filter(x => x.s <= today && x.e >= S && x.e < today);
+  if (began.length) add("#FF9F0A", "%", pl(began.length, "offre a commencé", "offres ont commencé"), names(began.map(x => ntTitle(x.ev))), "offres");
+  if (ended.length) add("#8E8E93", "%", pl(ended.length, "offre s'est terminée", "offres se sont terminées"), names(ended.map(x => ntTitle(x.ev))), "offres");
+  const done = all.filter(t => t.section === "termine" && t.termineLe && t.termineLe > S && t.termineLe <= today), born = open.filter(t => t.created > since);
+  if (done.length) add("var(--green)", "✓", pl(done.length, "tâche terminée entre-temps", "tâches terminées entre-temps"), names(done.map(t => t.titre)), "mello");
+  if (born.length) add("var(--brass)", "+", pl(born.length, "nouvelle tâche", "nouvelles tâches"), names(born.map(t => t.titre)), "mello");
+  const nl = evs.filter(ev => { const s = ntSpan(ev).s; return ntCatOf(ev, cats).key === "newsletter" && s >= S && s < today; });
+  if (nl.length) add("#0A84FF", "✉", pl(nl.length, "newsletter était prévue", "newsletters étaient prévues"), names(nl.map(ntTitle)), "offres");
+  /* rien de plus n'a bougé : on complète avec ce qui arrive */
+  if (out.length < 3) { const due = open.filter(t => t.echeance === today); if (due.length) add("var(--brass)", "•", pl(due.length, "tâche pour aujourd'hui", "tâches pour aujourd'hui"), names(due.map(t => t.titre)), "mello"); }
+  if (out.length < 3 && o.next) add("#FF9F0A", "%", "Prochaine offre " + ntRel(o.next.s, today), mEsc(ntTitle(o.next.ev)), "offres");
+  if (out.length < 3) { const w = open.filter(t => t.echeance > today && t.echeance <= ntAdd(today, 7)); add("var(--brass)", "→", w.length ? pl(w.length, "tâche à venir cette semaine", "tâches à venir cette semaine") : "Rien de daté dans les sept jours", names(w.map(t => t.titre)), "mello"); }
+  if (out.length < 3 && !late.length) add("var(--green)", "✓", "Aucune échéance manquée", "", "mello");
+  if (out.length < 3) add("#8E8E93", "·", pl(open.length, "tâche ouverte en tout", "tâches ouvertes en tout"), "", "mello");
+  return out.slice(0, 3);
+}
+function backHTML(){
+  const d = new Date(todayBack), days = ntDiff(melloIso(d), melloDayStr(0));
+  const when = days < 7 ? d.toLocaleDateString("fr-FR", { weekday: "long" }) : "le " + d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+  return '<div class="td-sum">Voici ce qui a bougé depuis ' + when + '.</div><div class="td-back">' + backLines(todayBack).map(l =>
+    '<button class="td-bl" style="--bc:' + l.c + '" data-td="go" data-v="' + l.v + '"><span class="bi">' + l.ic + '</span><span class="bt">' + l.t + (l.sub ? '<small>' + l.sub + '</small>' : '') + '</span></button>').join("") + '</div>';
+}
+function openTodayScreen(back){
+  todayBack = typeof back === "number" ? back : 0; seenNow();
+  localStorage.setItem(TODAY_LAST_KEY, String(Date.now()));
   let el = document.getElementById("today-screen");
   if (!el) {
     el = document.createElement("div"); el.id = "today-screen"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Aujourd'hui");
@@ -3730,6 +3847,7 @@ function render(){
   }
   if (currentView === "boulot-notes") notesAfterRender();
   updateAlertDot();
+  pinCheck(true);   // page redessinée en plein défilement : pas de clignotement
   attachViewHandlers();
   view.classList.remove("view-enter");
   if (firstEntry && !tabSwitch) {
@@ -3746,6 +3864,16 @@ function render(){
 }
 
 let pieAnimated = { dashboard: false, comptes: false };
+/* Menu de page : il se détache quand la page défile dessous */
+function pinCheck(now){
+  const p = document.querySelector("#view > .finance-tabs, #view .s-pin"); if (!p) return;
+  const cs = getComputedStyle(p), on = cs.position === "sticky" && scrollY > 2 && p.getBoundingClientRect().top <= parseFloat(cs.top) + 1;
+  if (on === p.classList.contains("pin-on")) return;
+  if (now === true) { p.classList.add("pin-now"); p.classList.toggle("pin-on", on); void p.offsetWidth; requestAnimationFrame(() => p.classList.remove("pin-now")); }
+  else p.classList.toggle("pin-on", on);
+}
+window.addEventListener("scroll", pinCheck, { passive: true });
+window.addEventListener("resize", pinCheck);
 /* Onglets : l'indicateur glisse de l'ancien onglet au nouveau ; la page entre du côté où l'on va */
 let lastTabState = null;
 function placeTabs(group, idx){
@@ -5084,45 +5212,77 @@ function initMelloSearch(){
 let melloDrag = null;
 function melloVisibleRows(tbody, except){ return Array.from(tbody.children).filter(r => r !== except && r.style.display !== "none"); }
 function melloFlip(rows, move){
+  if (melloReducedMotion()) { move(); return; }
   const before = rows.map(r => [r, r.getBoundingClientRect().top]);
   move();
-  before.forEach(([r, top]) => {
-    const dy = top - r.getBoundingClientRect().top;
-    if (!dy) return;
-    r.style.transition = "none"; r.style.transform = "translateY(" + dy + "px)";
-    void r.offsetHeight;
-    r.style.transition = "transform .18s ease"; r.style.transform = "";
-    setTimeout(() => { r.style.transition = ""; }, 200);
+  rows.forEach(r => { r.style.transition = "none"; r.style.transform = ""; });   // position réelle, même si la ligne était déjà en mouvement
+  const go = before.map(([r, top]) => [r, top - r.getBoundingClientRect().top]);
+  go.forEach(([r, dy]) => { if (dy) r.style.transform = "translateY(" + dy + "px)"; });
+  if (rows[0]) void rows[0].offsetHeight;
+  go.forEach(([r, dy]) => {
+    r.style.transition = dy ? "transform .34s cubic-bezier(.2,.9,.25,1.1)" : ""; r.style.transform = "";
+    clearTimeout(r._flip); if (dy) r._flip = setTimeout(() => { r.style.transition = ""; }, 360);
   });
+}
+/* La ligne soulevée est une copie qui suit le pointeur ; la vraie ligne reste dans le tableau et garde la place */
+function melloLiftMake(row, x, y){
+  const b = row.getBoundingClientRect(), c = row.cloneNode(true), sec = row.closest(".mello-sec"), el = document.createElement("div");
+  c.classList.remove("arrive", "celebrating", "leaving"); c.style.cssText = "";
+  const isRow = getComputedStyle(row).display === "table-row", tb = row.closest("table");
+  if (isRow) Array.from(row.children).forEach((td, i) => { const w = td.getBoundingClientRect().width; if (w) c.children[i].style.cssText += ";width:" + w + "px;min-width:0;max-width:none;box-sizing:border-box;height:" + b.height + "px"; });
+  const s0 = row.querySelectorAll("select,input"); c.querySelectorAll("select,input").forEach((f, i) => { f.value = s0[i].value; });
+  el.className = "mello-lift"; el.setAttribute("aria-hidden", "true"); el.setAttribute("data-glass-skip", "");
+  el.innerHTML = '<div class="ml-in"><div class="' + sec.className + '" data-section="' + sec.dataset.section + '"><table class="' + tb.className + '"' + (isRow ? ' style="table-layout:fixed"' : '') + '><tbody></tbody></table></div></div>';
+  el.querySelector("tbody").appendChild(c);
+  el.style.width = b.width + "px"; el.style.transformOrigin = (x - b.left) + "px " + (y - b.top) + "px";
+  el.style.transform = "translate(" + b.left + "px," + b.top + "px)";
+  document.body.appendChild(el); void el.offsetWidth; el.classList.add("up");
+  return { el, ox: x - b.left, oy: y - b.top, left: b.left, x, y, px: x, py: y, dx: 0, rot: 0, base: melloReducedMotion() ? 0 : (x > b.left + b.width / 2 ? 1 : -1) * (b.width > 600 ? .8 : 1.7) };
+}
+function melloDragFrame(){
+  if (!melloDrag) return;
+  const L = melloDrag.lift, still = melloReducedMotion();
+  const vx = L.x - L.px, vy = L.y - L.py; L.px = L.x; L.py = L.y;
+  L.dx += ((L.x - L.ox - L.left) * .5 - L.dx) * .3;   // suit de côté avec un peu de retenue
+  const lean = still ? 0 : L.base + Math.max(-1.6, Math.min(1.6, vx * .09 + vy * .05 * Math.sign(L.base)));
+  L.rot += (lean - L.rot) * .16;
+  L.el.style.transform = "translate(" + (L.left + L.dx) + "px," + (L.y - L.oy) + "px) rotate(" + L.rot.toFixed(3) + "deg)";
+  const pin = document.querySelector("#view > .finance-tabs"), top = Math.max(70, pin ? pin.getBoundingClientRect().bottom + 14 : 0), bot = window.innerHeight - 110;
+  const sp = L.y < top ? -Math.min(16, 3 + (top - L.y) / 6) : L.y > bot ? Math.min(16, 3 + (L.y - bot) / 6) : 0;
+  if (sp) { const y0 = scrollY; window.scrollBy(0, sp); if (scrollY !== y0) melloDragPlace(); }
+  melloDrag.raf = requestAnimationFrame(melloDragFrame);
 }
 function melloDragMove(e){
   if (!melloDrag) return;
-  const row = melloDrag.row;
-  if (e.clientY < 70) window.scrollBy(0, -14); else if (e.clientY > window.innerHeight - 110) window.scrollBy(0, 14);
-  const el = document.elementFromPoint(e.clientX, e.clientY);
-  if (!el) return;
-  const over = el.closest(".mello-table tbody tr");
-  let target = null, ref = null;
-  if (over && over !== row) {
-    const r = over.getBoundingClientRect();
-    target = over.parentNode;
-    ref = e.clientY < r.top + r.height / 2 ? over : over.nextSibling;
-  } else if (!over) {
-    const sec = el.closest(".mello-sec");
-    const tbody = sec && sec.querySelector(".mello-table tbody");
-    if (!tbody || sec.classList.contains("collapsed")) return;
-    const rows = melloVisibleRows(tbody, row);
-    if (rows.length && tbody === row.parentNode) return;
-    target = tbody;
-    ref = rows.length && e.clientY < rows[0].getBoundingClientRect().top ? rows[0] : null;
-  }
-  if (!target || ref === row || (target === row.parentNode && ref === row.nextSibling)) return;
-  const others = Array.from(document.querySelectorAll(".mello-table tbody tr")).filter(r => r !== row);
-  melloFlip(others, () => target.insertBefore(row, ref));
+  melloDrag.lift.x = e.clientX; melloDrag.lift.y = e.clientY;
+  melloDragPlace();
+}
+function melloDragPlace(){
+  const row = melloDrag.row, y = melloDrag.lift.y;
+  const sec = Array.from(document.querySelectorAll("#view .mello-sec")).find(s => { const r = s.getBoundingClientRect(); return y >= r.top && y <= r.bottom; });
+  const tbody = sec && !sec.classList.contains("collapsed") && sec.querySelector(".mello-table tbody");
+  if (!tbody) return;
+  /* positions sans tenir compte des lignes en train de s'écarter, sinon l'ordre oscille */
+  const all = melloVisibleRows(tbody, null), t0 = tbody.getBoundingClientRect().top, o0 = all.length ? all[0].offsetTop : 0;
+  const ref = all.find(r => r !== row && y < t0 + r.offsetTop - o0 + r.offsetHeight / 2) || null;
+  if (tbody === row.parentNode) { const i = all.indexOf(row); if ((all[i + 1] || null) === ref) return; }
+  const others = Array.from(document.querySelectorAll("#view .mello-table tbody tr")).filter(r => r !== row && r.style.display !== "none");
+  melloFlip(others, () => tbody.insertBefore(row, ref));
+}
+function melloLiftLand(L, id){
+  const el = L.el, end = () => el.remove();
+  const row = Array.from(document.querySelectorAll("#view .mello-table tbody tr")).find(r => r.dataset.id === id), b = row && row.getBoundingClientRect();
+  if (melloReducedMotion()) { end(); return; }
+  if (!b || !b.height || row.style.display === "none") { el.classList.add("gone"); setTimeout(end, 210); return; }
+  row.style.visibility = "hidden";
+  void el.offsetWidth; el.classList.add("land"); el.classList.remove("up");
+  el.style.transform = "translate(" + b.left + "px," + b.top + "px) rotate(0deg)";
+  setTimeout(() => { row.style.visibility = ""; end(); }, 255);
 }
 function melloDragEnd(){
   if (!melloDrag) return;
-  const row = melloDrag.row;
+  const row = melloDrag.row, lift = melloDrag.lift;
+  cancelAnimationFrame(melloDrag.raf);
   melloDrag = null;
   /* écouteurs sur window : la ligne est déplacée dans le DOM pendant le geste, une capture sur la poignée serait perdue */
   window.removeEventListener("pointermove", melloDragMove, true);
@@ -5138,7 +5298,7 @@ function melloDragEnd(){
   const nextId = idx < sibs.length - 1 ? sibs[idx + 1].dataset.id : null;
   const d = getMello();
   const t = d.tasks.find(x => x.id === id);
-  if (!t) { render(); return; }
+  if (!t) { render(); lift.el.remove(); return; }
   const before = JSON.stringify(d.tasks.map(x => [x.id, x.section]));
   if (t.section !== section) {
     if (section === "termine") { t.prev = t.section; t.statut = "Terminé"; t.termineLe = melloDayStr(0); }
@@ -5152,10 +5312,12 @@ function melloDragEnd(){
   if (at < 0) d.tasks.push(t); else d.tasks.splice(at, 0, t);
   if (JSON.stringify(d.tasks.map(x => [x.id, x.section])) !== before) { setMello(d); syncAfterChange(); }
   render();
+  melloLiftLand(lift, id);
 }
 let melloPending = null, melloSwallowClick = false;
-function melloBeginDrag(row){
-  melloDrag = { row };
+function melloBeginDrag(row, x, y){
+  melloDrag = { row, lift: melloLiftMake(row, x, y) };
+  melloDrag.raf = requestAnimationFrame(melloDragFrame);
   row.classList.add("dragging");
   document.body.classList.add("mello-dragging");
   window.addEventListener("pointermove", melloDragMove, true);
@@ -5165,11 +5327,11 @@ function melloBeginDrag(row){
 function melloPendingMove(e){
   if (!melloPending) return;
   if (Math.abs(e.clientX - melloPending.x) + Math.abs(e.clientY - melloPending.y) < 7) return;
-  const row = melloPending.row;
+  const row = melloPending.row, x0 = melloPending.x, y0 = melloPending.y;
   melloPendingClear();
   melloSwallowClick = true;
   const sel = window.getSelection && window.getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges();
-  melloBeginDrag(row);
+  melloBeginDrag(row, x0, y0);
   melloDragMove(e);
 }
 function melloPendingClear(){
@@ -5188,7 +5350,7 @@ document.addEventListener("pointerdown", (e) => {
   melloSwallowClick = false;
   const row = e.target.closest(".mello-table tbody tr");
   if (!row) return;
-  if (e.target.closest(".mello-grip")) { e.preventDefault(); melloBeginDrag(row); return; }
+  if (e.target.closest(".mello-grip")) { e.preventDefault(); melloBeginDrag(row, e.clientX, e.clientY); return; }
   if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("button, select, input")) return;
   melloPending = { row, x: e.clientX, y: e.clientY };
   window.addEventListener("pointermove", melloPendingMove, true);
@@ -5643,7 +5805,7 @@ document.addEventListener("wheel", e => {
   const ax = Math.abs(e.deltaX), ay = Math.abs(e.deltaY);
   if (calSw) {   // geste en cours (y compris l'inertie) : on l'absorbe jusqu'à la pause
     if (ax > ay) e.preventDefault();
-    clearTimeout(calSw.timer); calSw.timer = setTimeout(calSwipeEnd, 160);
+    clearTimeout(calSw.timer); calSw.timer = setTimeout(calSwipeEnd, calSw.fired ? 280 : 160);
     if (calSw.fired || ax <= ay) return;
     calSw.acc += e.deltaX;
   } else {
@@ -5663,6 +5825,7 @@ document.addEventListener("wheel", e => {
   const dir = a > 0 ? 1 : -1, sel = calSw.cfg.sel;
   if (calSw.cfg.go(dir) === false) { calSw.fired = false; calSw.acc = 0; calSwipeEnd(); return; }
   const nx = document.querySelector("#view " + sel.split(",").map(x => x.trim()).join(", #view "));
+  if (calSw) { clearTimeout(calSw.timer); calSw.timer = setTimeout(calSwipeEnd, 420); }   // un affichage lent ne coupe pas le geste en deux
   if (nx && !melloReducedMotion()) { nx.style.setProperty("--sw-dir", dir); nx.classList.add("sw-in"); setTimeout(() => nx.classList.remove("sw-in"), 420); }
 }, { passive: false });
 function ntOpenDay(iso){ ntCalDay = iso; setNtMode("jour"); }
@@ -6442,13 +6605,13 @@ function renderReglages(){
   return '<div class="s-page">' +
     '<div class="s-hero"><div class="s-avatar">' + mEsc(initial) + '</div><div class="s-hero-t"><div class="s-hero-n">' + escapeAttr(auth.prenom || "Cockpit") + '</div><div class="s-hero-d">Cockpit <span style="font-family:var(--mono)">v' + APP_VERSION + '</span>' + (si ? ' · ' + syncIndHTML("sync-state") : ' · synchro non configurée') + '</div></div>' +
       '<button class="btn btn-sm" data-action="lock-now" title="Verrouiller maintenant" aria-label="Verrouiller maintenant">' + '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Verrouiller</button></div>' +
-    '<nav class="s-nav">' + nav.map(n => '<button data-action="s-jump" data-id="' + n[0] + '">' + n[1] + '</button>').join("") + '</nav>' +
+    '<div class="s-pin"><nav class="s-nav">' + nav.map(n => '<button data-action="s-jump" data-id="' + n[0] + '">' + n[1] + '</button>').join("") + '</nav></div>' +
 
     sGroup("general", "Général",
       sRow("theme", "#5E5CE6", "Thème", "Clair, sombre ou selon le système.", '<div class="segmented">' + themeSegments + '</div>', "wide") +
       sRow("accent", "#FF9F0A", "Couleur d'accent", "Boutons, menu et éléments actifs, sur cet appareil.", '<div class="accent-swatches">' + ACCENT_CHOICES.map(c => '<button class="accent-sw' + (getAccent() === c ? ' on' : '') + '" data-action="set-accent" data-color="' + c + '" title="' + (c ? c : 'Bleu (par défaut)') + '" style="background:' + (c || '#007AFF') + '"></button>').join("") + '</div>', "wide") +
       sRow("glass", "#30B0C7", "Verre liquide", "Boutons et fenêtres translucides, comme sur iOS 26.", '<label class="sw" data-glass-switch><input type="checkbox" id="glass-toggle" aria-label="Verre liquide"' + (glassPref() ? ' checked' : '') + '><span class="sw-track"></span></label>') +
-      sRow("sun", "#FF375F", "Écran « Aujourd'hui » à l'ouverture", "Tâches du jour, offre en cours et solde. Se rouvre d'un clic sur le logo.", '<label class="sw"><input type="checkbox" id="today-toggle" aria-label="Écran Aujourd\'hui à l\'ouverture"' + (todayPref() ? ' checked' : '') + '><span class="sw-track"></span></label>') +
+      sRow("sun", "#FF375F", "Écran « Aujourd'hui » à l'ouverture", "À la connexion, au plus toutes les 10 heures. Après deux jours d'absence, il résume ce qui a bougé. Se rouvre d'un clic sur le logo.", '<label class="sw"><input type="checkbox" id="today-toggle" aria-label="Écran Aujourd\'hui à l\'ouverture"' + (todayPref() ? ' checked' : '') + '><span class="sw-track"></span></label>') +
       sRow("folder", "#8E8E93", "Onglet Projet", hideEmploi ? "Masqué du menu, tes données restent intactes." : "Visible dans le menu, après Auto-entreprise.", '<button class="btn btn-sm" data-action="toggle-hide-emploi">' + (hideEmploi ? "Afficher" : "Masquer") + '</button>')
     ) +
 
@@ -7138,6 +7301,7 @@ window.addEventListener("online", () => { const nc = notionCache(); if (nc && nc
 const AUTOLOCK_KEY = "finance_autolock_min";
 function autoLockMin(){ const v = localStorage.getItem(AUTOLOCK_KEY); return v === null ? 4 : (+v || 0); }
 var lastActivity = Date.now(), lastMoveAct = 0;
+setInterval(seenTick, 30000);
 ["pointerdown", "keydown", "wheel", "touchstart", "scroll", "input"].forEach(ev => document.addEventListener(ev, () => { lastActivity = Date.now(); }, { passive: true, capture: true }));
 document.addEventListener("pointermove", () => { const n = Date.now(); if (n - lastMoveAct > 1000) { lastMoveAct = n; lastActivity = n; } }, { passive: true });
 function autoLockCheck(){
