@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.16.0
+  COCKPIT — v6.16.1
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -1759,6 +1759,34 @@
     html.ipad .sidebar{padding-top:calc(var(--top) + 50px)}
     html.ipad .td-wrap{padding-top:calc(var(--top) + 60px)}
   }
+  /* ===== 6.16.1 : interrupteurs, pastilles, haut et bas sur mobile ===== */
+  .sw{width:58px;height:28px}
+  .sw-track::after{top:2px;left:2px;width:34px;height:24px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.22);transition:left .26s cubic-bezier(.3,1.2,.5,1),width .2s ease}
+  .sw input:checked + .sw-track::after{transform:none;left:22px}
+  .sw:active .sw-track::after{width:38px} .sw:active input:checked + .sw-track::after{left:18px}
+  .accent-sw{border:0;box-shadow:none;transition:transform .2s cubic-bezier(.3,1.4,.5,1),box-shadow .2s ease} .accent-sw:active{transform:scale(.9)}
+  .accent-sw.on{box-shadow:0 0 0 2.5px var(--card),0 0 0 4.5px var(--ink)}
+  .accent-swatches{gap:10px;padding:5px}
+  @media (prefers-reduced-motion:reduce){ .sw-track::after,.accent-sw{transition:none} }
+  @media (max-width:760px){
+    /* le système floute au-delà de la barre d'état : tout ce qui flotte en haut commence sous cette zone */
+    :root{--pin:max(10px,calc(var(--sat) + min(38px,var(--sat))))}
+    main{padding-top:calc(var(--pin) + 8px)}
+    .finance-tabs::before,.s-pin::before{background:linear-gradient(var(--surf) 30%,color-mix(in srgb,var(--surf) 82%,transparent) 62%,color-mix(in srgb,var(--surf) 40%,transparent))}
+    .note-tb{top:var(--pin)}
+    #sync-pill{top:calc(var(--pin) + 50px)} #toast-container{top:calc(var(--pin) + 50px)}
+    .td-wrap{padding-top:calc(var(--pin) + 10px)} .qn-back{padding-top:var(--pin)}
+    /* menu du bas : une capsule d'icônes rondes */
+    .sidebar{width:fit-content;max-width:none;padding:5px;gap:4px;border-radius:999px;bottom:20px}
+    .sidebar .nav-item{flex:none;width:50px;height:50px;padding:0;gap:0;border-radius:50%}
+    .sidebar .nav-label{display:none}
+    .sidebar .nav-item svg{width:23px;height:23px} .sidebar .nav-item.active svg{transform:none}
+    .sidebar #nav-pill{border-radius:50%}
+    .sidebar .nav-item.has-alert::after{right:12px;top:11px}
+    #mobile-nav-blur{height:104px}
+    .accent-swatches{gap:7px;padding:5px 3px} .accent-sw{width:24px;height:24px}
+    body:has(#view .notes-layout.has-note)::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--pin);z-index:20;pointer-events:none;background:linear-gradient(var(--paper) 84%,transparent)}
+  }
 </style>
 <script>
 (function(){
@@ -1812,13 +1840,13 @@
     <div id="nav-pill"></div>
     <div class="sb-grip" id="sb-grip" role="separator" aria-orientation="vertical" tabindex="0" title="Glisser pour ouvrir ou réduire le menu (Ctrl/Cmd + B)" aria-label="Redimensionner le menu"></div>
     <div class="brand" data-action="open-today" title="Aujourd'hui" role="button" tabindex="0"><img src="./icon-192.png" alt="" style="width:28px;height:28px;border-radius:7px;object-fit:cover;flex-shrink:0"><span class="brand-text">Cockpit</span></div>
-    <button class="nav-item" data-view="mello" id="nav-mello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span class="nav-label">Boulot</span></button>
+    <button class="nav-item" aria-label="Boulot" data-view="mello" id="nav-mello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span class="nav-label">Boulot</span></button>
     <div class="nav-divider"></div>
-    <button class="nav-item" data-view="finance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg><span class="nav-label">Finance</span></button>
+    <button class="nav-item" aria-label="Finance" data-view="finance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg><span class="nav-label">Finance</span></button>
     <div class="nav-divider"></div>
-    <button class="nav-item" data-view="business"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M2 13h20"/></svg><span class="nav-label"><span class="lbl-full">Auto-entreprise</span><span class="lbl-short">Auto-ent.</span></span></button>
+    <button class="nav-item" aria-label="Auto-entreprise" data-view="business"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M2 13h20"/></svg><span class="nav-label"><span class="lbl-full">Auto-entreprise</span><span class="lbl-short">Auto-ent.</span></span></button>
     <div class="nav-divider" id="nav-emploi-divider"></div>
-    <button class="nav-item" data-view="emploi" id="nav-emploi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 12.5l2 2 4-4.5"/></svg><span class="nav-label">Projet</span></button>
+    <button class="nav-item" aria-label="Projet" data-view="emploi" id="nav-emploi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 12.5l2 2 4-4.5"/></svg><span class="nav-label">Projet</span></button>
     <div class="nav-spacer"></div>
     <button class="nav-item" id="theme-toggle"></button>
     <button class="nav-item nav-set" data-view="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg><span class="nav-label">Réglages</span><span class="nav-version" id="nav-version"></span></button>
@@ -1834,7 +1862,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.16.0";
+const APP_VERSION = "6.16.1";
 
 async function checkForUpdate(manual){
   try{
@@ -1973,7 +2001,8 @@ const CHANGELOG = [
   { version: "6.13.0", date: "2026-12-25", notes: "Missions : les filtres se rangent derrière une icône et se déploient au clic ; un filtre actif reste visible à côté. Notes : les notes supprimées sont gardées 30 jours, avec restauration ou suppression définitive ; la couleur teinte toute la note et se choisit dans une palette repliée ; toutes les animations sont revues. L'ouverture d'une tâche redevient sobre." },
   { version: "6.14.0", date: "2026-12-25", notes: "Version iPad : le contenu ne passe plus sous la barre d'état (haut de page flou), boutons et champs adaptés au doigt. En portrait, le menu devient une colonne flottante à gauche et la page occupe tout l'écran." },
   { version: "6.15.0", date: "2026-12-26", notes: "Le menu en haut des pages reste visible au défilement : il se détache et flotte au-dessus d'un léger flou. L'écran « Aujourd'hui » s'affiche au plus une fois toutes les 10 heures à la connexion. iPad en portrait : plus de marge en haut." },
-  { version: "6.16.0", date: "2026-12-26", notes: "Glisser une tâche : elle se soulève, s'incline un peu, et les autres s'écartent. Après deux jours d'absence, Cockpit t'accueille avec trois lignes sur ce qui a bougé. iPad en paysage : plus de marge en haut. Corrigé : un balayage sur la carte d'activité pouvait sauter deux années." }
+  { version: "6.16.0", date: "2026-12-26", notes: "Glisser une tâche : elle se soulève, s'incline un peu, et les autres s'écartent. Après deux jours d'absence, Cockpit t'accueille avec trois lignes sur ce qui a bougé. iPad en paysage : plus de marge en haut. Corrigé : un balayage sur la carte d'activité pouvait sauter deux années." },
+  { version: "6.16.1", date: "2026-12-27", notes: "Interrupteurs et pastilles de couleur redessinés (le rond était décalé). Sur mobile : les boutons flottants du haut passent sous la zone floutée, et le menu du bas devient une capsule d'icônes, plus petite et plus ronde." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -6610,7 +6639,7 @@ function renderReglages(){
     sGroup("general", "Général",
       sRow("theme", "#5E5CE6", "Thème", "Clair, sombre ou selon le système.", '<div class="segmented">' + themeSegments + '</div>', "wide") +
       sRow("accent", "#FF9F0A", "Couleur d'accent", "Boutons, menu et éléments actifs, sur cet appareil.", '<div class="accent-swatches">' + ACCENT_CHOICES.map(c => '<button class="accent-sw' + (getAccent() === c ? ' on' : '') + '" data-action="set-accent" data-color="' + c + '" title="' + (c ? c : 'Bleu (par défaut)') + '" style="background:' + (c || '#007AFF') + '"></button>').join("") + '</div>', "wide") +
-      sRow("glass", "#30B0C7", "Verre liquide", "Boutons et fenêtres translucides, comme sur iOS 26.", '<label class="sw" data-glass-switch><input type="checkbox" id="glass-toggle" aria-label="Verre liquide"' + (glassPref() ? ' checked' : '') + '><span class="sw-track"></span></label>') +
+      sRow("glass", "#30B0C7", "Verre liquide", "Boutons et fenêtres translucides, comme sur iOS 26.", '<label class="sw"><input type="checkbox" id="glass-toggle" aria-label="Verre liquide"' + (glassPref() ? ' checked' : '') + '><span class="sw-track"></span></label>') +
       sRow("sun", "#FF375F", "Écran « Aujourd'hui » à l'ouverture", "À la connexion, au plus toutes les 10 heures. Après deux jours d'absence, il résume ce qui a bougé. Se rouvre d'un clic sur le logo.", '<label class="sw"><input type="checkbox" id="today-toggle" aria-label="Écran Aujourd\'hui à l\'ouverture"' + (todayPref() ? ' checked' : '') + '><span class="sw-track"></span></label>') +
       sRow("folder", "#8E8E93", "Onglet Projet", hideEmploi ? "Masqué du menu, tes données restent intactes." : "Visible dans le menu, après Auto-entreprise.", '<button class="btn btn-sm" data-action="toggle-hide-emploi">' + (hideEmploi ? "Afficher" : "Masquer") + '</button>')
     ) +
@@ -7200,7 +7229,7 @@ window.GLASS_KIT_VERSION = "1.0.0";
 window.GLASS_KIT_OPTIONS = {
   buttons: ".btn",                // boutons d'action (les petits boutons .btn-ghost des lignes de tableaux restent légers)
   segs: ".segmented",             // sélecteur du thème
-  switches: ".sw",                // interrupteur « Verre liquide »
+  switches: ".sw-kit",            // aucun : ceux du kit se décentrent dans Safari, l'app dessine les siens
   ranges: "input[type=range]",    // (aucun curseur dans Cockpit)
   skip: "[data-glass-skip]",
   onClass: "selected",            // classe du choix sélectionné
