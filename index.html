@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.18.1
+  COCKPIT — v6.19.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -1902,6 +1902,77 @@
   }
   @media (min-width:761px){ .m-new .pl{margin-right:5px} }
   .fi-del .tr{display:none} @media (max-width:760px){ .fi-del .tr{display:block} }
+  /* ================================================================
+     6.19 : UN SEUL SYSTÈME DE COMMANDES
+     Forme   : capsule (rond pour une icône seule)
+     Hauteur : --c-h pour les actions, --c-s pour les étiquettes
+     Rôles   : principal (accent plein) · neutre (gris) · suppression (texte rouge)
+     Verre   : réservé à ce qui flotte (menu, onglets au défilement, fenêtres, bulles)
+     Toute nouvelle commande doit reprendre ces variables.
+     ================================================================ */
+  :root{--c-h:34px;--c-s:28px;--c-bg:color-mix(in srgb,var(--ink) 7%,transparent);--c-bg-h:color-mix(in srgb,var(--ink) 12%,transparent);--c-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+  html.ipad{--c-h:42px;--c-s:34px}
+  @media (max-width:760px){ :root{--c-h:42px;--c-s:34px} }
+  /* --- actions --- */
+  html .btn:not(.btn-ghost){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:var(--c-h);padding:0 16px;border:none;border-radius:999px;font-size:13.5px;font-weight:500;line-height:1.2;white-space:nowrap;background:var(--c-bg);color:var(--ink);box-shadow:none;transition:background-color .2s ease,filter .2s ease,transform .22s cubic-bezier(.3,1.4,.5,1)}
+  html .btn:not(.btn-ghost):active{transform:scale(.965)}
+  html .btn.btn-primary:not(.btn-ghost),html .btn.btn-success:not(.btn-ghost){background:var(--brass);color:#fff;font-weight:600}
+  html .btn.btn-danger:not(.btn-ghost){color:var(--brick)}
+  @media (hover:hover){ html .btn:not(.btn-ghost):hover{background:var(--c-bg-h)} html .btn.btn-primary:not(.btn-ghost):hover,html .btn.btn-success:not(.btn-ghost):hover{background:var(--brass);filter:brightness(1.07)} html .btn.btn-danger:not(.btn-ghost):hover{background:var(--brick-soft)} }
+  html .btn-ghost{border-radius:999px}
+  html :is(.btn,.ctab,.ctab-side,.mello-chip,.nt-leg,.f-btn,.cfg-btn,.cal-nav,.note-ic,.s-nav button,.mello-modes button,.b-tog button,.rp-lv button,.segment):focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+  /* --- icône seule --- */
+  html :is(.f-btn,.cfg-btn,.cal-nav,.note-ic){width:var(--c-h);height:var(--c-h);border-radius:50%;box-sizing:border-box;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+  html :is(.f-btn,.cfg-btn,.cal-nav){border:none;background:var(--c-bg);color:var(--ink-soft)}
+  @media (hover:hover){ html :is(.f-btn,.cfg-btn,.cal-nav):hover:not(:disabled){background:var(--c-bg-h);color:var(--ink)} }
+  html .mello-fwrap.has .f-btn{background:var(--brass-soft);color:var(--brass)} html .mello-fwrap.open .f-btn{background:var(--c-bg-h);color:var(--ink)}
+  html .tb-b{border-radius:999px;min-width:28px}
+  /* --- sélecteurs --- */
+  html :is(.ctabs,.mello-modes,.b-tog,.rp-lv,.segmented){position:relative;box-sizing:border-box;min-height:var(--c-h);padding:3px;gap:2px;border:none;border-radius:999px;background:var(--c-bg);box-shadow:none}
+  html :is(.mello-modes,.b-tog,.segmented){display:inline-flex;align-items:stretch;flex-wrap:nowrap;width:auto}
+  html :is(.ctab,.mello-modes button,.b-tog button,.rp-lv button,.segment){position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:calc(var(--c-h) - 6px);padding:0 14px;box-sizing:border-box;border:none;border-radius:999px;background:none;box-shadow:none;font-size:13px;font-weight:500;color:var(--ink-soft);white-space:nowrap;cursor:pointer;transition:color .22s ease}
+  html :is(.ctab.selected,.mello-modes button.on,.b-tog button.on,.rp-lv button.on,.segmented .segment.selected){color:var(--ink);font-weight:600}
+  html :is(.mello-modes button.on,.b-tog button.on,.rp-lv button.on,.segmented .segment.selected),html .seg-g,html .ctab-ind{background:var(--seg-on) !important;box-shadow:0 1px 3px rgba(0,0,0,.13),0 0 0 .5px rgba(0,0,0,.04);border-radius:999px}
+  html button.ctab{font-size:13.5px}
+  html .rp-lv{display:grid} html .rp-lv button{padding:0 2px;min-width:0} html .rp-lv.tl-lv button{padding:5px 2px}
+  .seg-g{position:absolute;z-index:0;pointer-events:none} html .seg-moving{background:none !important;box-shadow:none !important}
+  html .ctab-side{min-height:var(--c-h);box-sizing:border-box;padding:0 14px;border:none;border-radius:999px;background:var(--c-bg)}
+  html .ctab-side.on{background:var(--seg-on);color:var(--ink)}
+  /* --- menus déroulants --- */
+  html :is(select.s-select,.fi .fi-r select,.modal .field select,.modal select.mc-av,.modal select[data-mc]){-webkit-appearance:none;appearance:none;min-height:var(--c-h);padding:0 32px 0 14px;border:none;border-radius:999px;background:var(--c-chev) right 12px center/13px no-repeat,var(--c-bg);color:var(--ink);font-size:13.5px;font-weight:500;cursor:pointer;box-sizing:border-box}
+  html .fi .fi-r input:is([type=date],[type=time]){min-height:var(--c-h);padding:0 14px;border:none;border-radius:999px;background:var(--c-bg);font-size:13.5px;box-sizing:border-box}
+  html :is(#mello-search,.mello-tools .field input,#nt-search,input[id^=flex-search]){height:var(--c-h);border-radius:999px;border:none;background-color:var(--c-bg);box-sizing:border-box}
+  /* --- étiquettes --- */
+  html :is(.mello-chip,.mello-chip.proj,.nt-leg,.s-nav button,.note-link-add,.nt-links button){display:inline-flex;align-items:center;box-sizing:border-box;min-height:var(--c-s);padding:0 12px;border:none;border-radius:999px;background:var(--c-bg);color:var(--ink-soft);font-size:12.5px;font-weight:500}
+  @media (hover:hover){ html :is(.mello-chip,.nt-leg,.s-nav button,.note-link-add,.nt-links button):hover{background:var(--c-bg-h);color:var(--ink)} }
+  html .mello-chip.on,html .fi .mello-chip.on{background:var(--brass);color:#fff}
+  html .fi .mello-chip:not(.on){background:var(--c-bg)} html .f-act .mello-chip{padding:0 8px 0 12px}
+  html :is(.note-link-add,.nt-links .add,.mello-chip.ghost){color:var(--brass)}
+  html .cal-head .mello-chip{min-height:var(--c-h);padding:0 14px;font-size:13px;color:var(--ink)}
+  html .fi #mt-projet{min-height:var(--c-s);border:none;background:var(--c-bg);padding:0 12px}
+  html .jo-days button{min-height:var(--c-h);padding:0;border-radius:999px;background:var(--c-bg)} html .jo-days button.on{background:var(--brass)}
+  /* --- cartes : posées dans la page, donc mates --- */
+  html[data-dg] :is(.card,.empty-state),html[data-dg][data-theme] :is(.card,.empty-state),html[data-dg] .summary-card:hover{background:var(--card);box-shadow:none;border:0.5px solid var(--border);-webkit-backdrop-filter:none;backdrop-filter:none}
+  /* --- onglets détachés : ils flottent, donc en verre --- */
+  html[data-dg] .pin-on :is(.ctabs,.ctab-side,.s-nav button){background:color-mix(in srgb,color-mix(in srgb,var(--ink) 5%,var(--surf)) 64%,transparent);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),0 8px 26px rgba(0,0,0,.13),0 0 0 .5px var(--border)}
+  html:not([data-dg]) .pin-on :is(.ctabs,.ctab-side,.s-nav button){background:color-mix(in srgb,color-mix(in srgb,var(--ink) 7%,var(--surf)) 92%,transparent);box-shadow:0 8px 26px rgba(0,0,0,.13),0 0 0 .5px var(--border)}
+  @media (max-width:760px){
+    html .btn:not(.btn-ghost){font-size:15px;padding:0 18px} html .modal .modal-actions .btn:not(.btn-ghost){padding:0 16px}
+    html .mello-tools .m-new{width:var(--c-h);padding:0 !important;font-size:0} html .modal .fi-foot .fi-del{width:var(--c-h);padding:0 !important}
+    html .s-hero .btn{width:var(--c-h);padding:0 !important;font-size:0}
+    html button.ctab{padding:0 11px;font-size:14px} html .ctab-side{width:var(--c-h);padding:0;justify-content:center}
+    html .mello-modes button{padding:0 11px} html .s-row.wide .segmented{display:flex;width:100%} html .segmented .segment{flex:1}
+    html .rp-lv button{min-height:50px;padding:0 2px} html .rp-lv{border-radius:28px} html .rp-lv button.on{border-radius:25px !important} html .fi .fi-r :is(select,input[type=date],input[type=time]),html :is(select.s-select,#mello-search,.mello-tools .field input,#nt-search,input[id^=flex-search]),html .fi #mt-projet{font-size:16px}
+    html .cal-head .mello-chip{padding:0 13px}
+  }
+  @media (max-width:429px){ html .ctabs{gap:0} html button.ctab{padding:0 9px;font-size:13.5px;letter-spacing:-.01em} html .finance-tabs{gap:8px} }
+  html.ipad button.ctab{font-size:14.5px} html.ipad .btn:not(.btn-ghost){font-size:14.5px}
+  @media (prefers-reduced-motion:reduce){ html .btn{transition:none} }
+  .s-pin{margin-bottom:12px}
+  html.ipad :is(.f-btn,.cfg-btn,.cal-nav,.note-ic){width:var(--c-h);height:var(--c-h)}
+  html .modal .field :is(input:not([type=range]),textarea){border-radius:12px} html .modal .field :is(input:not([type=range]),select){min-height:var(--c-h);box-sizing:border-box}
+  html .fi-foot{background:color-mix(in srgb,var(--card) 74%,transparent)}
+  html .notes-search{min-height:var(--c-h);box-sizing:border-box;border-radius:999px;border:none;background:var(--c-bg)} html .notes-search input{background:none;border:none}
 </style>
 <script>
 (function(){
@@ -1977,7 +2048,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.18.1";
+const APP_VERSION = "6.19.0";
 
 async function checkForUpdate(manual){
   try{
@@ -2120,7 +2191,8 @@ const CHANGELOG = [
   { version: "6.16.1", date: "2026-12-27", notes: "Interrupteurs et pastilles de couleur redessinés (le rond était décalé). Sur mobile : les boutons flottants du haut passent sous la zone floutée, et le menu du bas devient une capsule d'icônes, plus petite et plus ronde." },
   { version: "6.17.0", date: "2026-12-29", notes: "Tâches : rappel à quatre niveaux, automatique ou à la date de ton choix, et lien avec les événements du calendrier (rappels regroupés). « Offres & newsletters » devient « Stratégie commerciale ». Le bandeau des tâches à surveiller a une croix par ligne. Maintenir ⌘ affiche les raccourcis clavier. Corrigé : ⌘B dans une note repliait le menu au lieu de mettre en gras." },
   { version: "6.18.0", date: "2026-12-29", notes: "Statistiques : elles comptent l'avancement des tâches, en points, et plus seulement les tâches terminées. Chaque tâche a une taille et un curseur d'avancement, réglé par le statut. « En attente » compte ta part comme faite. Les week-ends, jours fériés et congés ne font plus de trous." },
-  { version: "6.18.1", date: "2026-12-29", notes: "Missions : « Nouvelle tâche » passe à côté des filtres, « Personnaliser » devient une icône à gauche de Liste / Calendrier. Fiche de tâche réorganisée en trois blocs (Suivi, Dates et rappels, Contexte) ; « Taille » devient « Effort », avec des repères de durée." }
+  { version: "6.18.1", date: "2026-12-29", notes: "Missions : « Nouvelle tâche » passe à côté des filtres, « Personnaliser » devient une icône à gauche de Liste / Calendrier. Fiche de tâche réorganisée en trois blocs (Suivi, Dates et rappels, Contexte) ; « Taille » devient « Effort », avec des repères de durée." },
+  { version: "6.19.0", date: "2026-12-29", notes: "Boutons et sélecteurs unifiés dans toute l'app : une seule forme (capsule), deux hauteurs, trois rôles, un seul style de sélecteur. Le verre liquide est réservé à ce qui flotte : menu, onglets au défilement, fenêtres." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -5624,6 +5696,25 @@ document.addEventListener("keyup", keysHide, true);
 document.addEventListener("pointermove", e => { if (document.getElementById("keys-sheet") && !(IS_MAC ? e.metaKey : e.ctrlKey)) keysHide(); }, { passive: true });   // touche relâchée hors de la fenêtre
 window.addEventListener("blur", keysHide);
 
+/* ============ SÉLECTEURS : le choix actif glisse, partout pareil ============ */
+const SEG_ALL = [".mello-modes", ".b-tog", ".rp-lv.tl-lv", ".rp-lv:not(.tl-lv)", ".segmented"];
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest(SEG_ALL.map(s => s + " button").join(",")); if (!b || melloReducedMotion()) return;
+  const c = b.closest(SEG_ALL.join(",")), sel = SEG_ALL.find(s => c.matches(s)), act = x => x.querySelector("button.on,button.selected"), old = act(c); if (!old || old === b) return;
+  const from = { l: old.offsetLeft, w: old.offsetWidth }, box = c.offsetWidth;
+  requestAnimationFrame(() => {
+    const n = c.isConnected ? c : document.querySelector(sel), on = n && act(n);
+    if (!on || !on.animate || Math.abs(n.offsetWidth - box) > 60 || (on.offsetLeft === from.l && on.offsetWidth === from.w)) return;
+    n.querySelectorAll(".seg-g").forEach(x => x.remove());
+    const g = document.createElement("span"); g.className = "seg-g"; g.setAttribute("aria-hidden", "true");
+    g.style.cssText = "left:0;top:" + on.offsetTop + "px;height:" + on.offsetHeight + "px;width:" + on.offsetWidth + "px;transform:translateX(" + on.offsetLeft + "px)";
+    n.insertBefore(g, n.firstChild); on.classList.add("seg-moving");
+    const a = g.animate([{ transform: "translateX(" + from.l + "px)", width: from.w + "px" }, { transform: "translateX(" + on.offsetLeft + "px)", width: on.offsetWidth + "px" }], { duration: 400, easing: "cubic-bezier(.3,1.2,.4,1)" });
+    let end = false; const fin = () => { if (end) return; end = true; g.remove(); on.classList.remove("seg-moving"); };
+    a.onfinish = fin; a.oncancel = fin; setTimeout(fin, 520);
+  });
+}, true);
+
 function openMelloCustomize(){ openModal(melloCustomizeHtml()); }
 function refreshMelloCustomize(){ const m = document.querySelector("#modal-root .modal"); if (m) m.innerHTML = melloCustomizeHtml(); }
 function saveMelloConfig(mutate, refresh){
@@ -7062,8 +7153,8 @@ function renderFlexTableBlock(domain, t, tableCount, editMode){
       '<div class="header-actions">' +
         (editMode ? '<button class="btn btn-sm" data-action="open-reorder-flex-columns" data-domain="' + domain + '" data-table="' + t.id + '"><svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px;margin-right:4px;transform:rotate(90deg)" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l4-4 4 4M8 17l4 4 4-4"/><path d="M12 3v18"/></svg>Colonnes</button>' : '') +
         (editMode ? '<button class="btn btn-sm" data-action="open-reorder-flex-rows" data-domain="' + domain + '" data-table="' + t.id + '"><svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px;margin-right:4px" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l4-4 4 4M8 17l4 4 4-4"/><path d="M12 3v18"/></svg>Lignes</button>' : '') +
-        '<button class="btn btn-sm btn-primary primary" data-action="add-flex-column" data-domain="' + domain + '" data-table="' + t.id + '">+ Colonne</button>' +
-        '<button class="btn btn-sm btn-primary primary" data-action="add-flex-row" data-domain="' + domain + '" data-table="' + t.id + '">+ Ligne</button>' +
+        '<button class="btn btn-sm" data-action="add-flex-column" data-domain="' + domain + '" data-table="' + t.id + '">+ Colonne</button>' +
+        '<button class="btn btn-sm" data-action="add-flex-row" data-domain="' + domain + '" data-table="' + t.id + '">+ Ligne</button>' +
         (editMode && tableCount > 1 ? '<button class="btn-ghost btn-sm" data-action="delete-flex-table" data-domain="' + domain + '" data-table="' + t.id + '" title="Supprimer ce tableau"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6h12z"/></svg></button>' : '') +
       '</div>' +
     '</div>' +
@@ -7157,7 +7248,7 @@ function renderReglages(){
     sGroup("general", "Général",
       sRow("theme", "#5E5CE6", "Thème", "Clair, sombre ou selon le système.", '<div class="segmented">' + themeSegments + '</div>', "wide") +
       sRow("accent", "#FF9F0A", "Couleur d'accent", "Boutons, menu et éléments actifs, sur cet appareil.", '<div class="accent-swatches">' + ACCENT_CHOICES.map(c => '<button class="accent-sw' + (getAccent() === c ? ' on' : '') + '" data-action="set-accent" data-color="' + c + '" title="' + (c ? c : 'Bleu (par défaut)') + '" style="background:' + (c || '#007AFF') + '"></button>').join("") + '</div>', "wide") +
-      sRow("glass", "#30B0C7", "Verre liquide", "Boutons et fenêtres translucides, comme sur iOS 26.", '<label class="sw"><input type="checkbox" id="glass-toggle" aria-label="Verre liquide"' + (glassPref() ? ' checked' : '') + '><span class="sw-track"></span></label>') +
+      sRow("glass", "#30B0C7", "Verre liquide", "Menu, onglets et fenêtres translucides, comme sur iOS 26.", '<label class="sw"><input type="checkbox" id="glass-toggle" aria-label="Verre liquide"' + (glassPref() ? ' checked' : '') + '><span class="sw-track"></span></label>') +
       sRow("sun", "#FF375F", "Écran « Aujourd'hui » à l'ouverture", "À la connexion, au plus toutes les 10 heures. Après deux jours d'absence, il résume ce qui a bougé. Se rouvre d'un clic sur le logo.", '<label class="sw"><input type="checkbox" id="today-toggle" aria-label="Écran Aujourd\'hui à l\'ouverture"' + (todayPref() ? ' checked' : '') + '><span class="sw-track"></span></label>') +
       sRow("folder", "#8E8E93", "Onglet Projet", hideEmploi ? "Masqué du menu, tes données restent intactes." : "Visible dans le menu, après Auto-entreprise.", '<button class="btn btn-sm" data-action="toggle-hide-emploi">' + (hideEmploi ? "Afficher" : "Masquer") + '</button>')
     ) +
@@ -7750,8 +7841,8 @@ function mirrorGlassTheme(){
 window.GLASS_KIT_ENABLED = glassAllowed;
 window.GLASS_KIT_VERSION = "1.0.0";
 window.GLASS_KIT_OPTIONS = {
-  buttons: ".btn",                // boutons d'action (les petits boutons .btn-ghost des lignes de tableaux restent légers)
-  segs: ".segmented",             // sélecteur du thème
+  buttons: ".glass-none",         // aucun : ce qui est posé dans la page est mat (voir « UN SEUL SYSTÈME DE COMMANDES » dans le style)
+  segs: ".glass-none",            // aucun, même raison
   switches: ".sw-kit",            // aucun : ceux du kit se décentrent dans Safari, l'app dessine les siens
   ranges: "input[type=range]",    // (aucun curseur dans Cockpit)
   skip: "[data-glass-skip]",
