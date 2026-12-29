@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.16.1
+  COCKPIT — v6.18.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -1787,6 +1787,80 @@
     .accent-swatches{gap:7px;padding:5px 3px} .accent-sw{width:24px;height:24px}
     body:has(#view .notes-layout.has-note)::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--pin);z-index:20;pointer-events:none;background:linear-gradient(var(--paper) 84%,transparent)}
   }
+  /* ===== 6.17 : rappels, événements liés, alertes qu'on peut retirer, raccourcis ===== */
+  .mello-alert{overflow:hidden}
+  .mello-alert .ln{display:grid;grid-template-columns:auto 1fr auto;column-gap:8px;align-items:start}
+  .mello-alert .ln > span:nth-child(2){min-width:0}
+  .ln-x{width:24px;height:24px;margin:-1px -6px -2px 4px;border:none;border-radius:50%;background:none;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;opacity:.6;padding:0;position:relative;transition:background-color .2s,color .2s,opacity .2s,transform .25s cubic-bezier(.3,1.4,.5,1)}
+  .ln-x::before{content:"";position:absolute;inset:-6px}
+  .ln-x:hover{opacity:1;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)} .ln-x:active{transform:scale(.8)}
+  .mello-alert .k.rap{color:var(--brass)} .mello-alert .ev{color:var(--muted)}
+  @media (max-width:760px){ .mello-alert .ln{padding:3px 0} .ln-x{width:28px;height:28px;margin-top:-4px;margin-bottom:-4px} }
+  .t-rap{display:inline-flex;vertical-align:-2px;margin-right:6px;color:var(--muted)} .t-rap.now{color:var(--brass)}
+  .t-evt{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:6px;background:var(--c)}
+  /* rappel dans la fiche */
+  .rp-lv{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:3px;border-radius:12px;background:var(--seg-bg,color-mix(in srgb,var(--ink) 7%,transparent))}
+  .rp-lv button{border:none;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--ink-soft);padding:7px 2px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;transition:background-color .22s ease,color .2s,box-shadow .22s}
+  .rp-lv button.on{background:var(--seg-on);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+  .rp-b{display:inline-flex;align-items:flex-end;gap:2px;height:10px} .rp-b i{width:3px;border-radius:2px;background:currentColor;opacity:.25} .rp-b i:nth-child(1){height:4px} .rp-b i:nth-child(2){height:7px} .rp-b i:nth-child(3){height:10px}
+  .rp-b.b1 i:nth-child(-n+1),.rp-b.b2 i:nth-child(-n+2),.rp-b.b3 i{opacity:1} .rp-lv button.on .rp-b{color:var(--brass)}
+  .rp-more{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .34s cubic-bezier(.2,.8,.2,1),opacity .22s ease,visibility 0s .34s}
+  .rp-more.open{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .34s cubic-bezier(.2,.8,.2,1),opacity .28s ease,visibility 0s}
+  .rp-in{overflow:hidden;min-height:0;margin:0 -4px;padding:0 4px} .rp-q{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 0}
+  .rp-q .mello-chip.on{background:var(--brass);border-color:transparent;color:#fff}
+  .rp-when{display:grid;grid-template-columns:1fr 118px;gap:8px;padding:10px 0 3px} .rp-when[hidden]{display:none}
+  .rp-plan{font-size:12.5px;line-height:1.5;color:var(--muted);margin:9px 0 0} .rp-plan b{color:var(--ink);font-weight:600} .rp-plan.warn,.rp-plan .warn{color:var(--brick)}
+  .ev-list{display:flex;flex-wrap:wrap;gap:6px}
+  .ev-chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;border-radius:999px;padding:4px 5px 4px 11px;font-size:12.5px;font-weight:500;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink)}
+  .ev-chip .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .ev-chip small{color:var(--muted);font-size:11.5px;white-space:nowrap}
+  .ev-chip i,.ev-row i{width:8px;height:8px;border-radius:3px;background:var(--c);flex-shrink:0}
+  .ev-chip button{width:20px;height:20px;border:none;border-radius:50%;background:none;color:var(--muted);cursor:pointer;font-size:14px;line-height:1;padding:0;flex-shrink:0} .ev-chip button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+  .ev-pick{margin-top:8px;border:0.5px solid var(--border);border-radius:14px;padding:8px;background:color-mix(in srgb,var(--ink) 3%,transparent);animation:popIn .2s cubic-bezier(.2,.8,.2,1)}
+  .ev-res{max-height:212px;overflow-y:auto;margin-top:6px}
+  .ev-row{display:flex;align-items:center;gap:9px;width:100%;border:none;background:none;font:inherit;font-size:13.5px;color:var(--ink);text-align:left;padding:8px 9px;border-radius:9px;cursor:pointer}
+  .ev-row:hover,.ev-row:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent);outline:none} .ev-row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .ev-row small{color:var(--muted);font-size:12px;white-space:nowrap} .ev-row.on{color:var(--brass);font-weight:500}
+  .nt-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px} .nt-links button{border:none;font:inherit;font-size:12px;color:var(--ink-soft);background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:7px;padding:3px 8px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .nt-links button:hover{color:var(--ink)} .nt-links .ok{text-decoration:line-through;opacity:.65} .nt-links .add{background:none;color:var(--brass)}
+  /* raccourcis : ⌘ maintenu */
+  #keys-sheet{position:fixed;inset:0;z-index:190;display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:none;opacity:0;transition:opacity .16s ease}
+  #keys-sheet.on{opacity:1}
+  .ks{width:min(760px,100%);border-radius:26px;padding:24px 28px 22px;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);box-shadow:0 30px 80px rgba(0,0,0,.28),0 0 0 .5px var(--border);transform:scale(.965) translateY(8px);transition:transform .32s cubic-bezier(.2,.9,.25,1.1)}
+  #keys-sheet.on .ks{transform:none}
+  .ks-g{display:grid;grid-template-columns:1fr 1fr;gap:6px 36px} .ks h4{margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--muted)}
+  .ks-r{display:flex;align-items:center;gap:12px;padding:6px 0;font-size:14px} .ks-r span:first-child{flex:1;min-width:0}
+  .ks-k{display:inline-flex;gap:4px} .ks-k kbd{font:inherit;font-size:12.5px;font-weight:500;min-width:25px;height:25px;padding:0 7px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
+  .ks .dim{opacity:.5}
+  @media (max-width:640px){ .ks-g{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ .ks,#keys-sheet,.rp-more{transition:none} }
+  @media (max-width:760px){
+    .rp-lv button{flex-direction:column;gap:5px;font-size:12.5px;padding:8px 0 7px} .rp-lv button:first-child::before{content:"";width:13px;height:2px;margin:4px 0;border-radius:2px;background:currentColor;opacity:.4}
+    .rp-when{grid-template-columns:minmax(0,1fr) 104px} .rp-when input{min-width:0;width:100%}
+    .nt-item{flex-wrap:wrap;padding:10px 0} .nt-item .nt-main{flex:1 1 calc(100% - 22px)} .nt-item .nt-main ~ *{margin-left:0} .nt-item .nt-main + *{margin-left:18px}
+  }
+  @media (max-width:760px){ .modal .field-row .field{min-width:0} .modal .field-row :is(input,select){min-width:0;max-width:100%} .modal .modal-actions{flex-wrap:wrap;gap:8px} .modal .modal-actions .btn{padding-left:14px;padding-right:14px;--dg-pad:14px} }
+  /* ===== 6.18 : avancement ===== */
+  .av-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start} .av-row .field{min-width:0}
+  .tl-lv{grid-template-columns:repeat(3,1fr)} .rp-lv.tl-lv button{flex-direction:row;padding:7px 2px} .rp-lv.tl-lv button:first-child::before{display:none}
+  .field label.av-h{display:flex;justify-content:space-between} .av-h b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+  .field input.av-in{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;padding:0;border:none;background:none;box-shadow:none;cursor:pointer;touch-action:pan-y}
+  .field input.av-in:focus{box-shadow:none}
+  .av-in::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--brass) var(--av-fill,0%),color-mix(in srgb,var(--ink) 11%,transparent) 0)}
+  .av-in::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--brass) var(--av-fill,0%),color-mix(in srgb,var(--ink) 11%,transparent) 0)}
+  .av-in::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;border:none;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+  .av-in::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:none;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+  .av-in:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--brass-soft),0 1px 5px rgba(0,0,0,.3)}
+  .av-in:disabled{opacity:.5;cursor:default}
+  .mc-row select.mc-av{border:0.5px solid var(--border);border-radius:9px;padding:6px 8px;font:inherit;font-size:13px;background:var(--paper-alt);color:var(--ink-soft)}
+  .hm-c.off{background:radial-gradient(circle,color-mix(in srgb,var(--ink) 20%,transparent) 1.4px,transparent 1.9px);box-shadow:none}
+  .hm-c.off.today{box-shadow:0 0 0 1.5px var(--ink)} .hm-c.off.sel{box-shadow:0 0 0 2px var(--brass),0 0 0 3.5px var(--card)}
+  .hm-row .hm-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;color:var(--ink)} .hm-row .hm-t:hover{color:var(--brass)} .hm-row .hm-p{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .hm-dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px} .hm-detail .hm-dh b{margin:0}
+  .hm-foot .hm-leg-off{margin-left:9px;margin-right:2px}
+  .jo-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:0 0 6px} .jo-days button{border:none;font:inherit;font-size:13.5px;font-weight:500;padding:9px 0;border-radius:10px;cursor:pointer;color:var(--muted);background:color-mix(in srgb,var(--ink) 6%,transparent)} .jo-days button.on{background:var(--brass);color:#fff}
+  .jo-add{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end} .jo-add .field{margin:0;min-width:0} .jo-add input{min-width:0;width:100%} .jo-list{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  @media (max-width:760px){ .av-row{grid-template-columns:1fr;gap:0} .jo-add{grid-template-columns:1fr 1fr} .jo-add .btn{grid-column:1/-1} }
+  html.ipad :is(.b-link,.mello-check){position:relative}   /* sans ça, leur zone tactile agrandie recouvrait toute la carte */
+  .hm-foot .b-link{position:relative} .hm-foot .b-link::before,html.ipad .hm-foot .b-link::before{inset:-3px -8px}
+  .hm-detail b{text-transform:none;display:inline-block} .hm-detail b::first-letter{text-transform:uppercase}
 </style>
 <script>
 (function(){
@@ -1862,7 +1936,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.16.1";
+const APP_VERSION = "6.18.0";
 
 async function checkForUpdate(manual){
   try{
@@ -2002,7 +2076,9 @@ const CHANGELOG = [
   { version: "6.14.0", date: "2026-12-25", notes: "Version iPad : le contenu ne passe plus sous la barre d'état (haut de page flou), boutons et champs adaptés au doigt. En portrait, le menu devient une colonne flottante à gauche et la page occupe tout l'écran." },
   { version: "6.15.0", date: "2026-12-26", notes: "Le menu en haut des pages reste visible au défilement : il se détache et flotte au-dessus d'un léger flou. L'écran « Aujourd'hui » s'affiche au plus une fois toutes les 10 heures à la connexion. iPad en portrait : plus de marge en haut." },
   { version: "6.16.0", date: "2026-12-26", notes: "Glisser une tâche : elle se soulève, s'incline un peu, et les autres s'écartent. Après deux jours d'absence, Cockpit t'accueille avec trois lignes sur ce qui a bougé. iPad en paysage : plus de marge en haut. Corrigé : un balayage sur la carte d'activité pouvait sauter deux années." },
-  { version: "6.16.1", date: "2026-12-27", notes: "Interrupteurs et pastilles de couleur redessinés (le rond était décalé). Sur mobile : les boutons flottants du haut passent sous la zone floutée, et le menu du bas devient une capsule d'icônes, plus petite et plus ronde." }
+  { version: "6.16.1", date: "2026-12-27", notes: "Interrupteurs et pastilles de couleur redessinés (le rond était décalé). Sur mobile : les boutons flottants du haut passent sous la zone floutée, et le menu du bas devient une capsule d'icônes, plus petite et plus ronde." },
+  { version: "6.17.0", date: "2026-12-29", notes: "Tâches : rappel à quatre niveaux, automatique ou à la date de ton choix, et lien avec les événements du calendrier (rappels regroupés). « Offres & newsletters » devient « Stratégie commerciale ». Le bandeau des tâches à surveiller a une croix par ligne. Maintenir ⌘ affiche les raccourcis clavier. Corrigé : ⌘B dans une note repliait le menu au lieu de mettre en gras." },
+  { version: "6.18.0", date: "2026-12-29", notes: "Statistiques : elles comptent l'avancement des tâches, en points, et plus seulement les tâches terminées. Chaque tâche a une taille et un curseur d'avancement, réglé par le statut. « En attente » compte ta part comme faite. Les week-ends, jours fériés et congés ne font plus de trous." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -2946,7 +3022,7 @@ function psNotifs(){
   // Volontairement sans nom de tâche, d'offre ni montant : l'écran reste visible de tous.
   const out = [], today = melloDayStr(0);
   try {
-    const late = melloAttention(getMello()).late.length;
+    const late = melloAttention(getMello(), true).late.length;
     if (late) out.push(["#FF3B30", late + " tâche" + (late > 1 ? "s" : "") + " en retard"]);
     const acts = ntActions(today, today);
     const nl = acts.filter(a => a.kind === "start" && a.cat === "newsletter").length;
@@ -3447,7 +3523,7 @@ document.addEventListener("keydown", (e) => {
   if (e.target && e.target.id === "sb-grip" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleSidebar(); }
 });
 document.addEventListener("keydown", (e) => {
-  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "b" && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ""))) { e.preventDefault(); toggleSidebar(); }
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "b" && !(e.target && e.target.isContentEditable) && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ""))) { e.preventDefault(); toggleSidebar(); }
 });
 applySidebarState();
 
@@ -3861,7 +3937,7 @@ function render(){
     if (keep) { const nw = document.getElementById(keep.id); if (nw && nw.dataset.id === keep.dataset.id) { nw.replaceWith(keep); keep._init = true; keep.focus({ preventScroll: true }); if (rng && rng[0] && keep.contains(rng[0])) { try { noteCaret(rng[0], rng[1]); } catch(e){} } if (tsel) keep.setSelectionRange(tsel[0], tsel[1]); } }
   }
   else if (currentView === "reglages") view.innerHTML = renderReglages();
-  const tabGroup = BOULOT_VIEWS.indexOf(currentView) !== -1 ? ["boulot", BOULOT_VIEWS, [["boulot-resume", "Résumé"], ["mello", "Missions"], ["offres", "<span class=\"lbl-full\">Offres &amp; newsletters</span><span class=\"lbl-short\">Offres</span>"], ["boulot-notes", "Notes"]]]
+  const tabGroup = BOULOT_VIEWS.indexOf(currentView) !== -1 ? ["boulot", BOULOT_VIEWS, [["boulot-resume", "Résumé"], ["mello", "Missions"], ["offres", "<span class=\"lbl-full\">Stratégie commerciale</span><span class=\"lbl-short\">Stratégie</span>"], ["boulot-notes", "Notes"]]]
     : FINANCE_VIEWS.indexOf(currentView) !== -1 ? ["finance", FINANCE_VIEWS, [["dashboard", "Résumé"], ["comptes", "Comptes"], ["mois", "Mois"]]] : null;
   let tabSwitch = false;
   if (tabGroup) {
@@ -4673,7 +4749,150 @@ function melloSafeColor(c){ return /^#[0-9a-fA-F]{6}$/.test(c || "") ? c : ""; }
 const MELLO_UI_KEY = "finance_mello_ui";
 function emptyMello(){ return { tasks: [] }; }
 function getMello(){ const d = loadJSON(STORAGE_KEYS.mello, null); return d && Array.isArray(d.tasks) ? d : emptyMello(); }
-function setMello(d){ saveJSON(STORAGE_KEYS.mello, d && Array.isArray(d.tasks) ? d : emptyMello()); }
+function setMello(d){ const v = d && Array.isArray(d.tasks) ? d : emptyMello(); try { avTrack(v); } catch(e){ console.warn(e); } saveJSON(STORAGE_KEYS.mello, v); }
+/* ============ AVANCEMENT ============
+   t.taille = "s" | "m" | "l" (moyenne par défaut) · t.av = avancement en % · t.prog = [[jour, % en fin de journée, 1 si c'est la fin de la tâche], …]
+   Les points d'un jour = progrès du jour × taille. Un progrès déjà compté ne l'est jamais deux fois. */
+const AV_SIZES = { s: ["Petite", 1], m: ["Moyenne", 2], l: ["Grande", 4] };
+function avSize(t){ return (AV_SIZES[t.taille] || AV_SIZES.m)[1]; }
+function avStatut(nom, cfg){
+  if (nom === "Terminé") return 100;
+  const st = (cfg || melloConfig()).statuts.filter(x => x.nom !== "Terminé"), i = st.findIndex(x => x.nom === nom);
+  if (i === -1) return 30;
+  if (typeof st[i].av === "number") return st[i].av;
+  if (i === 0) return 0;
+  const wait = x => /attente|valid|relecture|review/i.test(x.nom);
+  if (wait(st[i])) return 90;                       // ma part est faite ; les 10 % restants arrivent quand c'est terminé
+  const mid = st.slice(1).filter(x => !wait(x)), k = mid.indexOf(st[i]);
+  return mid.length < 2 ? 30 : Math.round((30 + k * 50 / (mid.length - 1)) / 5) * 5;
+}
+function avOf(t, cfg){ return t.section === "termine" ? 100 : typeof t.av === "number" ? t.av : avStatut(t.statut, cfg); }
+function avNext(cur, sOld, sNew){ return sNew >= sOld ? Math.max(cur, sNew) : sNew; }
+function avDay(ts){ return melloIso(new Date(ts || Date.now())); }
+/* Journal d'une tâche ; reconstitué au mieux pour celles d'avant cette version */
+function avLog(t, cfg){
+  let l;
+  if (t.prog) l = t.prog.slice();
+  else if (t.hist && t.hist.length) l = t.hist.map(h => [h[0], avStatut(h[1], cfg)]);
+  else l = t.section !== "termine" && avOf(t, cfg) ? [[avDay(t.depuis || t.created), avOf(t, cfg)]] : [];
+  if (t.section === "termine" && t.termineLe) { l = l.filter(x => x[0] < t.termineLe && !x[2]); l.push([t.termineLe, 100]); }
+  return l;
+}
+function avTrack(v){
+  const old = loadJSON(STORAGE_KEYS.mello, null), cfg = melloConfig(v), day = melloDayStr(0), was = {};
+  if (old && Array.isArray(old.tasks)) old.tasks.forEach(t => { was[t.id] = t; });
+  const oldCfg = old && Array.isArray(old.tasks) ? melloConfig(old) : cfg, names = cfg.statuts.map(x => x.nom);
+  v.tasks.forEach(t => {
+    const o = was[t.id], hand = t.avMain; delete t.avMain;
+    if (!o) { if (old && !t.prog && t.section !== "termine" && avOf(t, cfg)) t.prog = [[day, avOf(t, cfg)]]; return; }
+    const cur = avOf(o, oldCfg);
+    if (o.statut !== t.statut || o.section !== t.section) {
+      const wasDone = o.section === "termine", done = t.section === "termine";
+      if (done && !wasDone) t.avAvant = cur;
+      else if (wasDone && !done) { if (!hand) t.av = typeof t.avAvant === "number" ? t.avAvant : avStatut(t.statut, cfg); delete t.avAvant; }
+      else if (!done && !hand && o.statut !== t.statut) t.av = names.indexOf(o.statut) === -1 ? cur : avNext(cur, avStatut(o.statut, oldCfg), avStatut(t.statut, cfg));   // statut renommé : rien ne bouge
+    }
+    const now = avOf(t, cfg);
+    if (now === cur) return;
+    const l = (o.prog ? o.prog.slice() : o.section === "termine" ? [] : avLog(o, oldCfg)).filter(x => x[0] !== day);
+    l.push(t.section === "termine" ? [day, now, 1] : [day, now]); t.prog = l.slice(-60); delete t.hist;
+  });
+}
+/* Tous les progrès : [{ day, t, a, b, pts, done }] */
+function avGains(d){
+  const cfg = melloConfig(d), out = [];
+  d.tasks.forEach(t => {
+    let hi = 0; const fin = t.section === "termine";
+    avLog(t, cfg).sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0).forEach(x => {
+      const done = fin && x[0] === t.termineLe && x[1] === 100;
+      if (x[1] > hi || done) { out.push({ day: x[0], t, a: hi, b: x[1], pts: Math.max(0, x[1] - hi) / 100 * avSize(t), done }); hi = Math.max(hi, x[1]); }
+    });
+  });
+  return out;
+}
+function avFmt(n){ return (Math.round(n * 10) / 10).toLocaleString("fr-FR", { maximumFractionDigits: 1 }); }
+function avPts(n){ const r = Math.round(n * 10) / 10; return avFmt(n) + " point" + (r >= 2 ? "s" : ""); }
+
+/* ---- jours off : jours travaillés, fériés, congés. d.jours = { w:[1..5], f:"alsace"|"france"|"non", c:[[début, fin]], on:[jours comptés malgré tout] } ---- */
+function joCfg(d){ return Object.assign({ w: [1, 2, 3, 4, 5], f: "alsace", c: [], on: [] }, (d || getMello()).jours || {}); }
+const joFeteCache = {};
+function joFetes(y, mode){
+  if (mode === "non") return {};
+  const key = y + mode; if (joFeteCache[key]) return joFeteCache[key];
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+  const paques = y + "-" + String(Math.floor(n / 31)).padStart(2, "0") + "-" + String(n % 31 + 1).padStart(2, "0"), o = {};
+  [["01-01", "Jour de l'an"], ["05-01", "Fête du Travail"], ["05-08", "Victoire 1945"], ["07-14", "Fête nationale"], ["08-15", "Assomption"], ["11-01", "Toussaint"], ["11-11", "Armistice"], ["12-25", "Noël"]].forEach(x => { o[y + "-" + x[0]] = x[1]; });
+  o[ntAdd(paques, 1)] = "Lundi de Pâques"; o[ntAdd(paques, 39)] = "Ascension"; o[ntAdd(paques, 50)] = "Lundi de Pentecôte";
+  if (mode === "alsace") { o[ntAdd(paques, -2)] = "Vendredi saint"; o[y + "-12-26"] = "Saint-Étienne"; }
+  return joFeteCache[key] = o;
+}
+function joOff(iso, J){   // raison du jour off, ou ""
+  if (J.on.indexOf(iso) !== -1) return "";
+  if (J.c.some(r => iso >= r[0] && iso <= r[1])) return "congé";
+  const f = joFetes(+iso.slice(0, 4), J.f)[iso]; if (f) return f;
+  return J.w.indexOf(ntIsoToDate(iso).getDay()) === -1 ? "jour non travaillé" : "";
+}
+function joSave(mut){ const d = getMello(), J = joCfg(d); J.c = J.c.map(r => r.slice()); J.on = J.on.slice(); J.w = J.w.slice(); mut(J); d.jours = J; setMello(d); syncAfterChange(); render(); }
+function joToggle(iso){
+  joSave(J => {
+    if (joOff(iso, J)) {
+      J.c = J.c.reduce((l, r) => { if (iso < r[0] || iso > r[1]) l.push(r); else { if (r[0] < iso) l.push([r[0], ntAdd(iso, -1)]); if (r[1] > iso) l.push([ntAdd(iso, 1), r[1]]); } return l; }, []);
+      if (joOff(iso, J)) J.on.push(iso);
+    } else { J.on = J.on.filter(x => x !== iso); if (!joOff(iso, J)) J.c.push([iso, iso]); }
+    J.c.sort((a, b) => a[0] < b[0] ? -1 : 1);
+  });
+}
+function joHTML(){
+  const J = joCfg(), f = iso => ntIsoToDate(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
+  return '<h3>Jours off</h3><p class="rp-plan" style="margin:0 0 14px">Un jour off ne compte ni comme un trou, ni dans ta moyenne. Si tu avances quand même ce jour-là, les points comptent.</p>' +
+    '<div class="field"><label>Jours travaillés</label><div class="jo-days">' + [[1, "Lu"], [2, "Ma"], [3, "Me"], [4, "Je"], [5, "Ve"], [6, "Sa"], [0, "Di"]].map(x => '<button type="button" class="' + (J.w.indexOf(x[0]) !== -1 ? 'on' : '') + '" aria-pressed="' + (J.w.indexOf(x[0]) !== -1) + '" data-action="jo-day" data-n="' + x[0] + '">' + x[1] + '</button>').join("") + '</div></div>' +
+    '<div class="field"><label for="jo-f">Jours fériés</label><select id="jo-f">' + [["alsace", "France, avec Alsace-Moselle"], ["france", "France"], ["non", "Ne pas en tenir compte"]].map(x => '<option value="' + x[0] + '"' + (J.f === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join("") + '</select></div>' +
+    '<div class="field"><label>Congés</label>' + (J.c.length ? '<div class="jo-list">' + J.c.map((r, i) => '<span class="ev-chip" style="--c:var(--brass)"><span class="n">' + (r[0] === r[1] ? f(r[0]) : f(r[0]) + ' → ' + f(r[1])) + '</span><button type="button" data-action="jo-del" data-n="' + i + '" aria-label="Retirer ce congé">×</button></span>').join("") + '</div>' : '') +
+    '<div class="jo-add"><div class="field"><label for="jo-s">Du</label><input type="date" id="jo-s"></div><div class="field"><label for="jo-e">Au</label><input type="date" id="jo-e"></div><button class="btn btn-sm" data-action="jo-add">Ajouter</button></div></div>' +
+    '<div class="modal-actions"><button class="btn btn-primary primary" onclick="closeModal()">Terminé</button></div>';
+}
+function joRepaint(){ const m = document.querySelector("#modal-root .modal"); if (m) m.innerHTML = joHTML(); }
+function joAction(action, el){
+  if (action === "jo-open") openModal(joHTML());
+  else if (action === "jo-day") { const n = +el.dataset.n; joSave(J => { const i = J.w.indexOf(n); if (i === -1) J.w.push(n); else J.w.splice(i, 1); }); joRepaint(); }
+  else if (action === "jo-del") { joSave(J => { J.c.splice(+el.dataset.n, 1); }); joRepaint(); }
+  else if (action === "jo-add") {
+    let a = document.getElementById("jo-s").value, b = document.getElementById("jo-e").value || a; if (!a) a = b;
+    if (!a) { toast("Choisis au moins une date.", "error"); return true; }
+    if (b < a) [a, b] = [b, a];
+    joSave(J => { J.on = J.on.filter(x => x < a || x > b); J.c.push([a, b]); J.c.sort((x, y) => x[0] < y[0] ? -1 : 1); }); joRepaint();
+  }
+  else if (action === "jo-toggle") joToggle(el.dataset.date);
+  else return false;
+  return true;
+}
+document.addEventListener("change", e => { if (e.target && e.target.id === "jo-f") { const v = e.target.value; joSave(J => { J.f = v; }); } });
+
+/* ---- fiche : taille et curseur ---- */
+let mtT = { taille: "m", av: 0, st: "", hand: false };
+function avFormInit(t){ mtT = { taille: t && t.taille || "m", av: t ? (t.section === "termine" ? 100 : avOf(t)) : 0, st: t ? t.statut : melloDefaultStatut(), hand: false }; }
+function avFormHTML(){
+  return '<div class="av-row"><div class="field"><label id="tl-lbl">Taille</label><div class="rp-lv tl-lv" role="radiogroup" aria-labelledby="tl-lbl">' + Object.keys(AV_SIZES).map(k => '<button type="button" role="radio" data-action="av-size" data-n="' + k + '" title="' + avPts(AV_SIZES[k][1]) + '">' + AV_SIZES[k][0] + '</button>').join("") + '</div></div>' +
+    '<div class="field"><label class="av-h" for="mt-av"><span>Avancement</span><b id="mt-av-v"></b></label><input type="range" class="av-in" id="mt-av" min="0" max="100" step="5" data-glass-skip></div></div>';
+}
+function avFormPaint(){
+  const i = document.getElementById("mt-av"); if (!i) return;
+  document.querySelectorAll("#modal-root .tl-lv button").forEach(b => { const on = b.dataset.n === mtT.taille; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+  const done = document.getElementById("mt-section").value === "termine" || document.getElementById("mt-statut").value === "Terminé", v = done ? 100 : mtT.av;
+  i.disabled = done; i.value = v; i.style.setProperty("--av-fill", "calc(11px + " + v / 100 + " * (100% - 22px))"); document.getElementById("mt-av-v").textContent = v + " %";
+}
+document.addEventListener("input", e => {
+  if (!e.target || e.target.id !== "mt-av") return;
+  mtT.av = +e.target.value; mtT.hand = true;
+  const s = document.getElementById("mt-statut"), st = melloConfig().statuts.filter(x => x.nom !== "Terminé").map(x => x.nom);
+  if (mtT.av > 0 && s.value === st[0]) { const n = st.slice(1).filter(x => avStatut(x) > 0).sort((a, b) => avStatut(a) - avStatut(b))[0]; if (n) { s.value = n; mtT.st = n; } }   // commencer à avancer, c'est la passer en cours
+  avFormPaint();
+});
+document.addEventListener("change", e => {
+  const id = e.target && e.target.id;
+  if (id === "mt-statut") { const n = e.target.value; if (n !== "Terminé") { if (mtT.st !== "Terminé") mtT.av = avNext(mtT.av, avStatut(mtT.st), avStatut(n)); else if (mtT.av === 100) mtT.av = avStatut(n); mtT.st = n; } avFormPaint(); }
+  else if (id === "mt-section") avFormPaint();
+});
 function mEsc(v){ return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function melloCollapsed(){ return loadJSON(MELLO_UI_KEY, {}) || {}; }
 function toggleMelloSection(key){
@@ -4772,9 +4991,10 @@ function melloProjets(d){
   const cfg = melloConfig(d);
   return Array.from(new Set(d.tasks.reduce((a, t) => a.concat(melloTaskProjets(t)), []).concat(Object.keys(cfg.projets), Object.keys(cfg.icones)))).sort((a, b) => a.localeCompare(b, "fr"));
 }
-function openMelloForm(id, section, date){
+function openMelloForm(id, section, date, evId){
   const d = getMello();
   const t = id ? d.tasks.find(x => x.id === id) : null;
+  mtInit(t, evId); avFormInit(t);
   const sec = t ? t.section : (section || "urgent");
   const ech = t ? (t.echeance || "") : (date || "");
   const cur = t ? melloTaskProjets(t) : [];
@@ -4785,15 +5005,18 @@ function openMelloForm(id, section, date){
     '<div class="field"><label>Projets</label><div class="mt-projs" id="mt-projs">' + Array.from(new Set(melloProjets(d).concat(cur))).map(p => '<button type="button" class="mello-chip proj mt-proj' + (cur.indexOf(p) !== -1 ? ' on' : '') + '" data-action="mt-proj-toggle" data-val="' + mEsc(p) + '">' + (cfgF.icones[p] ? '<span class="ic">' + mEsc(cfgF.icones[p]) + '</span>' : '<span class="hash">#</span>') + mEsc(p) + '</button>').join("") + '<input type="text" id="mt-projet" placeholder="+ Nouveau projet" maxlength="30" autocomplete="off"></div></div>' +
     '<div class="field-row"><div class="field"><label>Statut</label><select id="mt-statut">' + melloStatuts().map((x, n) => '<option' + (t && t.statut === x || (!t && n === 0) ? ' selected' : '') + '>' + mEsc(x) + '</option>').join("") + '</select></div>' +
     '<div class="field"><label>Importance</label><select id="mt-section">' + MELLO_SECTIONS.map(x => '<option value="' + x.key + '"' + (x.key === sec ? ' selected' : '') + '>' + x.title + '</option>').join("") + '</select></div></div>' +
+    avFormHTML() +
     '<div class="field-row"><div class="field"><label>Échéance</label><div class="date-wrap"><input type="date" id="mt-echeance" class="' + (ech ? '' : 'date-empty') + '" value="' + mEsc(ech) + '"><button type="button" class="date-clear" data-action="mello-date-clear" title="Retirer la date" aria-label="Retirer la date">×</button></div></div>' +
     '<div class="field" id="mt-fin-wrap" style="' + (sec === "termine" ? '' : 'visibility:hidden') + '"><label>Terminée le</label><input type="date" id="mt-fin" value="' + mEsc(t && t.termineLe ? t.termineLe : (sec === "termine" ? melloDayStr(0) : "")) + '"></div></div>' +
-    '<div class="field"><label>Commentaire</label><textarea id="mt-commentaire" rows="4" placeholder="Notes, liens, contexte…">' + mEsc(t ? t.commentaire : "") + '</textarea></div>' +
+    mtRappelHTML() +
+    '<div class="field"><label>Commentaire</label><textarea id="mt-commentaire" rows="3" placeholder="Notes, liens, contexte…">' + mEsc(t ? t.commentaire : "") + '</textarea></div>' +
     (t ? '<div class="field"><label>Notes liées</label><div class="mt-notes">' + notesForTask(t.id).map(n => '<button type="button" class="mello-chip mt-note" data-action="mt-note-open" data-id="' + n.id + '">📝 ' + mEsc(n.titre || noteText(n.html).slice(0, 34) || "Note sans titre") + '</button>').join("") + '<button type="button" class="mello-chip" data-action="mt-note-new" data-id="' + t.id + '">+ Note liée</button></div></div>' : '') +
     '<div class="modal-actions" style="' + (t ? 'justify-content:space-between' : '') + '">' +
       (t ? '<button class="btn btn-danger danger" data-action="mello-delete" data-id="' + t.id + '">Supprimer</button>' : '') +
       '<span style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary primary" data-action="mello-save" data-id="' + (t ? t.id : "") + '">Enregistrer</button></span>' +
     '</div>'
   );
+  mtPaint(); avFormPaint();
   setTimeout(() => { const i = document.getElementById("mt-titre"); if (i && !t) i.focus(); }, 60);
 }
 document.addEventListener("input", (e) => { if (e.target && e.target.id === "mt-echeance") e.target.classList.toggle("date-empty", !e.target.value); });
@@ -4831,6 +5054,7 @@ function saveMelloForm(id){
   if (section === "termine") statut = "Terminé";
   else if (statut === "Terminé") statut = melloDefaultStatut();
   const vals = { titre, section, statut, echeance: document.getElementById("mt-echeance").value, projets: melloFormProjets(), projet: melloFormProjets()[0] || "", commentaire: document.getElementById("mt-commentaire").value.trim() };
+  Object.assign(vals, mtVals(), { taille: mtT.taille }, section === "termine" ? {} : { av: mtT.av === 100 && !mtT.hand ? avStatut(statut) : mtT.av, avMain: 1 });
   const fin = document.getElementById("mt-fin");
   vals.termineLe = section === "termine" ? ((fin && fin.value) || melloDayStr(0)) : "";
   const d = getMello();
@@ -4971,8 +5195,8 @@ function renderMelloRow(t, cfg){
   const sc = melloSafeColor((cfg.statuts.find(x => x.nom === t.statut) || {}).couleur);
   return '<tr' + (arrive ? ' class="arrive"' : isNew ? ' class="is-new"' : '') + ' data-id="' + t.id + '" data-search="' + hay + '">' +
     '<td class="c-lead" style="width:38px;padding-right:0"><button class="mello-check' + (done ? ' done' : '') + '" data-action="mello-toggle-done" data-id="' + t.id + '" title="' + (done ? 'Rouvrir' : 'Marquer comme terminé') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></td>' +
-    '<td class="c-title" data-action="mello-edit" data-id="' + t.id + '" title="Ouvrir les détails"><span class="mello-title" data-action="mello-edit" data-id="' + t.id + '"' + (done ? ' style="color:var(--muted);text-decoration:line-through"' : '') + '>' + (noteTaskSet().has(t.id) ? '<span class="t-hasnote" title="Notes liées">📝</span>' : '') + mEsc(t.titre) + '</span></td>' +
-    '<td class="c-status"><select class="mello-status" style="' + melloTint(sc) + '" data-id="' + t.id + '">' + names.map(x => '<option' + (x === t.statut ? ' selected' : '') + '>' + mEsc(x) + '</option>').join("") + '</select></td>' +
+    '<td class="c-title" data-action="mello-edit" data-id="' + t.id + '" title="Ouvrir les détails"><span class="mello-title" data-action="mello-edit" data-id="' + t.id + '"' + (done ? ' style="color:var(--muted);text-decoration:line-through"' : '') + '>' + (noteTaskSet().has(t.id) ? '<span class="t-hasnote" title="Notes liées">📝</span>' : '') + rpMarks(t) + mEsc(t.titre) + '</span></td>' +
+    '<td class="c-status"><select class="mello-status" style="' + melloTint(sc) + (sc && !done && avOf(t, cfg) ? ';background-image:linear-gradient(90deg,color-mix(in srgb,' + sc + ' 20%,transparent) ' + avOf(t, cfg) + '%,transparent 0)' : '') + '" title="Avancement : ' + avOf(t, cfg) + ' %" data-id="' + t.id + '">' + names.map(x => '<option' + (x === t.statut ? ' selected' : '') + '>' + mEsc(x) + '</option>').join("") + '</select></td>' +
     (cfg.cols.commentaire ? '<td class="c-cmt mello-cmt q-edit' + (t.commentaire ? '' : ' is-empty') + '" data-action="mello-inline" data-field="commentaire" data-id="' + t.id + '" title="' + (t.commentaire ? mEsc(t.commentaire) : 'Cliquer pour ajouter un commentaire') + '">' + (t.commentaire ? '<div class="cmt-clip">' + mEsc(t.commentaire) + '</div>' : '<span class="q-ph">+ Commentaire</span>') + '</td>' : '') +
     (cfg.cols.echeance ? '<td class="c-date mello-date q-edit' + (late ? ' late' : '') + (t.echeance ? '' : ' is-empty') + '" style="white-space:nowrap" data-action="mello-inline" data-field="echeance" data-id="' + t.id + '" title="Cliquer pour changer l\'échéance">' + (t.echeance ? melloFmtDate(t.echeance) : '<span class="q-ph">+ Date</span>') + '</td>' : '') +
     (cfg.cols.projet ? '<td class="c-proj"><div class="proj-clip">' + melloTags(t, cfg) + '</div></td>' : '') +
@@ -4993,6 +5217,7 @@ function melloCustomizeHtml(){
     '<div class="mc-title" style="margin-top:4px">Statuts</div>' +
     cfg.statuts.map((x, n) => '<div class="mc-row"><input type="color" class="mc-color" data-mc="statut-color" data-n="' + n + '" value="' + (melloSafeColor(x.couleur) || "#8E8E93") + '" title="Couleur">' +
       '<input type="text" data-mc="statut-name" data-n="' + n + '" value="' + mEsc(x.nom) + '" maxlength="24"' + (x.nom === "Terminé" ? ' readonly title="Ce statut est lié à la section Terminé"' : '') + '>' +
+      (x.nom === "Terminé" ? '' : '<select class="mc-av" data-mc="statut-av" data-n="' + n + '" title="Avancement donné par ce statut" aria-label="Avancement de ' + mEsc(x.nom) + '">' + Array.from(new Set([0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, avStatut(x.nom, cfg)])).sort((a, b) => a - b).map(p => '<option value="' + p + '"' + (p === avStatut(x.nom, cfg) ? ' selected' : '') + '>' + p + ' %</option>').join("") + '</select>') +
       (x.nom === "Terminé" || cfg.statuts.length <= 2 ? '<span style="width:28px"></span>' : '<button class="mc-x" data-action="mello-statut-delete" data-n="' + n + '" title="Supprimer ce statut">×</button>') + '</div>').join("") +
     '<button class="mello-chip ghost" data-action="mello-statut-add">+ Ajouter un statut</button>' +
     '<div class="mc-title">Projets</div>' +
@@ -5033,21 +5258,27 @@ const MELLO_RAPPELS_KEY = "finance_mello_rappels", MELLO_RAPPELS_SENT_KEY = "fin
 function melloRappels(){ return Object.assign({ on: false, heure: "09:00", veille: true, stagne: 5 }, loadJSON(MELLO_RAPPELS_KEY, {}) || {}); }
 function saveMelloRappels(patch){ saveJSON(MELLO_RAPPELS_KEY, Object.assign(melloRappels(), patch)); }
 function melloDayStr(offset){ const d = new Date(); d.setDate(d.getDate() + offset); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
-function melloAttention(d){
+function melloAttention(d, all){
   const today = melloDayStr(0), tomorrow = melloDayStr(1), r = melloRappels();
   const open = d.tasks.filter(t => t.section !== "termine");
   const def = melloConfig(d).statuts.find(x => x.nom !== "Terminé").nom;
-  const late = open.filter(t => t.echeance && t.echeance < today);
-  const du = open.filter(t => t.echeance === today);
-  const demain = open.filter(t => t.echeance === tomorrow);
-  const stale = r.stagne > 0 ? open.filter(t => t.statut !== def && !t.echeance && Date.now() - (t.depuis || t.created || Date.now()) >= r.stagne * 86400000) : [];
-  return { late, today: du, tomorrow: demain, stale };
+  const map = rpEvMap(), vus = new Set(all ? [] : d.vus || []), taken = new Set();
+  /* une tâche n'apparaît qu'une fois, dans la catégorie la plus pressante */
+  const pick = (kind, test) => open.filter(t => { if (taken.has(t.id) || !test(t)) return false; const k = rpKeys(t, map)[kind]; if (k && vus.has(k)) return false; taken.add(t.id); return true; });
+  const late = pick("late", t => t.echeance && t.echeance < today);
+  const du = pick("today", t => t.echeance === today);
+  const rap = pick("rap", t => !!rpDue(t, map));
+  const demain = pick("tomorrow", t => t.echeance === tomorrow);
+  const stale = pick("stale", t => r.stagne > 0 && t.statut !== def && !t.echeance && !(t.rappel && t.rappel.n) && Date.now() - (t.depuis || t.created || Date.now()) >= r.stagne * 86400000);
+  return { late, today: du, rap, tomorrow: demain, stale, map };
 }
 function renderMelloAttention(d){
-  const a = melloAttention(d);
+  const a = melloAttention(d), today = melloDayStr(0);
   const link = t => '<a data-action="mello-edit" data-id="' + t.id + '">' + mEsc(t.titre) + '</a>';
-  const line = (cls, label, list) => list.length ? '<div class="ln"><span class="k ' + cls + '">' + label + '</span><span>' + list.slice(0, 4).map(link).join(", ") + (list.length > 4 ? ' et ' + (list.length - 4) + ' de plus' : '') + '</span></div>' : '';
-  const html = line("late", "En retard", a.late) + line("", "Aujourd'hui", a.today) + line("", "Demain", a.tomorrow) + line("", "Ça stagne", a.stale);
+  const line = (kind, cls, label, list, after) => { if (!list.length) return ''; const sh = list.slice(0, 4);
+    return '<div class="ln" data-kind="' + kind + '" data-ids="' + sh.map(t => t.id).join(",") + '"><span class="k ' + cls + '">' + label + '</span><span>' + sh.map(link).join(", ") + (list.length > 4 ? ' et ' + (list.length - 4) + ' de plus' : '') + (after ? ' <span class="ev">' + mEsc(after) + '</span>' : '') + '</span>' +
+      '<button class="ln-x" data-action="attn-seen" title="J\'ai vu, retirer" aria-label="Retirer : ' + label + '"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'; };
+  const html = line("late", "late", "En retard", a.late) + line("today", "", "Aujourd'hui", a.today) + rpGroups(a.rap, a.map).map(g => line("rap", "rap", "Rappel", g.tasks, g.ev ? rpEvWhen(g.ev) : "")).join("") + line("tomorrow", "", "Demain", a.tomorrow) + line("stale", "", "Ça stagne", a.stale);
   return html ? '<div class="mello-alert" id="mello-alert">' + html + '</div>' : '';
 }
 async function melloNotify(title, body, tag){
@@ -5083,16 +5314,28 @@ function melloReminderTick(){
   const sent = loadJSON(MELLO_RAPPELS_SENT_KEY, {}) || {};
   const a = melloAttention(getMello());
   const focused = document.visibilityState === "visible" && document.hasFocus();
+  const rpSent = sent.rp || {};
+  Object.keys(rpSent).forEach(k => { if (rpSent[k] < melloDayStr(-60)) delete rpSent[k]; });
+  const rapNew = a.rap.concat(a.late, a.today).filter(t => { const due = rpDue(t, a.map); return due && t.rappel.n !== "doux" && rpSent[t.id] !== due; });
+  if (rapNew.length) attnPaint();
   if (hm >= r.heure && sent.matin !== today) {
     sent.matin = today; saveJSON(MELLO_RAPPELS_SENT_KEY, sent);
     const parts = [];
     if (a.late.length) parts.push(a.late.length + " en retard : " + melloNames(a.late));
     if (a.today.length) parts.push("Aujourd'hui : " + melloNames(a.today));
+    rpGroups(rapNew, a.map).forEach(g => parts.push("Rappel : " + melloNames(g.tasks) + (g.ev ? " · " + rpEvWhen(g.ev) : "")));
+    const inRap = new Set(rapNew.reduce((l, t) => l.concat(rpEvts(t, a.map).map(e => e.id)), []));   // déjà annoncé avec sa tâche
+    rapNew.forEach(t => rpSent[t.id] = rpDue(t, a.map)); rapNew.length = 0; sent.rp = rpSent; saveJSON(MELLO_RAPPELS_SENT_KEY, sent);
     if (a.stale.length) parts.push("Ça stagne : " + melloNames(a.stale));
-    const nt = ntActions(today, today);
+    const nt = ntActions(today, today).filter(x => !(x.kind === "prep" && inRap.has(x.ev.id)));
     nt.slice(0, 4).forEach(x => parts.push(x.text));
-    if (nt.length > 4) parts.push("+ " + (nt.length - 4) + " autres rappels Offres & newsletters");
+    if (nt.length > 4) parts.push("+ " + (nt.length - 4) + " autres rappels Stratégie commerciale");
     if (parts.length && !focused) melloNotify("Boulot · " + (a.late.length + a.today.length ? (a.late.length + a.today.length) + " tâche" + (a.late.length + a.today.length > 1 ? "s" : "") + " à traiter" : "à surveiller"), parts.join("\n"), "cockpit-matin");
+  }
+  if (rapNew.length) {   // rappels à une autre heure que le récap : un seul message, regroupé par événement
+    const lines = rpGroups(rapNew, a.map).map(g => melloNames(g.tasks) + (g.ev ? " · " + rpEvWhen(g.ev) : ""));
+    rapNew.forEach(t => { rpSent[t.id] = rpDue(t, a.map); }); sent.rp = rpSent; saveJSON(MELLO_RAPPELS_SENT_KEY, sent);
+    if (focused) toast("Rappel : " + lines.join(" ; ")); else melloNotify(rapNew.length > 1 ? "Rappels" : "Rappel", lines.join("\n"), "cockpit-rappel");
   }
   if (r.veille && hm >= "17:00" && sent.soir !== today) {
     sent.soir = today; saveJSON(MELLO_RAPPELS_SENT_KEY, sent);
@@ -5103,9 +5346,239 @@ function melloReminderTick(){
     if (soir.length && !focused) melloNotify("Boulot · pour demain", soir.join("\n"), "cockpit-soir");
   }
 }
-setInterval(melloReminderTick, 60000);
+setInterval(() => { melloReminderTick(); attnPaint(); }, 60000);
 document.addEventListener("visibilitychange", () => setTimeout(melloReminderTick, 1500));
 if (melloRappels().on) melloRegisterSW();
+
+/* ============ RAPPELS PAR TÂCHE + ÉVÉNEMENTS LIÉS ============
+   t.rappel = { n: "doux" | "normal" | "fort", d: date choisie ou "", h: "HH:MM", at: moment du réglage }
+   t.evts   = [{ id, t, s, e, c }]  (copie de secours : les dates du calendrier Notion font foi) */
+const RP_LEVELS = [["", "Aucun", 0], ["doux", "Discret", 1], ["normal", "Normal", 2], ["fort", "Insistant", 3]];
+function rpEvSnap(ev){ const sp = ntSpan(ev); return { id: ev.id, t: ev.title, s: sp.s, e: sp.e, c: ntCatOf(ev).key }; }
+function rpEvts(t, map){
+  if (!t.evts || !t.evts.length) return [];
+  const m = map || rpEvMap();
+  return t.evts.map(x => m[x.id] ? rpEvSnap(m[x.id]) : x).sort((a, b) => a.s < b.s ? -1 : 1);
+}
+function rpEvMap(){ const m = {}; if (!isDemoActive()) ((notionCache() || {}).events || []).forEach(ev => { m[ev.id] = ev; }); return m; }
+function rpLinked(evId){ return getMello().tasks.filter(t => (t.evts || []).some(x => x.id === evId)); }
+function rpWeekday(iso){ const k = ntIsoToDate(iso).getDay(); return k === 6 ? ntAdd(iso, -1) : k === 0 ? ntAdd(iso, -2) : iso; }   // un week-end : on prévient le vendredi
+/* Dernier jour utile : l'échéance, ou la veille du prochain événement lié si elle tombe avant */
+function rpAnchor(t, map){
+  const today = melloDayStr(0), c = [];
+  if (t.echeance) c.push({ d: t.echeance, why: "échéance" });
+  const evs = rpEvts(t, map), ev = evs.find(e => e.s >= today) || (c.length ? null : evs[evs.length - 1]);   // déjà commencé : l'insistant continue
+  if (ev) c.push({ d: ntAdd(ev.s, -1), ev, why: "la veille de « " + ev.t + " »" });
+  return c.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : (a.ev ? -1 : 1))[0] || null;
+}
+function rpDays(t, map){
+  const r = t.rappel; if (!r || !r.n) return [];
+  if (r.d) return [r.d];
+  const a = rpAnchor(t, map); if (!a) return [];
+  const lead = a.ev ? Math.max(1, (ntCatInfo(a.ev.c).lead || 3) - 1) : 2;   // même jour que « à préparer » du calendrier : un seul rappel
+  const off = r.n === "doux" ? [a.ev ? 0 : 1] : r.n === "fort" ? [7, lead, 1, 0] : [lead, 0];
+  return Array.from(new Set(off.map(o => o ? rpWeekday(ntAdd(a.d, -o)) : a.ev ? rpWeekday(a.d) : a.d))).sort();
+}
+function rpHour(t){ return (t.rappel && t.rappel.h) || melloRappels().heure || "09:00"; }
+function rpMoment(iso, h){ const p = h.split(":"), d = ntIsoToDate(iso); d.setHours(+p[0] || 0, +p[1] || 0, 0, 0); return d.getTime(); }
+/* Rappel à montrer maintenant : renvoie sa date, ou null */
+function rpDue(t, map){
+  const r = t.rappel; if (!r || !r.n || t.section === "termine") return null;
+  const today = melloDayStr(0), h = rpHour(t), now = Date.now(), ok = d => { const m = rpMoment(d, h); return m <= now && m >= (r.at || 0); };
+  const days = rpDays(t, map); if (!days.length) return null;
+  const last = days[days.length - 1];
+  if (r.n === "fort" && today > last && rpWeekday(today) === today && ok(today)) return today;   // insistant : chaque jour ouvré ensuite
+  const past = days.filter(ok);
+  return past.length ? past[past.length - 1] : null;
+}
+function rpKeys(t, map){
+  const due = rpDue(t, map), k = {};
+  if (t.echeance) { k.late = "l:" + t.id + ":" + t.echeance; k.today = "t:" + t.id + ":" + t.echeance; k.tomorrow = "d:" + t.id + ":" + t.echeance; }
+  k.stale = "s:" + t.id + ":" + (t.depuis || t.created || 0);
+  if (due) k.rap = "r:" + t.id + ":" + due;
+  return k;
+}
+/* « Vu » : la ligne reste masquée tant que rien ne change (date, statut, nouveau rappel). Synchronisé. */
+function attnSeen(ids, kind){
+  const d = getMello(), map = rpEvMap(), set = new Set(d.vus || []), have = new Set(d.tasks.map(t => t.id));
+  d.tasks.filter(t => ids.indexOf(t.id) !== -1).forEach(t => { const k = rpKeys(t, map); if (k[kind]) set.add(k[kind]); if (k.rap) set.add(k.rap); if (kind === "rap" && t.echeance === melloDayStr(0)) set.add(k.today); if (kind === "rap" && t.echeance === melloDayStr(1)) set.add(k.tomorrow); });
+  d.vus = Array.from(set).filter(k => have.has(k.split(":")[1])).slice(-400);
+  setMello(d); syncAfterChange();
+}
+let attnBusy = false;
+function attnDismiss(btn){
+  if (attnBusy) return;
+  const ln = btn.closest(".ln"), box = btn.closest(".mello-alert"); if (!ln || !box) return;
+  const ids = (ln.dataset.ids || "").split(","), kind = ln.dataset.kind;
+  const save = () => { attnBusy = false; attnSeen(ids, kind); attnPaint(true); };
+  if (melloReducedMotion() || !ln.animate) { save(); return; }
+  attnBusy = true;
+  const alone = box.querySelectorAll(".ln").length === 1, el = alone ? box : ln, cs = getComputedStyle(el), h = el.offsetHeight;
+  btn.animate([{ transform: "none" }, { transform: "rotate(90deg) scale(.4)", opacity: 0 }], { duration: 220, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+  /* la ligne file doucement en se floutant, puis la place se referme */
+  ln.animate([{ transform: "none", opacity: 1, filter: "blur(0)" }, { transform: "translateX(26px)", opacity: 0, filter: "blur(5px)" }], { duration: 300, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" });
+  el.style.overflow = "hidden"; el.style.boxSizing = "border-box"; el.style.minHeight = "0";
+  const a = el.animate([
+    { height: h + "px", paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, marginBottom: cs.marginBottom, opacity: 1 },
+    { height: "0px", paddingTop: "0px", paddingBottom: "0px", marginBottom: "0px", opacity: alone ? 0 : 1 }
+  ], { duration: 340, delay: 170, easing: "cubic-bezier(.3,.9,.3,1)", fill: "forwards" });
+  let ended = false; const end = () => { if (!ended) { ended = true; save(); } };
+  a.onfinish = end; setTimeout(end, 700);
+}
+/* Redessine seulement le bandeau, sans toucher au reste de la page */
+function attnPaint(force){
+  if (currentView !== "mello" || attnBusy) return;
+  const old = document.getElementById("mello-alert"), html = renderMelloAttention(getMello());
+  if (!html) { if (old) old.remove(); return; }
+  if (old) { if (force || old.dataset.sig !== attnSig(html)) old.outerHTML = html; }
+  else { const w = document.querySelector("#view .mello-fwrap"); if (w) w.insertAdjacentHTML("beforebegin", html); else { render(); return; } }
+  const n = document.getElementById("mello-alert"); if (n) n.dataset.sig = attnSig(html);
+}
+function attnSig(html){ return html.replace(/<[^>]*>/g, ""); }
+
+/* ---- fiche de la tâche ---- */
+let mtR = { n: "", d: "", h: "" }, mtE = [], mtEvOpen = false, mtRInit = "";
+function mtInit(t, evId){
+  const r = t && t.rappel || {};
+  mtR = { n: r.n || "", d: r.d || "", h: r.h || "", at: r.at || 0 }; mtE = t && t.evts ? rpEvts(t) : []; mtEvOpen = false;
+  if (evId) { const ev = rpEvMap()[evId]; if (ev) { mtE = [rpEvSnap(ev)]; mtR.n = "normal"; } }
+  mtRInit = JSON.stringify([r.n || "", r.d || "", r.h || ""]);
+}
+function mtDraft(){ const e = document.getElementById("mt-echeance"); return { echeance: e ? e.value : "", evts: mtE, rappel: { n: mtR.n, d: mtR.d, h: mtR.h } }; }
+function mtFmt(iso){ return ntIsoToDate(iso).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }); }
+function mtRappelHTML(){
+  return '<div class="field"><label id="rp-lbl">Rappel</label><div class="rp-lv" role="radiogroup" aria-labelledby="rp-lbl">' +
+    RP_LEVELS.map(l => '<button type="button" role="radio" data-action="rp-level" data-n="' + l[0] + '">' + (l[2] ? '<span class="rp-b b' + l[2] + '"><i></i><i></i><i></i></span>' : '') + l[1] + '</button>').join("") + '</div>' +
+    '<div class="rp-more"><div class="rp-in"><div class="rp-q"></div><div class="rp-when" hidden><input type="date" id="rp-d" aria-label="Date du rappel"><input type="time" id="rp-h" aria-label="Heure du rappel"></div><p class="rp-plan"></p></div></div></div>' +
+    '<div class="field"><label>Stratégie commerciale</label><div id="mt-evts"></div></div>';
+}
+function mtPaint(){
+  const lv = document.querySelector("#modal-root .rp-lv:not(.tl-lv)"); if (!lv) return;
+  lv.querySelectorAll("button").forEach(b => { const on = b.dataset.n === mtR.n; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+  document.querySelector("#modal-root .rp-more").classList.toggle("open", !!mtR.n);
+  const dr = mtDraft(), today = melloDayStr(0), mon = ntAdd(today, ((8 - ntIsoToDate(today).getDay()) % 7) || 7);
+  const q = [["auto", "Automatique"], [ntAdd(today, 1), "Demain"], [mon, "Lundi"], [ntAdd(today, 7), "Dans 1 semaine"]].filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i);
+  const custom = mtR.d && !q.some(x => x[0] === mtR.d);
+  document.querySelector("#modal-root .rp-q").innerHTML = q.map(x => '<button type="button" class="mello-chip' + ((x[0] === "auto" ? !mtR.d && !mtR.pick : mtR.d === x[0] && !mtR.pick) ? ' on' : '') + '" data-action="rp-quick" data-d="' + x[0] + '">' + x[1] + '</button>').join("") +
+    '<button type="button" class="mello-chip' + (custom || mtR.pick ? ' on' : '') + '" data-action="rp-quick" data-d="pick">Choisir une date</button>';
+  const w = document.querySelector("#modal-root .rp-when"); w.hidden = !(mtR.d || mtR.pick);
+  const di = document.getElementById("rp-d"), hi = document.getElementById("rp-h");
+  if (di.value !== mtR.d) di.value = mtR.d; if (document.activeElement !== hi) hi.value = mtR.h || melloRappels().heure;
+  document.querySelector("#modal-root .rp-plan").innerHTML = rpPlanText(dr);
+  mtEvPaint();
+}
+function rpPlanText(t){
+  const n = t.rappel.n; if (!n) return "";
+  const how = { doux: "Dans Cockpit seulement, sans notification.", normal: "Bandeau et notification.", fort: "Bandeau et notification, puis chaque jour ouvré jusqu'à ce que la tâche soit terminée." }[n];
+  const h = rpHour(t).replace(/^0/, "").replace(":", " h ").replace(" h 00", " h"), now = Date.now(), days = rpDays(t), a = rpAnchor(t);
+  if (!days.length) return mtR.pick ? "Choisis la date du rappel." : "Ajoute une échéance, un événement lié ou une date : Cockpit calculera les rappels à partir de là.";
+  const next = days.filter(d => rpMoment(d, rpHour(t)) > now);
+  let s = next.length ? '<b>' + next.map(d => mEsc(mtFmt(d))).join(", ") + '</b> à ' + h + '. ' : (t.rappel.d ? '<span class="warn">Cette date est déjà passée.</span> ' : 'Les dates prévues sont déjà passées. ');
+  if (!t.rappel.d && a) s += "Calculé d'après " + (a.ev ? mEsc(a.why) : "l'échéance") + ". ";
+  if (t.rappel.d && a && t.rappel.d > a.d) s += '<span class="warn">C\'est après ' + (a.ev ? mEsc(a.why) : "l'échéance") + '.</span> ';
+  if (t.echeance && a && a.ev && t.echeance > a.d) s += '<span class="warn">L\'échéance tombe après la veille de l\'événement.</span> ';
+  return s + how;
+}
+function mtEvPaint(q){
+  const box = document.getElementById("mt-evts"); if (!box) return;
+  const on = notionCfg() && !isDemoActive();
+  const rng = e => e.s === e.e ? mtFmt(e.s) : ntIsoToDate(e.s).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + " → " + ntIsoToDate(e.e).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+  if (q == null || !box.querySelector(".ev-pick")) {
+    box.innerHTML = '<div class="ev-list">' + mtE.map(e => '<span class="ev-chip" style="--c:' + ntCatInfo(e.c).couleur + '"><i></i><span class="n">' + mEsc(e.t) + '</span><small>' + rng(e) + '</small><button type="button" data-action="ev-unlink" data-id="' + mEsc(e.id) + '" aria-label="Délier ' + mEsc(e.t) + '">×</button></span>').join("") +
+      (on ? '<button type="button" class="mello-chip" data-action="ev-open" aria-expanded="' + mtEvOpen + '">' + (mtEvOpen ? 'Fermer la liste' : '+ Lier un événement') + '</button>' : (mtE.length ? '' : '<span class="rp-plan" style="margin:0">Connecte le calendrier Notion pour lier une offre ou une newsletter.</span>')) + '</div>' +
+      (mtEvOpen && on ? '<div class="ev-pick"><input type="text" id="ev-q" placeholder="Rechercher une offre, une newsletter…" autocomplete="off"><div class="ev-res"></div></div>' : '');
+  }
+  const res = box.querySelector(".ev-res"); if (!res) return;
+  const inp = document.getElementById("ev-q"), nq = ntNorm(inp.value.trim()), today = melloDayStr(0), cats = ntCatCfg();
+  const list = ((notionCache() || {}).events || []).filter(ev => nq ? ntNorm(ev.title).indexOf(nq) !== -1 : ntSpan(ev).e >= today && ntCatOf(ev, cats).key !== "autre").map(rpEvSnap)
+    .sort((a, b) => (a.e >= today ? 0 : 1) - (b.e >= today ? 0 : 1) || (a.e >= today ? (a.s < b.s ? -1 : 1) : (a.s > b.s ? -1 : 1))).slice(0, 30);
+  res.innerHTML = list.length ? list.map(e => '<button type="button" class="ev-row' + (mtE.some(x => x.id === e.id) ? ' on' : '') + '" data-action="ev-link" data-id="' + mEsc(e.id) + '" style="--c:' + ntCatInfo(e.c, cats).couleur + '"><i></i><span class="n">' + mEsc(e.t) + '</span><small>' + rng(e) + '</small></button>').join("") : '<div class="rp-plan" style="padding:4px 9px 8px;margin:0">Aucun événement trouvé.</div>';
+}
+function mtVals(){
+  const same = JSON.stringify([mtR.n, mtR.d, mtR.h]) === mtRInit;
+  return { rappel: mtR.n ? { n: mtR.n, d: mtR.d, h: mtR.h, at: same && mtR.at ? mtR.at : Date.now() } : null, evts: mtE.slice() };
+}
+function mtAction(action, el){
+  if (action === "rp-level") { mtR.n = el.dataset.n; if (!mtR.n) { mtR.d = ""; mtR.pick = false; } mtPaint(); }
+  else if (action === "rp-quick") {
+    const v = el.dataset.d; mtR.pick = v === "pick"; if (v !== "pick") mtR.d = v === "auto" ? "" : v; mtPaint();
+    if (v === "pick") { const i = document.getElementById("rp-d"); i.focus(); try { i.showPicker && i.showPicker(); } catch(e){} }
+  }
+  else if (action === "ev-open") { mtEvOpen = !mtEvOpen; mtEvPaint(); const i = document.getElementById("ev-q"); if (i) { if (matchMedia("(pointer:fine)").matches) i.focus({ preventScroll: true }); i.closest(".ev-pick").scrollIntoView({ block: "nearest", behavior: melloReducedMotion() ? "auto" : "smooth" }); } }
+  else if (action === "ev-unlink") { mtE = mtE.filter(x => x.id !== el.dataset.id); mtPaint(); }
+  else if (action === "ev-link") {
+    const id = el.dataset.id, had = mtE.some(x => x.id === id), ev = rpEvMap()[id];
+    if (had) mtE = mtE.filter(x => x.id !== id); else if (ev) { mtE.push(rpEvSnap(ev)); if (!mtR.n) mtR.n = "normal"; }
+    mtE.sort((a, b) => a.s < b.s ? -1 : 1); mtEvOpen = false; mtPaint();
+  }
+  else return false;
+  return true;
+}
+document.addEventListener("input", e => {
+  const id = e.target && e.target.id;
+  if (id === "ev-q") mtEvPaint(true);
+  else if (id === "rp-d") { mtR.d = e.target.value; mtPaint(); }
+  else if (id === "rp-h") { mtR.h = e.target.value; mtPaint(); }
+  else if (id === "mt-echeance") mtPaint();
+});
+document.addEventListener("keydown", e => { if (e.target && e.target.id === "ev-q" && e.key === "Enter") { e.preventDefault(); const b = document.querySelector("#mt-evts .ev-row"); if (b) b.click(); } });
+/* repères devant le titre, dans la liste */
+function rpMarks(t){
+  if (t.section === "termine") return "";
+  let h = "";
+  if (t.rappel && t.rappel.n) {
+    const days = rpDays(t), next = days.find(d => rpMoment(d, rpHour(t)) > Date.now()), due = rpDue(t);
+    h += '<span class="t-rap' + (due ? ' now' : '') + '" title="' + mEsc(next ? "Prochain rappel : " + mtFmt(next) : "Rappel " + RP_LEVELS.find(l => l[0] === t.rappel.n)[1].toLowerCase()) + '"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span>';
+  }
+  if (t.evts && t.evts.length) h += rpEvts(t).slice(0, 3).map(e => '<span class="t-evt" style="--c:' + ntCatInfo(e.c).couleur + '" title="Lié à « ' + mEsc(e.t) + ' », ' + mEsc(mtFmt(e.s)) + '"></span>').join("");
+  return h;
+}
+/* côté calendrier : tâches liées à un événement */
+function rpEvLinks(ev){
+  const l = rpLinked(ev.id); if (!l.length && ntCatOf(ev).key === "autre") return "";
+  return '<span class="nt-links">' + l.map(t => '<button data-action="mello-edit" data-id="' + t.id + '"' + (t.section === "termine" ? ' class="ok"' : '') + '>' + mEsc(t.titre) + '</button>').join("") + '<button class="add" data-action="ev-add-task" data-id="' + mEsc(ev.id) + '">+ Tâche liée</button></span>';
+}
+/* un seul message pour l'événement et ses tâches */
+function rpActionText(a, ref){
+  const txt = ntActionText(a, ref); if (a.kind === "end" || (a.kind === "start" && a.day > ref)) return txt;
+  const l = rpLinked(a.ev.id); if (!l.length) return txt;
+  const open = l.filter(t => t.section !== "termine"), base = "« " + a.ev.title + " » " + (a.cat === "newsletter" ? "part " : "commence ") + ntRel(ntSpan(a.ev).s, ref);
+  return open.length ? base + " : reste à finir " + melloNames(open) + "." : base + " : tâches liées terminées, tout est prêt.";
+}
+/* Rappels arrivés, regroupés par événement */
+function rpGroups(list, map){
+  const g = [];
+  list.forEach(t => { const today = melloDayStr(0), ev = rpEvts(t, map).find(e => e.e >= today) || null, k = ev ? ev.id : ""; let x = g.find(y => y.k === k); if (!x) g.push(x = { k, ev, tasks: [] }); x.tasks.push(t); });
+  return g.sort((a, b) => (a.ev ? a.ev.s : "9") < (b.ev ? b.ev.s : "9") ? -1 : 1);
+}
+function rpEvWhen(ev){ const today = melloDayStr(0); return ev.s > today ? "avant « " + ev.t + " », " + ntRel(ev.s, today) : "« " + ev.t + " » en cours"; }
+
+/* ============ RACCOURCIS : maintenir ⌘ (Ctrl sous Windows) ============ */
+const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+let keysTimer = null;
+function keysHide(){ clearTimeout(keysTimer); keysTimer = null; const el = document.getElementById("keys-sheet"); if (el) { el.id = ""; el.style.cssText = "position:fixed;inset:0;z-index:190;display:flex;align-items:center;justify-content:center;padding:20px;pointer-events:none;transition:opacity .14s ease;opacity:1"; void el.offsetWidth; el.style.opacity = "0"; setTimeout(() => el.remove(), 160); } }
+function keysShow(){
+  const app = document.getElementById("app");
+  if (appLockedState || !app || app.style.display === "none" || document.getElementById("keys-sheet")) return;
+  const M = IS_MAC ? "⌘" : "Ctrl", S = IS_MAC ? "⇧" : "Maj", A = IS_MAC ? "⌥" : "Alt";
+  const row = (l, k) => '<div class="ks-r"><span>' + l + '</span><span class="ks-k">' + k.map(x => '<kbd>' + x + '</kbd>').join("") + '</span></div>';
+  const inNote = currentView === "boulot-notes" || !!document.getElementById("qn");
+  const el = document.createElement("div"); el.id = "keys-sheet"; el.setAttribute("role", "status");
+  el.innerHTML = '<div class="ks" data-glass-skip><div class="ks-g"><div><h4>Partout</h4>' +
+    row("Nouvelle note rapide", [A, "N"]) + row("Annuler la dernière action", [M, "Z"]) + (innerWidth > 1000 ? row("Réduire ou agrandir le menu", [M, "B"]) : "") + row("Verrouiller Cockpit", [S, M, "U"]) + row("Verrouiller, sans quitter le clavier", ["Échap", "Échap"]) +
+    '</div><div' + (inNote ? '' : ' class="dim"') + '><h4>Dans une note</h4>' +
+    row("Gras, italique, souligné", [M, "B", "I", "U"]) + row("Barré", [S, M, "X"]) + row("Ajouter un lien", [M, "K"]) + row("Valider un calcul", ["Tab"]) + row("Enregistrer la note rapide", [M, "↵"]) + '</div></div></div>';
+  document.body.appendChild(el); void el.offsetWidth; el.classList.add("on");
+}
+document.addEventListener("keydown", e => {
+  const k = IS_MAC ? "Meta" : "Control";
+  if (e.key === k && !e.repeat && !e.shiftKey && !e.altKey) { clearTimeout(keysTimer); keysTimer = setTimeout(keysShow, 550); }
+  else if (e.key !== k) keysHide();
+}, true);
+document.addEventListener("keyup", keysHide, true);
+["pointerdown", "wheel"].forEach(n => document.addEventListener(n, keysHide, { capture: true, passive: true }));
+document.addEventListener("pointermove", e => { if (document.getElementById("keys-sheet") && !(IS_MAC ? e.metaKey : e.ctrlKey)) keysHide(); }, { passive: true });   // touche relâchée hors de la fenêtre
+window.addEventListener("blur", keysHide);
 
 function openMelloCustomize(){ openModal(melloCustomizeHtml()); }
 function refreshMelloCustomize(){ const m = document.querySelector("#modal-root .modal"); if (m) m.innerHTML = melloCustomizeHtml(); }
@@ -5118,7 +5591,8 @@ function saveMelloConfig(mutate, refresh){
 function handleMelloCustomizeChange(el){
   if (melloExtraChange(el)) return;
   const kind = el.dataset.mc; const n = +el.dataset.n;
-  if (kind === "statut-color") saveMelloConfig(cfg => { cfg.statuts[n].couleur = el.value; });
+  if (kind === "statut-av") saveMelloConfig((cfg, d) => { const old = melloConfig(d); d.tasks.forEach(t => { if (t.section !== "termine" && typeof t.av !== "number") t.av = avOf(t, old); }); cfg.statuts[n].av = +el.value; });   // les tâches en cours gardent leur avancement
+  else if (kind === "statut-color") saveMelloConfig(cfg => { cfg.statuts[n].couleur = el.value; });
   else if (kind === "projet-color") saveMelloConfig(cfg => { cfg.projets[el.dataset.p] = el.value; }, true);
   else if (kind === "col") saveMelloConfig(cfg => { cfg.cols[el.dataset.col] = el.checked; });
   else if (kind === "compact") saveMelloConfig(cfg => { cfg.compact = el.checked; });
@@ -5472,7 +5946,7 @@ function notionItem(ev){
   const c = ntColor(ev), t = notionTime(ev);
   const props = Object.entries(ev.props || {}).slice(0, 3).map(([k, v]) => '<span class="nt-prop" title="' + mEsc(k) + '">' + mEsc(v.length > 40 ? v.slice(0, 40) + "…" : v) + '</span>').join("");
   return '<div class="cal-item nt-item" data-search="' + notionHay(ev) + '"><span class="nt-dot" style="background:' + c + '"></span>' +
-    '<span class="nt-main"><a class="mello-title" data-action="notion-open" data-url="' + mEsc(ev.url || "") + '">' + mEsc(ntTitle(ev)) + '</a>' + (props ? '<span class="nt-props">' + props + '</span>' : '') + '</span>' +
+    '<span class="nt-main"><a class="mello-title" data-action="notion-open" data-url="' + mEsc(ev.url || "") + '">' + mEsc(ntTitle(ev)) + '</a>' + (props ? '<span class="nt-props">' + props + '</span>' : '') + rpEvLinks(ev) + '</span>' +
     (ntCatOf(ev).key === "offre" ? '<button class="nt-style-btn" data-action="nt-style-open" data-id="' + mEsc(ev.id) + '" title="Couleur et emoji de cette offre">🎨</button>' : '') +
     ntCatSelect(ev) + (t ? '<span class="nt-time">' + t + '</span>' : '<span class="nt-time">Journée</span>') + '</div>';
 }
@@ -5664,7 +6138,7 @@ function ntActions(fromIso, toIso){
   ((notionCache() || {}).events || []).forEach(ev => {
     const cat = ntCatOf(ev, cats).key; if (cat === "autre") return;
     const info = ntCatInfo(cat, cats), sp = ntSpan(ev);
-    const push = (day, kind) => { if (day >= fromIso && day <= toIso) { const a = { day, kind, cat, ev, color: info.couleur }; a.text = ntActionText(a, ref); out.push(a); } };
+    const push = (day, kind) => { if (day >= fromIso && day <= toIso) { const a = { day, kind, cat, ev, color: info.couleur }; a.text = rpActionText(a, ref); out.push(a); } };
     if (info.lead > 0) push(ntAdd(sp.s, -info.lead), "prep");
     push(sp.s, "start");
     if (cat !== "newsletter" && sp.e !== sp.s) push(sp.e, "end");
@@ -5782,6 +6256,7 @@ function ntShowTip(target){
   t.innerHTML = '<div class="tip-head"><span class="nt-dot" style="background:' + c + '"></span><span class="tip-title">' + mEsc(ntTitle(ev)) + '</span></div>' +
     '<div class="tip-when">' + mEsc(ntFmtRange(ev)) + '</div>' +
     '<div class="tip-cat"><span class="tip-pill" style="' + melloTint(c) + '">' + ci.nom + '</span><span>' + (cr.auto ? 'classé automatiquement' : 'classé à la main') + '</span></div>' + (props ? '<div class="tip-props">' + props + '</div>' : '') +
+    (rpLinked(ev.id).length ? '<div class="tip-props">' + rpLinked(ev.id).slice(0, 5).map(x => '<div class="tip-row"><span class="k">' + (x.section === "termine" ? "Fait" : "Tâche") + '</span><span class="v">' + mEsc(x.titre) + '</span></div>').join("") + '</div>' : '') +
     '<div class="tip-foot">Clic pour ouvrir dans Notion ↗</div>';
   t.classList.add("on");
   const r = target.getBoundingClientRect(), tw = t.offsetWidth, th = t.offsetHeight;
@@ -6004,7 +6479,7 @@ function renderNtYear(events){
 }
 
 function renderOffres(){
-  const head = '<div class="row-between"><h1 class="page-title" style="margin:0">Offres &amp; newsletters</h1></div>';
+  const head = '<div class="row-between"><h1 class="page-title" style="margin:0">Stratégie commerciale</h1></div>';
   if (isDemoActive()) return head + '<div class="empty-state"><p>Le calendrier Notion est masqué en mode démo.</p></div>';
   if (!notionCfg()) return head + '<div class="empty-state nt-empty"><div class="nt-empty-ic"><span class="nt-logo">N</span></div><h3 style="margin:.4rem 0 .3rem">Calendrier Notion</h3><p style="color:var(--ink-soft);max-width:420px;margin:0 auto 1rem;line-height:1.5">Connecte la base Notion des offres et newsletters pour voir ses événements ici, mis à jour automatiquement.</p><button class="btn btn-primary primary" data-action="notion-connect">Connecter le calendrier Notion</button></div>';
   setTimeout(() => notionRefresh(false), 0);
@@ -6087,7 +6562,7 @@ function renderBoulotResume(){
   left += '</div>';
 
   // Colonne droite : offres & newsletters
-  let right = '<div class="b-card"><div class="b-h"><span>Offres &amp; newsletters</span><button class="b-link" data-action="b-go-offres">Calendrier →</button></div>';
+  let right = '<div class="b-card"><div class="b-h"><span>Stratégie commerciale</span><button class="b-link" data-action="b-go-offres">Calendrier →</button></div>';
   if (!notionCfg()) right += '<div class="b-empty">Connecte le calendrier Notion pour voir l\'offre en cours et les prochains envois.<br><button class="btn btn-sm btn-primary primary" style="margin-top:10px" data-action="notion-connect">Connecter Notion</button></div>';
   else {
     setTimeout(() => notionRefresh(false), 0);
@@ -6140,11 +6615,16 @@ function bSvgBars(data, opt){
 }
 function bHBars(rows){
   const max = Math.max(1, ...rows.map(r => r.value));
-  return '<div class="b-hbars">' + rows.map(r => '<div class="b-hrow"><span class="b-hl" title="' + mEsc(r.label) + '">' + (r.icon ? mEsc(r.icon) + ' ' : '') + mEsc(r.label) + '</span><span class="b-htrack"><i style="width:' + Math.max(2, r.value / max * 100) + '%;background:' + (r.color || 'var(--brass)') + '"></i></span><span class="b-hv">' + r.value + (r.suffix || '') + '</span></div>').join("") + '</div>';
+  return '<div class="b-hbars">' + rows.map(r => '<div class="b-hrow"><span class="b-hl" title="' + mEsc(r.label) + '">' + (r.icon ? mEsc(r.icon) + ' ' : '') + mEsc(r.label) + '</span><span class="b-htrack"><i style="width:' + Math.max(2, r.value / max * 100) + '%;background:' + (r.color || 'var(--brass)') + '"></i></span><span class="b-hv">' + avFmt(r.value) + (r.suffix || '') + '</span></div>').join("") + '</div>';
 }
 function bStats(){
-  const d = getMello(), cfg = melloConfig(d), R = bPeriodRange(bStatsPeriod);
+  const d = getMello(), cfg = melloConfig(d), R = bPeriodRange(bStatsPeriod), J = joCfg(d);
   const inR = (day, a, b) => day && day >= a && day <= b;
+  const all = avGains(d), gains = all.filter(g => inR(g.day, R.from, R.to)), sum = l => l.reduce((a, g) => a + g.pts, 0);
+  const pts = sum(gains), ptsPrev = R.prevFrom ? sum(all.filter(g => inR(g.day, R.prevFrom, R.prevTo))) : null;
+  /* jours travaillés, à partir de la première activité connue ; un jour off où tu as avancé compte */
+  const first = all.reduce((m, g) => g.day < m ? g.day : m, R.to), act = new Set(gains.filter(g => g.pts > 0 || g.done).map(g => g.day));
+  let work = 0; for (let x = first > R.from ? first : R.from, k = 0; x <= R.to && k < 4000; x = ntAdd(x, 1), k++) if (act.has(x) || !joOff(x, J)) work++;
   const done = d.tasks.filter(t => t.section === "termine" && inR(bTaskDoneDay(t), R.from, R.to));
   const donePrev = R.prevFrom ? d.tasks.filter(t => t.section === "termine" && inR(bTaskDoneDay(t), R.prevFrom, R.prevTo)) : null;
   const created = d.tasks.filter(t => inR(bCreatedDay(t), R.from, R.to));
@@ -6153,41 +6633,36 @@ function bStats(){
   const withDue = done.filter(t => t.echeance);
   const onTime = withDue.filter(t => bTaskDoneDay(t) <= t.echeance);
   const open = d.tasks.filter(t => t.section !== "termine");
+  const moved = open.filter(t => gains.some(g => g.t === t && g.pts > 0));
   const noDateDone = d.tasks.filter(t => t.section === "termine" && !t.termineLe).length;
-  return { d, cfg, R, done, donePrev, created, avgLead, withDue, onTime, open, noDateDone };
+  return { d, cfg, R, J, gains, pts, ptsPrev, work, active: act.size, moved, done, donePrev, created, avgLead, withDue, onTime, open, noDateDone };
 }
-function bSeries(done, R){
+function bSeries(gains, R){
   /* par semaine (≤ 3 mois) ou par mois (au-delà) */
-  const today = melloDayStr(0);
-  const byMonth = !R.days || R.days > 120;
-  const out = [];
+  const today = melloDayStr(0), byMonth = !R.days || R.days > 120, out = [];
+  const pack = (label, name, l) => { const v = l.reduce((a, g) => a + g.pts, 0), n = l.filter(g => g.done).length; out.push({ label, value: v, name, tip: name + " : " + avPts(v) + (n ? ", " + n + " terminée" + (n > 1 ? "s" : "") : "") }); };
   if (byMonth) {
-    let first = R.days ? R.from : (done.map(t => t.termineLe).sort()[0] || today);
-    const a = ntIsoToDate(first), b = ntIsoToDate(today);
-    let y = a.getFullYear(), m = a.getMonth();
-    while (y < b.getFullYear() || (y === b.getFullYear() && m <= b.getMonth())) {
-      const key = y + "-" + String(m + 1).padStart(2, "0");
-      const v = done.filter(t => t.termineLe.slice(0, 7) === key).length;
-      out.push({ label: new Date(y, m, 1).toLocaleDateString("fr-FR", { month: "short" }).replace(".", ""), value: v, tip: new Date(y, m, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" }) + " : " + v + " terminée" + (v > 1 ? "s" : "") });
-      m++; if (m > 11) { m = 0; y++; }
+    const a = ntIsoToDate(R.days ? R.from : (gains.map(g => g.day).sort()[0] || today)), b = ntIsoToDate(today);
+    for (let y = a.getFullYear(), m = a.getMonth(); y < b.getFullYear() || (y === b.getFullYear() && m <= b.getMonth()); m > 10 ? (m = 0, y++) : m++) {
+      const key = y + "-" + String(m + 1).padStart(2, "0"), dt = new Date(y, m, 1);
+      pack(dt.toLocaleDateString("fr-FR", { month: "short" }).replace(".", ""), dt.toLocaleDateString("fr-FR", { month: "long", year: "numeric" }), gains.filter(g => g.day.slice(0, 7) === key));
     }
     return { series: out.slice(-24), unit: "mois" };
   }
-  const dow = (ntIsoToDate(today).getDay() + 6) % 7, monday = ntAdd(today, -dow);
-  const nW = Math.ceil(R.days / 7);
-  for (let k = nW - 1; k >= 0; k--) {
+  const monday = ntAdd(today, -((ntIsoToDate(today).getDay() + 6) % 7));
+  for (let k = Math.ceil(R.days / 7) - 1; k >= 0; k--) {
     const a = ntAdd(monday, -7 * k), b = ntAdd(a, 6);
-    const v = done.filter(t => t.termineLe >= a && t.termineLe <= b).length;
-    out.push({ label: ntIsoToDate(a).toLocaleDateString("fr-FR", { day: "numeric", month: "numeric" }), value: v, tip: "Semaine du " + ntIsoToDate(a).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }) + " : " + v + " terminée" + (v > 1 ? "s" : "") });
+    pack(ntIsoToDate(a).toLocaleDateString("fr-FR", { day: "numeric", month: "numeric" }), "Semaine du " + ntIsoToDate(a).toLocaleDateString("fr-FR", { day: "numeric", month: "long" }), gains.filter(g => g.day >= a && g.day <= b));
   }
   return { series: out, unit: "semaine" };
 }
-function bSeriesDays(done, R){
-  const today = melloDayStr(0), n = R.days ? Math.min(R.days, 92) : 92, out = [];
-  const cnt = {}; done.forEach(t => { cnt[t.termineLe] = (cnt[t.termineLe] || 0) + 1; });
+function bSeriesDays(gains, R, J){
+  const today = melloDayStr(0), n = R.days ? Math.min(R.days, 92) : 92, out = [], by = {};
+  gains.forEach(g => { (by[g.day] = by[g.day] || []).push(g); });
   for (let k = n - 1; k >= 0; k--) {
-    const d = ntAdd(today, -k), dt = ntIsoToDate(d), v = cnt[d] || 0;
-    out.push({ label: dt.toLocaleDateString("fr-FR", { day: "numeric", month: "numeric" }), value: v, tip: dt.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + " : " + v + " terminée" + (v > 1 ? "s" : "") });
+    const d = ntAdd(today, -k), l = by[d] || []; if (!l.length && joOff(d, J)) continue;   // jour off sans activité : pas de trou
+    const dt = ntIsoToDate(d), v = l.reduce((a, g) => a + g.pts, 0), f = l.filter(g => g.done).length, name = dt.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+    out.push({ label: dt.toLocaleDateString("fr-FR", { day: "numeric", month: "numeric" }), value: v, name, tip: name + " : " + avPts(v) + (f ? ", " + f + " terminée" + (f > 1 ? "s" : "") : "") });
   }
   return { series: out, unit: "jour", capped: !R.days || R.days > 92 };
 }
@@ -6222,39 +6697,39 @@ function renderBoulotStats(){
     renderBoulotHeatmap() +
     '<p class="b-per">' + perLbl + '</p>' +
     '<div class="b-stats">' +
-      card(S.done.length, "tâche" + (S.done.length > 1 ? "s" : "") + " terminée" + (S.done.length > 1 ? "s" : ""), pctDelta(S.done.length, S.donePrev ? S.donePrev.length : null)) +
-      card(S.created.length, "nouvelle" + (S.created.length > 1 ? "s" : "") + " tâche" + (S.created.length > 1 ? "s" : "") + " prise" + (S.created.length > 1 ? "s" : "") + " en charge") +
+      card(avFmt(S.pts), "point" + (S.pts >= 2 ? "s" : "") + " d'avancement", pctDelta(S.pts, S.ptsPrev)) +
+      card(S.done.length, "tâche" + (S.done.length > 1 ? "s" : "") + " terminée" + (S.done.length > 1 ? "s" : ""), S.moved.length ? '<span class="b-delta neutral">+ ' + S.moved.length + ' en cours qui ' + (S.moved.length > 1 ? 'ont' : 'a') + ' avancé</span>' : '') +
       card(S.avgLead == null ? "—" : (S.avgLead < 1 ? "< 1 j" : S.avgLead.toFixed(1).replace(".", ",") + " j"), "délai moyen de réalisation") +
       card(rate == null ? "—" : rate + " %", "des échéances respectées", rate == null ? '' : '<span class="b-delta neutral">' + S.onTime.length + ' / ' + S.withDue.length + ' avec échéance</span>') +
     '</div>';
-  const serAuto = bSeries(S.done, R), ser = bStatsGrain === "jour" ? bSeriesDays(S.done, R) : serAuto;
+  const serAuto = bSeries(S.gains, R), ser = bStatsGrain === "jour" ? bSeriesDays(S.gains, R, S.J) : serAuto;
   const best = ser.series.reduce((bi, x, i, arr) => x.value > arr[bi].value ? i : bi, 0);
   const tog = '<span class="b-tog" role="group" aria-label="Regrouper par"><button class="' + (bStatsGrain !== "jour" ? 'on' : '') + '" data-action="b-grain" data-g="auto">' + (serAuto.unit === "mois" ? "Mois" : "Semaine") + '</button><button class="' + (bStatsGrain === "jour" ? 'on' : '') + '" data-action="b-grain" data-g="jour">Jour</button></span>';
-  html += '<div class="b-card"><div class="b-h"><span>Tâches terminées par ' + ser.unit + '</span><span class="b-h-r">' + (ser.series.length && ser.series[best].value ? '<span class="b-note">Record : ' + ser.series[best].value + ' (' + mEsc(ser.series[best].tip.split(" : ")[0]) + ')</span>' : '') + tog + '</span></div>' +
-    (S.done.length ? bSvgBars(ser.series, { hi: best, every: ser.series.length > 60 ? 10 : ser.series.length > 28 ? 5 : ser.series.length > 14 ? 2 : 1, aria: "Tâches terminées par " + ser.unit }) + (ser.capped ? '<div class="b-note" style="margin-top:6px">90 derniers jours</div>' : '') : '<div class="b-empty">Aucune tâche terminée sur la période (la date de fin est enregistrée depuis la version 5.6).</div>') + '</div>';
+  html += '<div class="b-card"><div class="b-h"><span>Avancement par ' + ser.unit + '</span><span class="b-h-r">' + (ser.series.length && ser.series[best].value ? '<span class="b-note">Record : ' + avPts(ser.series[best].value) + ' (' + mEsc(ser.series[best].name) + ')</span>' : '') + tog + '</span></div>' +
+    (S.gains.length ? bSvgBars(ser.series, { hi: best, every: ser.series.length > 60 ? 10 : ser.series.length > 28 ? 5 : ser.series.length > 14 ? 2 : 1, aria: "Avancement par " + ser.unit }) + (ser.capped ? '<div class="b-note" style="margin-top:6px">90 derniers jours</div>' : '') : '<div class="b-empty">Aucun avancement enregistré sur la période.</div>') + '</div>';
   // projets
   const projCount = {};
-  S.done.forEach(t => { const ps = melloTaskProjets(t); (ps.length ? ps : ["Sans projet"]).forEach(p => { projCount[p] = (projCount[p] || 0) + 1; }); });
-  const projRows = Object.keys(projCount).map(p => ({ label: p, value: projCount[p], color: melloSafeColor(S.cfg.projets[p]) || (p === "Sans projet" ? "var(--border)" : "var(--brass)"), icon: S.cfg.icones[p] })).sort((a, b) => b.value - a.value).slice(0, 8);
+  S.gains.forEach(g => { const ps = melloTaskProjets(g.t), l = ps.length ? ps : ["Sans projet"]; l.forEach(p => { projCount[p] = (projCount[p] || 0) + g.pts / l.length; }); });
+  const projRows = Object.keys(projCount).filter(p => projCount[p] >= .05).map(p => ({ label: p, value: Math.round(projCount[p] * 10) / 10, color: melloSafeColor(S.cfg.projets[p]) || (p === "Sans projet" ? "var(--border)" : "var(--brass)"), icon: S.cfg.icones[p] })).sort((a, b) => b.value - a.value).slice(0, 8);
   // jour de la semaine
   const dows = [0, 0, 0, 0, 0, 0, 0];
-  S.done.forEach(t => { dows[(ntIsoToDate(t.termineLe).getDay() + 6) % 7]++; });
+  S.gains.forEach(g => { dows[(ntIsoToDate(g.day).getDay() + 6) % 7] += g.pts; });
   const dn = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
   const topDow = dows.indexOf(Math.max(...dows));
   // charge actuelle
   const st = {}; S.open.forEach(t => { st[t.statut] = (st[t.statut] || 0) + 1; });
   const stRows = S.cfg.statuts.filter(x => st[x.nom]).map(x => ({ label: x.nom, value: st[x.nom], color: melloSafeColor(x.couleur) }));
   html += '<div class="b-grid">' +
-    '<div class="b-card"><div class="b-h"><span>Projets les plus travaillés</span></div>' + (projRows.length ? bHBars(projRows) : '<div class="b-empty">Pas encore de données.</div>') + '</div>' +
+    '<div class="b-card"><div class="b-h"><span>Projets les plus travaillés</span><span class="b-note">en points</span></div>' + (projRows.length ? bHBars(projRows) : '<div class="b-empty">Pas encore de données.</div>') + '</div>' +
     '<div class="b-card"><div class="b-h"><span>Charge actuelle</span><span class="b-note">' + S.open.length + ' en cours</span></div>' + (stRows.length ? bHBars(stRows) : '<div class="b-empty">Aucune tâche en cours.</div>') +
-      (S.done.length ? '<div class="b-sub">Rythme</div><div class="b-fact">Jour le plus productif : <b>' + dn[topDow] + '</b> (' + dows[topDow] + ' tâche' + (dows[topDow] > 1 ? 's' : '') + ')</div>' : '') +
-      (R.days ? '<div class="b-fact">Moyenne : <b>' + (S.done.length / (R.days / 7)).toFixed(1).replace(".", ",") + '</b> tâche' + (S.done.length / (R.days / 7) >= 2 ? 's' : '') + ' terminée' + (S.done.length / (R.days / 7) >= 2 ? 's' : '') + ' par semaine</div>' : '') +
+      (S.pts ? '<div class="b-sub">Rythme</div><div class="b-fact">Jour le plus productif : <b>' + dn[topDow] + '</b> (' + avPts(dows[topDow]) + ')</div>' : '') +
+      (S.pts && S.work ? '<div class="b-fact">Moyenne : <b>' + avPts(S.pts / S.work) + '</b> par jour travaillé (' + S.work + ' jour' + (S.work > 1 ? 's' : '') + ', hors jours off)</div>' : '') +
     '</div></div>';
   // Notion
   const N = bNotionStats(R);
   if (N) {
     const ci = k => ntCatInfo(k);
-    html += '<div class="b-card"><div class="b-h"><span>Offres &amp; newsletters pilotées</span><span class="b-note">d\'après le calendrier Notion</span></div><div class="b-stats in">' +
+    html += '<div class="b-card"><div class="b-h"><span>Stratégie commerciale</span><span class="b-note">d\'après le calendrier Notion</span></div><div class="b-stats in">' +
       card('<span style="color:' + ci("offre").couleur + '">' + N.by.offre.length + '</span>', "offre" + (N.by.offre.length > 1 ? "s" : "") + " lancée" + (N.by.offre.length > 1 ? "s" : "")) +
       card('<span style="color:' + ci("newsletter").couleur + '">' + N.by.newsletter.length + '</span>', "newsletter" + (N.by.newsletter.length > 1 ? "s" : "") + (R.days && R.days >= 60 ? '<span class="b-delta neutral">≈ ' + (N.by.newsletter.length / (R.days / 30)).toFixed(1).replace(".", ",") + ' / mois</span>' : '')) +
       card('<span style="color:' + ci("decompte").couleur + '">' + N.by.decompte.length + '</span>', "décompte" + (N.by.decompte.length > 1 ? "s" : "") + " sur le site") +
@@ -6272,6 +6747,7 @@ function bReportText(){
   const topP = Object.keys(projCount).sort((a, b) => projCount[b] - projCount[a]).slice(0, 3);
   const rate = S.withDue.length ? Math.round(S.onTime.length / S.withDue.length * 100) : null;
   const L = ["Bilan sur " + per + " :", "• " + S.done.length + " tâche" + (S.done.length > 1 ? "s" : "") + " menée" + (S.done.length > 1 ? "s" : "") + " à bien" + (S.donePrev && S.donePrev.length ? " (" + (S.done.length >= S.donePrev.length ? "+" : "") + Math.round((S.done.length - S.donePrev.length) / S.donePrev.length * 100) + " % par rapport à la période précédente)" : "")];
+  if (S.moved.length) L.push("• " + S.moved.length + " autre" + (S.moved.length > 1 ? "s" : "") + " tâche" + (S.moved.length > 1 ? "s" : "") + " en cours, avancée" + (S.moved.length > 1 ? "s" : "") + " sur la période");
   if (S.avgLead != null) L.push("• Délai moyen de réalisation : " + S.avgLead.toFixed(1).replace(".", ",") + " jours");
   if (rate != null) L.push("• " + rate + " % des échéances respectées");
   if (topP.length) L.push("• Projets principaux : " + topP.map(p => p + " (" + projCount[p] + ")").join(", "));
@@ -6284,22 +6760,17 @@ async function bCopyReport(){
   catch(e){ openModal('<h3>Bilan</h3><textarea style="width:100%;min-height:180px;font:inherit;font-size:13px;border:0.5px solid var(--border);border-radius:10px;padding:10px;box-sizing:border-box" readonly>' + mEsc(txt) + '</textarea><div class="modal-actions"><button class="btn btn-primary primary" onclick="closeModal()">Fermer</button></div>'); }
 }
 
-/* ---- Carte d'activité : tâches terminées jour par jour ---- */
+/* ---- Carte d'activité : avancement jour par jour ---- */
 let bHeatYear = new Date().getFullYear(), bHeatDay = null;
 function bHeatData(year){
   const map = {};
-  const add = (day, kind, label) => { if (!day || day.slice(0, 4) !== String(year)) return; (map[day] = map[day] || { n: 0, t: [], nl: [], of: [] }); map[day].n++; map[day][kind].push(label); };
-  getMello().tasks.forEach(t => { if (t.section === "termine" && t.termineLe) add(t.termineLe, "t", t.titre); });
+  avGains(getMello()).forEach(g => { if (g.day.slice(0, 4) !== String(year)) return; const x = map[g.day] = map[g.day] || { n: 0, done: 0, l: [] }; x.n += g.pts; if (g.done) x.done++; x.l.push(g); });
   return map;
 }
-function bHeatTip(day, x){
+function bHeatTip(day, x, off){
   const dl = ntIsoToDate(day).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
-  if (!x) return dl + " · aucune réalisation";
-  const p = [];
-  if (x.t.length) p.push(x.t.length + " tâche" + (x.t.length > 1 ? "s" : ""));
-  if (x.nl.length) p.push(x.nl.length + " newsletter" + (x.nl.length > 1 ? "s" : ""));
-  if (x.of.length) p.push(x.of.length + " offre" + (x.of.length > 1 ? "s" : ""));
-  return dl + " · " + p.join(", ");
+  if (!x) return dl + (off ? " · " + off : " · rien d'enregistré");
+  return dl + " · " + avPts(x.n) + (x.done ? ", " + x.done + " terminée" + (x.done > 1 ? "s" : "") : "") + (off ? " (" + off + ")" : "");
 }
 function renderBoulotHeatmap(){
   const y = bHeatYear, data = bHeatData(y), today = melloDayStr(0);
@@ -6307,15 +6778,16 @@ function renderBoulotHeatmap(){
   const lead = (jan1.getDay() + 6) % 7;                       // cases vides avant le 1er janvier (semaine du lundi)
   const nDays = Math.round((dec31 - jan1) / 86400000) + 1;
   const weeks = Math.ceil((lead + nDays) / 7);
-  const max = Math.max(1, ...Object.values(data).map(x => x.n));
-  const lvl = n => !n ? 0 : n >= max ? 4 : Math.min(4, 1 + Math.floor((n - 1) / Math.max(1, max / 4)));
+  /* intensité par rapport à ta journée habituelle (médiane), pas à ton record */
+  const J = joCfg(), vals = Object.values(data).map(x => x.n).filter(Boolean).sort((a, b) => a - b), med = vals.length ? vals[Math.floor(vals.length / 2)] : 1;
+  const lvl = x => !x ? 0 : x.n < med * .5 ? 1 : x.n < med ? 2 : x.n < med * 1.75 ? 3 : 4;
   let cells = "";
   for (let i = 0; i < lead; i++) cells += '<span class="hm-c hm-void"></span>';
   let totalN = 0, activeDays = 0;
   for (let i = 0; i < nDays; i++) {
-    const day = melloIso(new Date(y, 0, 1 + i)), x = data[day], n = x ? x.n : 0;
-    if (n) { totalN += n; activeDays++; }
-    cells += '<button class="hm-c l' + lvl(n) + (day === today ? ' today' : '') + (day > today ? ' future' : '') + (day === bHeatDay ? ' sel' : '') + '" data-action="b-heat-day" data-date="' + day + '" title="' + mEsc(bHeatTip(day, x)) + '" aria-label="' + mEsc(bHeatTip(day, x)) + '"></button>';
+    const day = melloIso(new Date(y, 0, 1 + i)), x = data[day], n = x ? x.n : 0, off = joOff(day, J), tip = mEsc(bHeatTip(day, x, off));
+    if (x) { totalN += n; activeDays++; }
+    cells += '<button class="hm-c l' + lvl(x) + (off && !x ? ' off' : '') + (day === today ? ' today' : '') + (day > today ? ' future' : '') + (day === bHeatDay ? ' sel' : '') + '" data-action="b-heat-day" data-date="' + day + '" title="' + tip + '" aria-label="' + tip + '"></button>';
   }
   let months = "";
   for (let m = 0; m < 12; m++) {
@@ -6324,16 +6796,16 @@ function renderBoulotHeatmap(){
   }
   let detail = "";
   if (bHeatDay && bHeatDay.slice(0, 4) === String(y)) {
-    const x = data[bHeatDay];
-    detail = '<div class="hm-detail"><b>' + ntIsoToDate(bHeatDay).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + '</b>' +
-      (x ? [["t", "✓"], ["nl", "✉"], ["of", "🏷"]].map(([k, ic]) => x[k].map(l => '<div class="hm-row"><span class="hm-ic">' + ic + '</span>' + mEsc(l) + '</div>').join("")).join("") : '<div class="hm-row" style="color:var(--muted)">Aucune réalisation ce jour-là.</div>') + '</div>';
+    const x = data[bHeatDay], off = joOff(bHeatDay, J);
+    detail = '<div class="hm-detail"><div class="hm-dh"><b>' + ntIsoToDate(bHeatDay).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }) + '</b><button class="mello-chip" data-action="jo-toggle" data-date="' + bHeatDay + '">' + (off ? 'Compter comme travaillé' : 'Marquer comme jour off') + '</button></div>' +
+      (x ? x.l.slice().sort((p, q) => q.pts - p.pts).map(g => '<div class="hm-row"><span class="hm-ic">' + (g.done ? '✓' : '↗') + '</span><span class="hm-t" data-action="mello-edit" data-id="' + g.t.id + '" title="Ouvrir la tâche">' + mEsc(g.t.titre) + '</span><span class="hm-p">' + (g.done ? 'terminée' : g.a + ' → ' + g.b + ' %') + ' · +' + avFmt(g.pts) + '</span></div>').join("") : '<div class="hm-row" style="color:var(--muted)">' + (off ? off.charAt(0).toUpperCase() + off.slice(1) + '.' : 'Rien d\'enregistré ce jour-là.') + '</div>') + '</div>';
   }
-  return '<div class="b-card hm-card"><div class="b-h"><span>Activité ' + y + '</span><span class="hm-nav"><span class="b-note">' + totalN + ' tâche' + (totalN > 1 ? 's' : '') + ' terminée' + (totalN > 1 ? 's' : '') + ' sur ' + activeDays + ' jour' + (activeDays > 1 ? 's' : '') + '</span>' +
+  return '<div class="b-card hm-card"><div class="b-h"><span>Activité ' + y + '</span><span class="hm-nav"><span class="b-note">' + avPts(totalN) + ' sur ' + activeDays + ' jour' + (activeDays > 1 ? 's' : '') + '</span>' +
       '<button class="cal-nav" data-action="b-heat-year" data-n="-1" aria-label="Année précédente">‹</button><button class="cal-nav" data-action="b-heat-year" data-n="1" aria-label="Année suivante"' + (y >= new Date().getFullYear() ? ' disabled style="opacity:.35"' : '') + '>›</button></span></div>' +
     '<div class="hm-scroll"><div class="hm" style="--weeks:' + weeks + '"><div class="hm-months" style="grid-template-columns:repeat(' + weeks + ',var(--hm-cell))">' + months + '</div>' +
       '<div class="hm-days"><span>L</span><span></span><span>M</span><span></span><span>V</span><span></span><span>D</span></div>' +
       '<div class="hm-grid">' + cells + '</div></div></div>' +
-    '<div class="hm-foot"><span>Tâches terminées, jour par jour.</span><span class="hm-legend">Moins <i class="hm-c l0"></i><i class="hm-c l1"></i><i class="hm-c l2"></i><i class="hm-c l3"></i><i class="hm-c l4"></i> Plus</span></div>' + detail + '</div>';
+    '<div class="hm-foot"><span>Avancement, jour par jour. <button class="b-link" data-action="jo-open">Jours off</button></span><span class="hm-legend">Moins <i class="hm-c l0"></i><i class="hm-c l1"></i><i class="hm-c l2"></i><i class="hm-c l3"></i><i class="hm-c l4"></i> Plus <i class="hm-c l0 off hm-leg-off"></i> off</span></div>' + detail + '</div>';
 }
 
 /* ============ VUE : BUSINESS ============ */
@@ -7104,6 +7576,11 @@ document.body.addEventListener("click", (e) => {
   else if (action === "mello-view-naming") startMelloViewNaming();
   else if (action === "mello-view-save") saveMelloView();
   else if (action === "mt-proj-toggle") el.classList.toggle("on");
+  else if (mtAction(action, el)) { /* rappel et événements liés */ }
+  else if (action === "attn-seen") attnDismiss(el);
+  else if (action === "av-size") { mtT.taille = el.dataset.n; avFormPaint(); }
+  else if (joAction(action, el)) { /* jours off */ }
+  else if (action === "ev-add-task") openMelloForm(null, "urgent", "", id);
   else if (action === "mello-customize") { melloIconOpen = null; openMelloCustomize(); }
   else if (action === "finance-tab") setView(el.dataset.tab);
   else if (action === "mello-mode") setMelloMode(el.dataset.mode);
@@ -7124,7 +7601,7 @@ document.body.addEventListener("click", (e) => {
   else if (action === "notion-disconnect") { saveNotionCfg(null); localStorage.removeItem(NOTION_CACHE_KEY); toast("Calendrier Notion déconnecté.", "success"); render(); }
   else if (action === "mello-cal-day") { melloCalDay = melloCalDay === el.dataset.date ? null : el.dataset.date; render(); }
   else if (action === "mello-cal-toggle") toggleMelloDone(id);
-  else if (action === "mello-date-clear") { const i = document.getElementById("mt-echeance"); if (i) { i.value = ""; i.classList.add("date-empty"); } }
+  else if (action === "mello-date-clear") { const i = document.getElementById("mt-echeance"); if (i) { i.value = ""; i.classList.add("date-empty"); mtPaint(); } }
   else if (action === "mello-icon-toggle") { melloIconOpen = melloIconOpen === el.dataset.p ? null : el.dataset.p; refreshMelloCustomize(); }
   else if (action === "mello-icon-set") { melloIconOpen = null; saveMelloConfig(cfg => { if (el.dataset.i) cfg.icones[el.dataset.p] = el.dataset.i; else delete cfg.icones[el.dataset.p]; }, true); }
   else if (action === "mello-rappel-test") melloNotify("Boulot · test", "Les rappels fonctionnent sur cet appareil.", "cockpit-test").then(ok => toast(ok ? "Notification envoyée." : "Envoi impossible sur cet appareil.", ok ? "success" : "error"));
