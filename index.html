@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.19.0
+  COCKPIT — v6.19.1
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -805,7 +805,7 @@
   #app.app-enter #view > :nth-child(n+5){animation-delay:.24s}
   @keyframes sbIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
   @keyframes viewRise{from{opacity:0;transform:translateY(16px) scale(.99);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-  @keyframes sbInM{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes sbInM{from{opacity:0;transform:translate3d(-50%,24px,0)}to{opacity:1;transform:translate3d(-50%,0,0)}}
   @media (max-width:760px){ #app.app-enter .sidebar{animation-name:sbInM} }
   body.td-open{overflow:hidden}
   #today-screen{position:fixed;inset:0;z-index:180;overflow-y:auto;background:color-mix(in srgb,var(--paper) 72%,transparent);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5)}
@@ -1973,6 +1973,20 @@
   html .modal .field :is(input:not([type=range]),textarea){border-radius:12px} html .modal .field :is(input:not([type=range]),select){min-height:var(--c-h);box-sizing:border-box}
   html .fi-foot{background:color-mix(in srgb,var(--card) 74%,transparent)}
   html .notes-search{min-height:var(--c-h);box-sizing:border-box;border-radius:999px;border:none;background:var(--c-bg)} html .notes-search input{background:none;border:none}
+  /* ===== 6.19.1 : menus stables sur mobile ===== */
+  /* les onglets ne bougent plus quand on change de page : seul le contenu s'anime */
+  #view.view-enter:has(> .finance-tabs){animation:none}
+  #view.view-enter:has(> .finance-tabs) > :not(.finance-tabs){animation:viewFadeUp .45s cubic-bezier(.25,.46,.45,.94) backwards}
+  @keyframes tabsFade{from{opacity:0}to{opacity:1}}
+  #app.app-enter #view > .finance-tabs{animation-name:tabsFade}
+  @media (max-width:760px){
+    main{padding-top:var(--pin)}   /* au repos, les onglets sont déjà là où ils flottent */
+    .sidebar{padding:6px;gap:8px;bottom:18px}
+    .sidebar .nav-item{width:56px;height:56px} .sidebar .nav-item svg{width:26px;height:26px}
+    .sidebar .nav-item:active{transform:none} .sidebar .nav-item:active svg{transform:scale(.88)}
+    .sidebar .nav-item.has-alert::after{right:13px;top:12px}
+    #mobile-nav-blur{height:112px}
+  }
 </style>
 <script>
 (function(){
@@ -2048,7 +2062,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.19.0";
+const APP_VERSION = "6.19.1";
 
 async function checkForUpdate(manual){
   try{
@@ -2192,7 +2206,8 @@ const CHANGELOG = [
   { version: "6.17.0", date: "2026-12-29", notes: "Tâches : rappel à quatre niveaux, automatique ou à la date de ton choix, et lien avec les événements du calendrier (rappels regroupés). « Offres & newsletters » devient « Stratégie commerciale ». Le bandeau des tâches à surveiller a une croix par ligne. Maintenir ⌘ affiche les raccourcis clavier. Corrigé : ⌘B dans une note repliait le menu au lieu de mettre en gras." },
   { version: "6.18.0", date: "2026-12-29", notes: "Statistiques : elles comptent l'avancement des tâches, en points, et plus seulement les tâches terminées. Chaque tâche a une taille et un curseur d'avancement, réglé par le statut. « En attente » compte ta part comme faite. Les week-ends, jours fériés et congés ne font plus de trous." },
   { version: "6.18.1", date: "2026-12-29", notes: "Missions : « Nouvelle tâche » passe à côté des filtres, « Personnaliser » devient une icône à gauche de Liste / Calendrier. Fiche de tâche réorganisée en trois blocs (Suivi, Dates et rappels, Contexte) ; « Taille » devient « Effort », avec des repères de durée." },
-  { version: "6.19.0", date: "2026-12-29", notes: "Boutons et sélecteurs unifiés dans toute l'app : une seule forme (capsule), deux hauteurs, trois rôles, un seul style de sélecteur. Le verre liquide est réservé à ce qui flotte : menu, onglets au défilement, fenêtres." }
+  { version: "6.19.0", date: "2026-12-29", notes: "Boutons et sélecteurs unifiés dans toute l'app : une seule forme (capsule), deux hauteurs, trois rôles, un seul style de sélecteur. Le verre liquide est réservé à ce qui flotte : menu, onglets au défilement, fenêtres." },
+  { version: "6.19.1", date: "2026-12-29", notes: "Mobile : le menu du bas ne se décale plus à l'ouverture et il est plus grand. Les onglets du haut restent en place quand tu changes de page." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -3661,17 +3676,17 @@ function updateNavPill(){
   const sidebar = document.querySelector(".sidebar");
   const active = document.querySelector(".sidebar .nav-item.active");
   if (!pill || !sidebar || !active) return;
-  const itemRect = active.getBoundingClientRect();
-  if (itemRect.width === 0 && itemRect.height === 0) { pill.style.opacity = "0"; return; }
+  /* mesures de mise en page (offset*) : insensibles aux animations en cours, contrairement à getBoundingClientRect */
+  const w = active.offsetWidth, h = active.offsetHeight;
+  if (w === 0 && h === 0) { pill.style.opacity = "0"; return; }
   pill.style.opacity = "1";
-  const parentRect = sidebar.getBoundingClientRect();
   const crossesReglages = !isMobileViewport() && (currentView === "reglages" || lastPillView === "reglages");
   const instant = !pillPositioned || crossesReglages;
   pillPositioned = true;
   pill.style.transition = instant ? "none" : "";
-  pill.style.width = itemRect.width + "px";
-  pill.style.height = itemRect.height + "px";
-  pill.style.transform = "translate(" + (itemRect.left - parentRect.left - sidebar.clientLeft) + "px, " + (itemRect.top - parentRect.top - sidebar.clientTop) + "px)";
+  pill.style.width = w + "px";
+  pill.style.height = h + "px";
+  pill.style.transform = "translate(" + active.offsetLeft + "px, " + active.offsetTop + "px)";
   if (instant) {
     void pill.offsetWidth;
     pill.style.transition = "";
