@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.18.0
+  COCKPIT — v6.18.1
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -1861,6 +1861,47 @@
   html.ipad :is(.b-link,.mello-check){position:relative}   /* sans ça, leur zone tactile agrandie recouvrait toute la carte */
   .hm-foot .b-link{position:relative} .hm-foot .b-link::before,html.ipad .hm-foot .b-link::before{inset:-3px -8px}
   .hm-detail b{text-transform:none;display:inline-block} .hm-detail b::first-letter{text-transform:uppercase}
+  /* ===== 6.18.1 : barre des missions et fiche de tâche ===== */
+  .mello-tools .m-new{order:1;white-space:nowrap} .mello-tools .f-act{order:2} .mello-tools .cfg-btn{order:3;margin-left:auto} .mello-tools .mello-modes{order:4;margin-left:0}
+  .cfg-btn{width:38px;height:38px;flex-shrink:0;border-radius:11px;border:0.5px solid var(--border);background:var(--paper-alt);color:var(--ink-soft);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:color .2s,border-color .2s,transform .2s cubic-bezier(.3,1.4,.5,1)}
+  .cfg-btn:hover{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 25%,transparent)} .cfg-btn:active{transform:scale(.92)}
+  html.ipad .cfg-btn{width:42px;height:42px}
+  .modal:has(.fi){max-width:560px}
+  .fi-title{width:100%;box-sizing:border-box;border:none;background:none;font:inherit;font-size:21px;font-weight:600;letter-spacing:-.01em;color:var(--ink);padding:2px 0 4px;margin:0 0 14px;outline:none;border-bottom:1.5px solid transparent;border-radius:0;transition:border-color .2s}
+  .fi-title::placeholder{color:var(--muted);opacity:.7} .fi-title:focus{border-bottom-color:var(--brass)}
+  .fi-h{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 6px 2px}
+  .fi-g{border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent);margin:0 0 18px;padding:0 14px}
+  .fi-r{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;column-gap:12px;min-height:46px;padding:6px 0;box-sizing:border-box}
+  .fi-r + .fi-r{border-top:0.5px solid var(--border)} .fi-r[hidden]{display:none}
+  .fi-r > label,.fi-r > .fi-l{font-size:13.5px;color:var(--ink-soft);font-weight:500;margin:0}
+  .fi-r.top{align-items:start} .fi-r.top > :first-child{padding-top:7px}
+  .fi-r .full{grid-column:1/-1}
+  .fi-r :is(select,input[type=date]){width:100%;max-width:220px;min-width:0;box-sizing:border-box;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:0.5px solid var(--border);border-radius:9px;padding:7px 10px;outline:none}
+  .fi-r :is(select,input):focus-visible{border-color:var(--brass);box-shadow:0 0 0 3px var(--brass-soft)}
+  .fi-r .date-wrap{max-width:220px}
+  .fi-av{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;gap:10px} .fi-av b{font-size:13.5px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+  .av-in{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;padding:0;border:none;background:none;cursor:pointer;touch-action:pan-y;outline:none}
+  .rp-lv.tl-lv button{flex-direction:column;gap:1px;padding:6px 2px;line-height:1.25} .tl-lv small{font-size:11px;font-weight:400;color:var(--muted)}
+  .fi .rp-lv{background:color-mix(in srgb,var(--ink) 6%,transparent)} .fi .rp-in{padding-bottom:6px}
+  .rp-when input{max-width:none !important}
+  .rp-when input[type=time]{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:0.5px solid var(--border);border-radius:9px;padding:7px 10px}
+  .fi #mt-projet,.fi #ev-q{border:0.5px solid var(--border);background:var(--card);color:var(--ink);font:inherit;font-size:13px;border-radius:999px;padding:5px 12px;outline:none;min-width:0;box-sizing:border-box} .fi #mt-projet{flex:0 1 150px} .fi #ev-q{width:100%;border-radius:9px;padding:8px 11px}
+  .fi #mt-projet:focus,.fi #ev-q:focus{border-color:var(--brass);box-shadow:0 0 0 3px var(--brass-soft)}
+  .fi .mello-chip:not(.on){background:var(--card)} .fi .ev-pick{background:none}
+  .fi #mt-commentaire{background:var(--card);min-height:112px;display:block}
+  .fi-foot{position:sticky;bottom:-1.5rem;z-index:4;margin:0 -1.5rem -1.5rem;padding:12px 1.5rem 16px;background:color-mix(in srgb,var(--card) 45%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:0.5px solid var(--border)}
+  @media (max-width:760px){
+    .mello-tools .m-new{width:42px;height:42px;padding:0 !important;--dg-pad:0px;flex:0 0 42px;font-size:0;border-radius:50%} .mello-tools .m-new .pl{font-size:23px;font-weight:400;line-height:1}
+    .mello-fwrap .mello-tools .field{flex:1 1 calc(100% - 112px) !important}
+    .mello-tools .cfg-btn{order:4;width:42px;height:42px;margin:0} .mello-fwrap .mello-tools .mello-modes{order:5;flex:1 1 calc(100% - 60px)}
+    .fi-r{grid-template-columns:92px minmax(0,1fr)} .fi-r :is(select,input[type=date]),.fi-r .date-wrap{max-width:none}
+    .fi-r :is(select,input[type=date],input[type=time]),.fi #mt-projet,.fi #ev-q,.fi #mt-commentaire{font-size:16px}
+    .fi-r.wide{grid-template-columns:minmax(0,1fr);row-gap:7px;padding:10px 0} .fi-r.wide.top > :first-child{padding-top:0}
+    .fi-del .tx{display:none} .modal .fi-foot .fi-del{padding-left:13px;padding-right:13px;--dg-pad:13px} .modal .fi-foot{flex-wrap:nowrap}
+    .fi-foot{bottom:-1.1rem;margin:0 -1.1rem -1.1rem;padding:10px 1.1rem 14px}
+  }
+  @media (min-width:761px){ .m-new .pl{margin-right:5px} }
+  .fi-del .tr{display:none} @media (max-width:760px){ .fi-del .tr{display:block} }
 </style>
 <script>
 (function(){
@@ -1936,7 +1977,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.18.0";
+const APP_VERSION = "6.18.1";
 
 async function checkForUpdate(manual){
   try{
@@ -2078,7 +2119,8 @@ const CHANGELOG = [
   { version: "6.16.0", date: "2026-12-26", notes: "Glisser une tâche : elle se soulève, s'incline un peu, et les autres s'écartent. Après deux jours d'absence, Cockpit t'accueille avec trois lignes sur ce qui a bougé. iPad en paysage : plus de marge en haut. Corrigé : un balayage sur la carte d'activité pouvait sauter deux années." },
   { version: "6.16.1", date: "2026-12-27", notes: "Interrupteurs et pastilles de couleur redessinés (le rond était décalé). Sur mobile : les boutons flottants du haut passent sous la zone floutée, et le menu du bas devient une capsule d'icônes, plus petite et plus ronde." },
   { version: "6.17.0", date: "2026-12-29", notes: "Tâches : rappel à quatre niveaux, automatique ou à la date de ton choix, et lien avec les événements du calendrier (rappels regroupés). « Offres & newsletters » devient « Stratégie commerciale ». Le bandeau des tâches à surveiller a une croix par ligne. Maintenir ⌘ affiche les raccourcis clavier. Corrigé : ⌘B dans une note repliait le menu au lieu de mettre en gras." },
-  { version: "6.18.0", date: "2026-12-29", notes: "Statistiques : elles comptent l'avancement des tâches, en points, et plus seulement les tâches terminées. Chaque tâche a une taille et un curseur d'avancement, réglé par le statut. « En attente » compte ta part comme faite. Les week-ends, jours fériés et congés ne font plus de trous." }
+  { version: "6.18.0", date: "2026-12-29", notes: "Statistiques : elles comptent l'avancement des tâches, en points, et plus seulement les tâches terminées. Chaque tâche a une taille et un curseur d'avancement, réglé par le statut. « En attente » compte ta part comme faite. Les week-ends, jours fériés et congés ne font plus de trous." },
+  { version: "6.18.1", date: "2026-12-29", notes: "Missions : « Nouvelle tâche » passe à côté des filtres, « Personnaliser » devient une icône à gauche de Liste / Calendrier. Fiche de tâche réorganisée en trois blocs (Suivi, Dates et rappels, Contexte) ; « Taille » devient « Effort », avec des repères de durée." }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -4753,7 +4795,7 @@ function setMello(d){ const v = d && Array.isArray(d.tasks) ? d : emptyMello(); 
 /* ============ AVANCEMENT ============
    t.taille = "s" | "m" | "l" (moyenne par défaut) · t.av = avancement en % · t.prog = [[jour, % en fin de journée, 1 si c'est la fin de la tâche], …]
    Les points d'un jour = progrès du jour × taille. Un progrès déjà compté ne l'est jamais deux fois. */
-const AV_SIZES = { s: ["Petite", 1], m: ["Moyenne", 2], l: ["Grande", 4] };
+const AV_SIZES = { s: ["Rapide", 1, "moins d'1 h"], m: ["Moyen", 2, "½ journée"], l: ["Costaud", 4, "1 jour et plus"] };
 function avSize(t){ return (AV_SIZES[t.taille] || AV_SIZES.m)[1]; }
 function avStatut(nom, cfg){
   if (nom === "Terminé") return 100;
@@ -4871,10 +4913,6 @@ document.addEventListener("change", e => { if (e.target && e.target.id === "jo-f
 /* ---- fiche : taille et curseur ---- */
 let mtT = { taille: "m", av: 0, st: "", hand: false };
 function avFormInit(t){ mtT = { taille: t && t.taille || "m", av: t ? (t.section === "termine" ? 100 : avOf(t)) : 0, st: t ? t.statut : melloDefaultStatut(), hand: false }; }
-function avFormHTML(){
-  return '<div class="av-row"><div class="field"><label id="tl-lbl">Taille</label><div class="rp-lv tl-lv" role="radiogroup" aria-labelledby="tl-lbl">' + Object.keys(AV_SIZES).map(k => '<button type="button" role="radio" data-action="av-size" data-n="' + k + '" title="' + avPts(AV_SIZES[k][1]) + '">' + AV_SIZES[k][0] + '</button>').join("") + '</div></div>' +
-    '<div class="field"><label class="av-h" for="mt-av"><span>Avancement</span><b id="mt-av-v"></b></label><input type="range" class="av-in" id="mt-av" min="0" max="100" step="5" data-glass-skip></div></div>';
-}
 function avFormPaint(){
   const i = document.getElementById("mt-av"); if (!i) return;
   document.querySelectorAll("#modal-root .tl-lv button").forEach(b => { const on = b.dataset.n === mtT.taille; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
@@ -4999,22 +5037,28 @@ function openMelloForm(id, section, date, evId){
   const ech = t ? (t.echeance || "") : (date || "");
   const cur = t ? melloTaskProjets(t) : [];
   const cfgF = melloConfig(d);
-  openModal(
-    '<h3>' + (t ? 'Détails de la tâche' : 'Nouvelle tâche') + '</h3>' +
-    '<div class="field"><label>Titre</label><input type="text" id="mt-titre" value="' + mEsc(t ? t.titre : "") + '" placeholder="Que faut-il faire ?" autocomplete="off"></div>' +
-    '<div class="field"><label>Projets</label><div class="mt-projs" id="mt-projs">' + Array.from(new Set(melloProjets(d).concat(cur))).map(p => '<button type="button" class="mello-chip proj mt-proj' + (cur.indexOf(p) !== -1 ? ' on' : '') + '" data-action="mt-proj-toggle" data-val="' + mEsc(p) + '">' + (cfgF.icones[p] ? '<span class="ic">' + mEsc(cfgF.icones[p]) + '</span>' : '<span class="hash">#</span>') + mEsc(p) + '</button>').join("") + '<input type="text" id="mt-projet" placeholder="+ Nouveau projet" maxlength="30" autocomplete="off"></div></div>' +
-    '<div class="field-row"><div class="field"><label>Statut</label><select id="mt-statut">' + melloStatuts().map((x, n) => '<option' + (t && t.statut === x || (!t && n === 0) ? ' selected' : '') + '>' + mEsc(x) + '</option>').join("") + '</select></div>' +
-    '<div class="field"><label>Importance</label><select id="mt-section">' + MELLO_SECTIONS.map(x => '<option value="' + x.key + '"' + (x.key === sec ? ' selected' : '') + '>' + x.title + '</option>').join("") + '</select></div></div>' +
-    avFormHTML() +
-    '<div class="field-row"><div class="field"><label>Échéance</label><div class="date-wrap"><input type="date" id="mt-echeance" class="' + (ech ? '' : 'date-empty') + '" value="' + mEsc(ech) + '"><button type="button" class="date-clear" data-action="mello-date-clear" title="Retirer la date" aria-label="Retirer la date">×</button></div></div>' +
-    '<div class="field" id="mt-fin-wrap" style="' + (sec === "termine" ? '' : 'visibility:hidden') + '"><label>Terminée le</label><input type="date" id="mt-fin" value="' + mEsc(t && t.termineLe ? t.termineLe : (sec === "termine" ? melloDayStr(0) : "")) + '"></div></div>' +
-    mtRappelHTML() +
-    '<div class="field"><label>Commentaire</label><textarea id="mt-commentaire" rows="3" placeholder="Notes, liens, contexte…">' + mEsc(t ? t.commentaire : "") + '</textarea></div>' +
-    (t ? '<div class="field"><label>Notes liées</label><div class="mt-notes">' + notesForTask(t.id).map(n => '<button type="button" class="mello-chip mt-note" data-action="mt-note-open" data-id="' + n.id + '">📝 ' + mEsc(n.titre || noteText(n.html).slice(0, 34) || "Note sans titre") + '</button>').join("") + '<button type="button" class="mello-chip" data-action="mt-note-new" data-id="' + t.id + '">+ Note liée</button></div></div>' : '') +
-    '<div class="modal-actions" style="' + (t ? 'justify-content:space-between' : '') + '">' +
-      (t ? '<button class="btn btn-danger danger" data-action="mello-delete" data-id="' + t.id + '">Supprimer</button>' : '') +
-      '<span style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary primary" data-action="mello-save" data-id="' + (t ? t.id : "") + '">Enregistrer</button></span>' +
-    '</div>'
+  openModal('<div class="fi">' +
+    '<input type="text" id="mt-titre" class="fi-title" value="' + mEsc(t ? t.titre : "") + '" placeholder="' + (t ? 'Titre de la tâche' : 'Que faut-il faire ?') + '" aria-label="Titre" autocomplete="off">' +
+    '<div class="fi-h">Suivi</div><div class="fi-g">' +
+      '<div class="fi-r"><label for="mt-statut">Statut</label><select id="mt-statut">' + melloStatuts().map((x, n) => '<option' + (t && t.statut === x || (!t && n === 0) ? ' selected' : '') + '>' + mEsc(x) + '</option>').join("") + '</select></div>' +
+      '<div class="fi-r"><label for="mt-av">Avancement</label><div class="fi-av"><input type="range" class="av-in" id="mt-av" min="0" max="100" step="5" data-glass-skip><b id="mt-av-v"></b></div></div>' +
+      '<div class="fi-r"><label for="mt-section">Importance</label><select id="mt-section">' + MELLO_SECTIONS.map(x => '<option value="' + x.key + '"' + (x.key === sec ? ' selected' : '') + '>' + x.title + '</option>').join("") + '</select></div>' +
+      '<div class="fi-r wide"><label id="tl-lbl">Effort</label><div class="rp-lv tl-lv" role="radiogroup" aria-labelledby="tl-lbl">' + Object.keys(AV_SIZES).map(k => '<button type="button" role="radio" data-action="av-size" data-n="' + k + '" title="' + avPts(AV_SIZES[k][1]) + ' dans les statistiques">' + AV_SIZES[k][0] + '<small>' + AV_SIZES[k][2] + '</small></button>').join("") + '</div></div>' +
+    '</div>' +
+    '<div class="fi-h">Dates et rappels</div><div class="fi-g">' +
+      '<div class="fi-r"><label for="mt-echeance">Échéance</label><div class="date-wrap"><input type="date" id="mt-echeance" class="' + (ech ? '' : 'date-empty') + '" value="' + mEsc(ech) + '"><button type="button" class="date-clear" data-action="mello-date-clear" title="Retirer la date" aria-label="Retirer la date">×</button></div></div>' +
+      '<div class="fi-r" id="mt-fin-wrap"' + (sec === "termine" ? '' : ' hidden') + '><label for="mt-fin">Terminée le</label><input type="date" id="mt-fin" value="' + mEsc(t && t.termineLe ? t.termineLe : (sec === "termine" ? melloDayStr(0) : "")) + '"></div>' +
+      mtRappelHTML() +
+    '</div>' +
+    '<div class="fi-h">Contexte</div><div class="fi-g">' +
+      '<div class="fi-r wide top"><label for="mt-projet">Projets</label><div class="mt-projs" id="mt-projs">' + Array.from(new Set(melloProjets(d).concat(cur))).map(p => '<button type="button" class="mello-chip proj mt-proj' + (cur.indexOf(p) !== -1 ? ' on' : '') + '" data-action="mt-proj-toggle" data-val="' + mEsc(p) + '">' + (cfgF.icones[p] ? '<span class="ic">' + mEsc(cfgF.icones[p]) + '</span>' : '<span class="hash">#</span>') + mEsc(p) + '</button>').join("") + '<input type="text" id="mt-projet" placeholder="+ Nouveau" maxlength="30" autocomplete="off"></div></div>' +
+      '<div class="fi-r wide top"><label for="mt-commentaire">Commentaire</label><textarea id="mt-commentaire" rows="3" placeholder="Notes, liens, contexte…">' + mEsc(t ? t.commentaire : "") + '</textarea></div>' +
+      (t ? '<div class="fi-r wide top"><span class="fi-l">Notes liées</span><div class="mt-notes">' + notesForTask(t.id).map(n => '<button type="button" class="mello-chip mt-note" data-action="mt-note-open" data-id="' + n.id + '">📝 ' + mEsc(n.titre || noteText(n.html).slice(0, 34) || "Note sans titre") + '</button>').join("") + '<button type="button" class="mello-chip" data-action="mt-note-new" data-id="' + t.id + '">+ Note</button></div></div>' : '') +
+    '</div>' +
+    '<div class="modal-actions fi-foot" style="' + (t ? 'justify-content:space-between' : '') + '">' +
+      (t ? '<button class="btn btn-danger danger fi-del" data-action="mello-delete" data-id="' + t.id + '" aria-label="Supprimer"><svg class="tr" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="tx">Supprimer</span></button>' : '') +
+      '<span style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary primary" data-action="mello-save" data-id="' + (t ? t.id : "") + '">' + (t ? 'Enregistrer' : 'Ajouter') + '</button></span>' +
+    '</div></div>'
   );
   mtPaint(); avFormPaint();
   setTimeout(() => { const i = document.getElementById("mt-titre"); if (i && !t) i.focus(); }, 60);
@@ -5025,7 +5069,7 @@ document.addEventListener("change", (e) => {
   if (e.target.id === "mt-echeance") e.target.classList.toggle("date-empty", !e.target.value);
   if (e.target.id === "mt-section") {
     const w = document.getElementById("mt-fin-wrap"), f = document.getElementById("mt-fin");
-    if (w) w.style.visibility = e.target.value === "termine" ? "" : "hidden";
+    if (w) w.hidden = e.target.value !== "termine";
     if (f && e.target.value === "termine" && !f.value) f.value = melloDayStr(0);
   }
 });
@@ -5447,10 +5491,10 @@ function mtInit(t, evId){
 function mtDraft(){ const e = document.getElementById("mt-echeance"); return { echeance: e ? e.value : "", evts: mtE, rappel: { n: mtR.n, d: mtR.d, h: mtR.h } }; }
 function mtFmt(iso){ return ntIsoToDate(iso).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }); }
 function mtRappelHTML(){
-  return '<div class="field"><label id="rp-lbl">Rappel</label><div class="rp-lv" role="radiogroup" aria-labelledby="rp-lbl">' +
+  return '<div class="fi-r wide"><label id="rp-lbl">Rappel</label><div class="rp-lv" role="radiogroup" aria-labelledby="rp-lbl">' +
     RP_LEVELS.map(l => '<button type="button" role="radio" data-action="rp-level" data-n="' + l[0] + '">' + (l[2] ? '<span class="rp-b b' + l[2] + '"><i></i><i></i><i></i></span>' : '') + l[1] + '</button>').join("") + '</div>' +
-    '<div class="rp-more"><div class="rp-in"><div class="rp-q"></div><div class="rp-when" hidden><input type="date" id="rp-d" aria-label="Date du rappel"><input type="time" id="rp-h" aria-label="Heure du rappel"></div><p class="rp-plan"></p></div></div></div>' +
-    '<div class="field"><label>Stratégie commerciale</label><div id="mt-evts"></div></div>';
+    '<div class="rp-more full"><div class="rp-in"><div class="rp-q"></div><div class="rp-when" hidden><input type="date" id="rp-d" aria-label="Date du rappel"><input type="time" id="rp-h" aria-label="Heure du rappel"></div><p class="rp-plan"></p></div></div></div>' +
+    '<div class="fi-r wide top"><span class="fi-l">Événement lié</span><div id="mt-evts"></div></div>';
 }
 function mtPaint(){
   const lv = document.querySelector("#modal-root .rp-lv:not(.tl-lv)"); if (!lv) return;
@@ -5693,9 +5737,11 @@ function renderMello(){
   }).join("");
   const modes = '<div class="mello-modes"><button class="' + (melloMode === "liste" ? 'on' : '') + '" data-action="mello-mode" data-mode="liste"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Liste</button><button class="' + (melloMode === "cal" ? 'on' : '') + '" data-action="mello-mode" data-mode="cal"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendrier</button></div>';
   return '<div class="row-between"><h1 class="page-title" style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px">Missions<button class="btn-ghost btn-sm settings-shortcut" data-action="go-reglages" title="Réglages"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg></button></h1>' +
-    '<div class="header-actions"><button class="btn btn-sm" data-action="mello-customize"><svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px;margin-right:5px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Personnaliser</button><button class="btn btn-primary btn-sm primary" data-action="mello-add" data-section="urgent">+ Nouvelle tâche</button></div></div>' +
+    '</div>' +
     renderMelloAttention(d) +
-    '<div class="mello-fwrap' + (melloFOpen ? ' open' : '') + (melloFilterActive() ? ' has' : '') + '"><div class="mello-tools">' + (d.tasks.length ? '<div class="field"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="mello-search" placeholder="Rechercher une tâche…" style="padding-left:34px" autocomplete="off"></div>' + melloFilterBtn() : '') + modes + '</div>' +
+    '<div class="mello-fwrap' + (melloFOpen ? ' open' : '') + (melloFilterActive() ? ' has' : '') + '"><div class="mello-tools">' + (d.tasks.length ? '<div class="field"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="text" id="mello-search" placeholder="Rechercher une tâche…" style="padding-left:34px" autocomplete="off"></div>' + melloFilterBtn() : '') +
+      '<button class="btn btn-primary btn-sm primary m-new" data-action="mello-add" data-section="urgent" aria-label="Nouvelle tâche"><span class="pl" aria-hidden="true">+</span>Nouvelle tâche</button>' +
+      '<button class="cfg-btn" data-action="mello-customize" title="Personnaliser" aria-label="Personnaliser"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>' + modes + '</div>' +
     (d.tasks.length ? renderMelloBars(d) : '') + '</div>' +
     sections;
 }
