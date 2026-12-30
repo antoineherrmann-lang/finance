@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v7.0.0
+  COCKPIT — v7.1.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -2040,6 +2040,54 @@
   .t-ic{display:none} @media (max-width:459px){ .t-ic{display:inline-flex;vertical-align:-4px} .t-ic + .t-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} html button.ctab{padding:0 8px} html button.ctab:has(.t-ic){padding:0 10px} html .finance-tabs{gap:7px} }
   html.ipad button.ctab{padding:0 12px} html.ipad .finance-tabs{gap:8px} @media (max-width:900px){ html.ipad button.ctab{padding:0 10px;font-size:14px} } @media (max-width:800px){ html.ipad button.ctab{padding:0 8px;font-size:13.5px} html.ipad .ctab-side{padding:0 11px} } @media (max-width:369px){ html button.ctab{padding:0 6px !important} }
   html .eq-form .rp-lv button::before{display:none !important}
+  /* ===== 7.1 ===== */
+  /* voile des menus flottants : deux flous superposés qui s'effacent, sur toute la largeur de la page */
+  .finance-tabs::before,.s-pin::before,.finance-tabs::after,.s-pin::after{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;top:calc(-1 * var(--pin));pointer-events:none;opacity:0;transition:opacity .4s ease}
+  .finance-tabs::before,.s-pin::before{height:calc(var(--pin) + var(--pin-h) + 26px);background:linear-gradient(color-mix(in srgb,var(--surf) 70%,transparent),color-mix(in srgb,var(--surf) 30%,transparent));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+  .finance-tabs::after,.s-pin::after{height:calc(var(--pin) + var(--pin-h) + 58px);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+  .pin-on::before,.pin-on::after{opacity:1} .pin-now::after{transition:none !important}
+  /* réglages : une seule capsule, comme les autres sélecteurs */
+  html .s-pin .s-nav{position:relative;display:flex;width:fit-content;max-width:100%;box-sizing:border-box;min-height:var(--c-h);padding:3px;margin:0;gap:2px;border-radius:999px;background:var(--c-bg);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;transition:background-color .35s ease,box-shadow .35s ease}
+  html .s-pin .s-nav button{position:relative;z-index:1;min-height:calc(var(--c-h) - 6px);padding:0 14px;background:none !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;color:var(--ink-soft);font-size:13px;flex-shrink:0;transition:color .25s ease}
+  html .s-pin .s-nav button.on{color:var(--ink);font-weight:600}
+  .s-ind{position:absolute;z-index:0;left:0;top:3px;bottom:3px;width:0;border-radius:999px;background:var(--seg-on);box-shadow:0 1px 3px rgba(0,0,0,.13),0 0 0 .5px rgba(0,0,0,.04);transition:transform .42s cubic-bezier(.3,1.15,.4,1),width .42s cubic-bezier(.3,1.15,.4,1)}
+  html .s-pin.pin-on .s-nav{background:color-mix(in srgb,color-mix(in srgb,var(--ink) 5%,var(--surf)) 64%,transparent);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),0 8px 26px rgba(0,0,0,.13),0 0 0 .5px var(--border)}
+  html[data-theme="dark"] .s-pin.pin-on .s-nav{box-shadow:inset 0 .5px 0 rgba(255,255,255,.12),0 8px 26px rgba(0,0,0,.4),0 0 0 .5px var(--border)}
+  /* avancement : une jauge qu'on remplit */
+  .fi-av{grid-template-columns:minmax(0,1fr) 52px !important;gap:12px !important}
+  .av-sl{--v:0;--ac:var(--brass);position:relative;height:28px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden;isolation:isolate;transition:height .3s cubic-bezier(.3,1.5,.5,1),box-shadow .25s ease}
+  .av-sl.full{--ac:var(--green)} .av-sl.grab{height:34px}
+  .av-sl:has(input:focus-visible){box-shadow:0 0 0 3px var(--brass-soft)}
+  .av-f{position:absolute;inset:0 auto 0 0;width:calc(28px + (100% - 28px) * var(--v));border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 58%,transparent),var(--ac));transition:width .55s cubic-bezier(.3,1.25,.4,1),background-color .3s ease}
+  .av-f::after{content:"";position:absolute;right:4px;top:4px;bottom:4px;width:20px;border-radius:999px;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.24);transition:width .28s cubic-bezier(.3,1.5,.5,1)}
+  .av-sl.grab .av-f{transition:width .13s ease-out} .av-sl.grab .av-f::after{width:26px}
+  .av-sl i{position:absolute;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:color-mix(in srgb,var(--ink) 26%,transparent);left:calc(14px + (100% - 28px) * var(--t));z-index:-1}
+  .av-sl .av-ok{position:absolute;right:9px;top:50%;width:14px;height:14px;margin-top:-7px;color:var(--green);opacity:0;transform:scale(.3) rotate(-25deg);transition:opacity .2s ease,transform .45s cubic-bezier(.3,1.8,.5,1);pointer-events:none;right:7px} .av-sl.full .av-ok{opacity:1;transform:none;transition-delay:.16s}
+  .av-sl.shine .av-f::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%) no-repeat;background-size:60% 100%;animation:avShine .8s ease .15s both}
+  @keyframes avShine{from{background-position:-90% 0}to{background-position:260% 0}}
+  html .av-sl input.av-in{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;z-index:2} .av-sl.grab input.av-in{cursor:grabbing} html .av-sl input.av-in:disabled{opacity:0;cursor:default}
+  html .av-sl input.av-in::-webkit-slider-runnable-track{height:100%;background:none} html .av-sl input.av-in::-webkit-slider-thumb{width:28px;height:28px;margin:0} html .av-sl input.av-in::-moz-range-thumb{width:28px;height:28px}
+  #mt-av-v{transition:color .3s ease} .fi-av:has(.full) #mt-av-v{color:var(--green)}
+  @media (max-width:760px){ .av-sl{height:34px} .av-sl.grab{height:40px} .av-f{width:calc(34px + (100% - 34px) * var(--v))} .av-f::after{width:26px} .av-sl.grab .av-f::after{width:32px} .av-sl i{left:calc(17px + (100% - 34px) * var(--t))} .av-sl .av-ok{right:10px} html .av-sl input.av-in::-webkit-slider-thumb{width:34px;height:34px} }
+  @media (prefers-reduced-motion:reduce){ .av-sl,.av-f,.av-f::after,.av-sl .av-ok,.s-ind{transition:none !important} .av-sl.shine .av-f::before{animation:none;display:none} }
+  /* terminées : les 20 dernières, puis le reste à la demande */
+  .mello-sec.fold tr.older{display:none}
+  .mello-more{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;border:none;border-top:.5px solid var(--border);background:none;font:inherit;font-size:13.5px;font-weight:500;color:var(--brass);padding:11px 0;cursor:pointer} .mello-more svg{transition:transform .35s cubic-bezier(.3,1.3,.5,1)} .mello-sec:not(.fold) .mello-more svg{transform:rotate(180deg)}
+  @media (hover:hover){ .mello-more:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)} }
+  .mello-more[hidden]{display:none}
+  /* présence dans le Résumé */
+  .b-eq{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;margin:0 0 14px;padding:13px 16px;border-radius:16px;border:.5px solid var(--border);background:color-mix(in srgb,var(--ec) 9%,var(--card));font:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.4,.5,1)} .b-eq:active{transform:scale(.99)}
+  .b-eq .eq-av{width:40px;height:40px;font-size:17px} .b-eq .x1{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.3} .b-eq small{display:block;font-size:13px;font-weight:400;color:var(--ink-soft);margin-top:2px}
+  .b-eqd{display:flex;gap:6px} .b-eqd span{width:44px;border-radius:10px;padding:5px 0 6px;text-align:center;font-size:11.5px;color:var(--ink-soft);display:flex;flex-direction:column;align-items:center;gap:5px} .b-eqd span::after{content:"";width:18px;height:6px;border-radius:3px;background:var(--ec)} .b-eqd .past{opacity:.45} .b-eqd .today{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  @media (max-width:760px){ .b-eq{flex-wrap:wrap;padding:13px 14px;row-gap:11px} .b-eqd{width:100%} .b-eqd span{flex:1;width:auto} }
+  @media (min-width:1001px) and (orientation:landscape){
+    /* le flou d'iPadOS touchait encore le bord haut de la page : tout descend, bord compris */
+    html.ipad{--pin:calc(var(--top) + 58px)}
+    html.ipad .main-outer{padding-top:calc(var(--top) + 38px)}
+    html.ipad main,html[data-dg].ipad main{padding-top:42px}
+    html.ipad .sidebar{padding-top:calc(var(--top) + 62px)}
+    html.ipad .td-wrap{padding-top:calc(var(--top) + 76px)}
+  }
 </style>
 <script>
 (function(){
@@ -2115,7 +2163,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "7.0.0";
+const APP_VERSION = "7.1.0";
 
 async function checkForUpdate(manual){
   try{
@@ -2262,7 +2310,9 @@ const CHANGELOG = [
   { version: "6.19.0", date: "2026-12-29", notes: "Boutons et sélecteurs unifiés dans toute l'app : une seule forme (capsule), deux hauteurs, trois rôles, un seul style de sélecteur. Le verre liquide est réservé à ce qui flotte : menu, onglets au défilement, fenêtres." },
   { version: "6.19.1", date: "2026-12-29", notes: "Mobile : le menu du bas ne se décale plus à l'ouverture et il est plus grand. Les onglets du haut restent en place quand tu changes de page." },
   { version: "7.0.0", date: "2026-12-30", notes: "Nouvelle page Équipe, à côté de Statistiques : présence de ton alternante en un coup d'œil, planning de l'année, tâches en Dispatch à gérer sur place. L'écran du jour affiche sa présence et un résumé des nouveautés après chaque mise à jour.",
-    court: ["Nouvelle page Équipe, à gauche de Statistiques.", "Tu vois tout de suite si ton alternante est là ou absente.", "Les tâches en Dispatch sont réunies et se gèrent sur place.", "Son planning de l'année est intégré, et tu peux le corriger."] }
+    court: ["Nouvelle page Équipe, à gauche de Statistiques.", "Tu vois tout de suite si ton alternante est là ou absente.", "Les tâches en Dispatch sont réunies et se gèrent sur place.", "Son planning de l'année est intégré, et tu peux le corriger."] },
+  { version: "7.1.0", date: "2026-12-30", notes: "Résumé de Boulot : présence de ton alternante et sa semaine. Avancement d'une tâche : nouvelle jauge animée. Terminées : les 20 dernières, puis « Voir plus ». Réglages : menu en une seule capsule, avec un flou plus doux ; l'option Verre liquide disparaît, il est toujours actif. iPad en paysage : plus de marge en haut.",
+    court: ["La présence de ton alternante s'affiche dans le Résumé.", "L'avancement d'une tâche se règle avec une jauge animée.", "Les tâches terminées montrent les 20 dernières, le reste se déroule.", "Le menu des Réglages est plus net quand tu fais défiler."] }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -4138,7 +4188,7 @@ function render(){
   }
   if (currentView === "boulot-notes") notesAfterRender();
   updateAlertDot();
-  pinCheck(true);   // page redessinée en plein défilement : pas de clignotement
+  sSpy(true); pinCheck(true);   // page redessinée en plein défilement : pas de clignotement
   attachViewHandlers();
   view.classList.remove("view-enter");
   if (firstEntry && !tabSwitch) {
@@ -4164,6 +4214,25 @@ function pinCheck(now){
   else p.classList.toggle("pin-on", on);
 }
 window.addEventListener("scroll", pinCheck, { passive: true });
+/* Réglages : la capsule suit la section affichée */
+let sSpyLock = 0;
+function sSpy(now){
+  const nav = document.querySelector("#view .s-nav"); if (!nav || (now !== true && Date.now() < sSpyLock)) return;
+  const bs = Array.from(nav.querySelectorAll("button")), lim = nav.getBoundingClientRect().bottom + 40; let on = bs[0];
+  bs.forEach(b => { const g = document.getElementById("sg-" + b.dataset.id); if (g && g.getBoundingClientRect().top <= lim) on = b; });
+  if (scrollY > 4 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) on = bs[bs.length - 1];
+  sMark(nav, on, now === true);
+}
+function sMark(nav, on, now){
+  const ind = nav.querySelector(".s-ind"); if (!on || !ind || (on.classList.contains("on") && now !== true)) return;
+  nav.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b === on); if (b === on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+  if (now === true) ind.style.transition = "none";
+  ind.style.width = on.offsetWidth + "px"; ind.style.transform = "translateX(" + on.offsetLeft + "px)";
+  if (now === true) { void ind.offsetWidth; ind.style.transition = ""; }
+  if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2, behavior: now === true || melloReducedMotion() ? "auto" : "smooth" });
+}
+window.addEventListener("scroll", sSpy, { passive: true });
+window.addEventListener("resize", () => sSpy(true));
 window.addEventListener("resize", pinCheck);
 /* Onglets : l'indicateur glisse de l'ancien onglet au nouveau ; la page entre du côté où l'on va */
 let lastTabState = null;
@@ -5057,11 +5126,22 @@ document.addEventListener("change", e => { if (e.target && e.target.id === "jo-f
 /* ---- fiche : taille et curseur ---- */
 let mtT = { taille: "m", av: 0, st: "", hand: false };
 function avFormInit(t){ mtT = { taille: t && t.taille || "m", av: t ? (t.section === "termine" ? 100 : avOf(t)) : 0, st: t ? t.statut : melloDefaultStatut(), hand: false }; }
+/* le pourcentage défile jusqu'à sa nouvelle valeur */
+function avCount(el, a, b){
+  cancelAnimationFrame(el._raf); const from = el._n !== undefined && el.isConnected ? el._n : a, t0 = performance.now(), D = Math.min(420, 90 + Math.abs(b - from) * 6);
+  const put = n => { el._n = n; el.textContent = n + " %"; };
+  if (from === b || melloReducedMotion()) return put(b);
+  const f = t => { const k = Math.min(1, (t - t0) / D); put(Math.round(from + (b - from) * (1 - Math.pow(1 - k, 3)))); if (k < 1) el._raf = requestAnimationFrame(f); }; el._raf = requestAnimationFrame(f);
+}
+["pointerdown", "pointerup", "pointercancel", "focusout"].forEach(n => document.addEventListener(n, e => { const g = document.querySelector(".av-sl"); if (g) g.classList.toggle("grab", n === "pointerdown" && e.target.id === "mt-av" && !e.target.disabled); }));
 function avFormPaint(){
   const i = document.getElementById("mt-av"); if (!i) return;
   document.querySelectorAll("#modal-root .tl-lv button").forEach(b => { const on = b.dataset.n === mtT.taille; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
   const done = document.getElementById("mt-section").value === "termine" || document.getElementById("mt-statut").value === "Terminé", v = done ? 100 : mtT.av;
-  i.disabled = done; i.value = v; i.style.setProperty("--av-fill", "calc(11px + " + v / 100 + " * (100% - 22px))"); document.getElementById("mt-av-v").textContent = v + " %";
+  const sl = i.parentElement, was = sl.dataset.v === undefined ? null : +sl.dataset.v;
+  i.disabled = done; i.value = v; sl.style.setProperty("--v", v / 100); sl.classList.toggle("full", v === 100); sl.dataset.v = v;
+  if (v === 100 && was !== null && was < 100) { sl.classList.remove("shine"); void sl.offsetWidth; sl.classList.add("shine"); }
+  avCount(document.getElementById("mt-av-v"), was === null ? v : was, v);
 }
 document.addEventListener("input", e => {
   if (!e.target || e.target.id !== "mt-av") return;
@@ -5185,7 +5265,7 @@ function openMelloForm(id, section, date, evId){
     '<input type="text" id="mt-titre" class="fi-title" value="' + mEsc(t ? t.titre : "") + '" placeholder="' + (t ? 'Titre de la tâche' : 'Que faut-il faire ?') + '" aria-label="Titre" autocomplete="off">' +
     '<div class="fi-h">Suivi</div><div class="fi-g">' +
       '<div class="fi-r"><label for="mt-statut">Statut</label><select id="mt-statut">' + melloStatuts().map((x, n) => '<option' + (t && t.statut === x || (!t && n === 0) ? ' selected' : '') + '>' + mEsc(x) + '</option>').join("") + '</select></div>' +
-      '<div class="fi-r"><label for="mt-av">Avancement</label><div class="fi-av"><input type="range" class="av-in" id="mt-av" min="0" max="100" step="5" data-glass-skip><b id="mt-av-v"></b></div></div>' +
+      '<div class="fi-r wide"><label for="mt-av">Avancement</label><div class="fi-av"><div class="av-sl" data-glass-skip>' + melloConfig().statuts.map(x => avStatut(x.nom)).filter((p, i, a) => p > 0 && p < 100 && a.indexOf(p) === i).map(p => '<i style="--t:' + p / 100 + '"></i>').join("") + '<div class="av-f"></div><svg class="av-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><input type="range" class="av-in" id="mt-av" min="0" max="100" step="5"></div><b id="mt-av-v"></b></div></div>' +
       '<div class="fi-r"><label for="mt-section">Importance</label><select id="mt-section">' + MELLO_SECTIONS.map(x => '<option value="' + x.key + '"' + (x.key === sec ? ' selected' : '') + '>' + x.title + '</option>').join("") + '</select></div>' +
       '<div class="fi-r wide"><label id="tl-lbl">Effort</label><div class="rp-lv tl-lv" role="radiogroup" aria-labelledby="tl-lbl">' + Object.keys(AV_SIZES).map(k => '<button type="button" role="radio" data-action="av-size" data-n="' + k + '" title="' + avPts(AV_SIZES[k][1]) + ' dans les statistiques">' + AV_SIZES[k][0] + '<small>' + AV_SIZES[k][2] + '</small></button>').join("") + '</div></div>' +
     '</div>' +
@@ -5936,7 +6016,8 @@ function eqSave(){
 }
 function eqAction(action, el){
   const id = el.dataset.id;
-  if (action === "eq-day") eqDayModal(el.dataset.date);
+  if (action === "mello-more") melloMore(el);
+  else if (action === "eq-day") eqDayModal(el.dataset.date);
   else if (action === "eq-sel") { eqSel = el.dataset.k; el.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === el)); }
   else if (action === "eq-save") eqSave();
   else if (action === "eq-mode") { eqMode = el.dataset.m; render(); }
@@ -5964,6 +6045,12 @@ function eqFormHint(){
   const row = e.closest(".fi-r"), old = row.querySelector(".eq-hint"); if (old) old.remove();
   const c = s.value === eqStatut() && eqStatut() ? eqClash(e.value) : null;
   if (c) row.insertAdjacentHTML("beforeend", '<p class="eq-hint full">' + eqName(true) + ' est absente ce jour-là (' + c.l.toLowerCase() + ').' + (c.d ? ' Dernier jour de présence avant : ' + eqLong(c.d) + '.' : '') + '</p>');
+}
+/* ---- Résumé de Boulot : présence et semaine ---- */
+function eqResumeHTML(today){
+  const n = eqNow(); if (!n) return "";
+  const C = eqCfg(), dow = ntIsoToDate(today).getDay(); let m = ntAdd(today, -((dow + 6) % 7)); if (dow === 0 || dow === 6) m = ntAdd(m, 7);
+  return '<button class="b-eq k-' + n.k + '" data-action="finance-tab" data-tab="equipe" title="Ouvrir Équipe"><span class="eq-av">' + eqInitial() + '</span><span class="x1">' + n.t + '<small>' + n.sub + '</small></span><span class="b-eqd">' + [0, 1, 2, 3, 4].map(i => { const x = ntAdd(m, i), s = eqDay(x, C); return '<span class="k-' + s.k + (x < today ? ' past' : '') + (x === today ? ' today' : '') + '" title="' + mEsc(eqLong(x) + " : " + s.l) + '">' + ntIsoToDate(x).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" }).replace(".", "") + '</span>'; }).join("") + '</span></button>';
 }
 /* ---- écran du jour ---- */
 function eqTodayHTML(){
@@ -6082,17 +6169,30 @@ function renderMelloCalendar(d, cfg){
     '<div class="cal-grid">' + ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"].map(x => '<div class="cal-dow">' + x + '</div>').join("") + cells + '</div>' + dayPanel +
     (undated ? '<div class="cal-foot">' + undated + ' tâche' + (undated > 1 ? 's' : '') + ' sans date n\'apparai' + (undated > 1 ? 'ssent' : 't') + ' pas ici. <a data-action="mello-mode" data-mode="liste" style="color:var(--brass);cursor:pointer">Voir la liste</a></div>' : '');
 }
+/* Terminées : 20 lignes, puis « Voir plus » */
+const MELLO_DONE_MAX = 20; let melloDoneAll = false;
+function melloMoreLabel(n){ return '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' + (melloDoneAll ? 'Voir moins' : 'Voir plus (' + n + (n > 1 ? ' anciennes' : ' ancienne') + ')'); }
+function melloMore(btn){
+  const sec = btn.closest(".mello-sec"), rows = Array.from(sec.querySelectorAll("tr.older")); melloDoneAll = !melloDoneAll;
+  sec.classList.toggle("fold", !melloDoneAll); btn.innerHTML = melloMoreLabel(+btn.dataset.n);
+  if (!melloDoneAll) { btn.scrollIntoView({ block: "center" }); return; }
+  if (melloReducedMotion()) return;
+  rows.slice(0, 24).forEach((r, i) => { if (r.animate) r.animate([{ opacity: 0, transform: "translateY(-10px)" }, { opacity: 1, transform: "none" }], { duration: 340, delay: i * 22, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }); });
+}
 function renderMello(){
   const d = getMello();
   const cfg = melloConfig(d);
   const collapsed = melloCollapsed();
   const chev = '<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
   const sections = melloMode === "cal" ? renderMelloCalendar(d, cfg) : MELLO_SECTIONS.map(sec => {
-    const tasks = d.tasks.filter(t => t.section === sec.key && melloMatch(t));
-    return '<section class="mello-sec' + (collapsed[sec.key] ? ' collapsed' : '') + '" data-section="' + sec.key + '">' +
+    const tasks = d.tasks.filter(t => t.section === sec.key && melloMatch(t)), fin = sec.key === "termine";
+    if (fin) tasks.sort((a, b) => (b.termineLe || "") < (a.termineLe || "") ? -1 : (b.termineLe || "") > (a.termineLe || "") ? 1 : 0);   // les plus récentes d'abord
+    const more = fin ? tasks.length - MELLO_DONE_MAX : 0;
+    return '<section class="mello-sec' + (collapsed[sec.key] ? ' collapsed' : '') + (more > 0 && !melloDoneAll ? ' fold' : '') + '" data-section="' + sec.key + '">' +
       '<div class="mello-sec-head"><h2 data-action="mello-toggle-section" data-section="' + sec.key + '">' + chev + sec.icon + sec.title + ' <span class="count">' + tasks.length + '</span></h2></div>' +
       '<div class="mello-body"><div class="mello-table-wrap"><table class="mello-table' + (cfg.compact ? ' compact' : '') + '"><thead><tr><th></th><th>Titre</th><th>Statut</th>' + (cfg.cols.commentaire ? '<th class="h-cmt">Commentaire</th>' : '') + (cfg.cols.echeance ? '<th class="h-date">Échéance</th>' : '') + (cfg.cols.projet ? '<th>Projet</th>' : '') + (sec.key === "termine" ? '<th>Terminée le</th>' : '') + '<th></th></tr></thead><tbody>' +
-      tasks.map(t => renderMelloRow(t, cfg)).join("") + '</tbody></table>' +
+      tasks.map((t, n) => fin && n >= MELLO_DONE_MAX ? renderMelloRow(t, cfg).replace(/<tr class="/, '<tr class="older ').replace(/<tr (?!class=)/, '<tr class="older" ') : renderMelloRow(t, cfg)).join("") + '</tbody></table>' +
+      (more > 0 ? '<button class="mello-more" data-action="mello-more" data-n="' + more + '">' + melloMoreLabel(more) + '</button>' : '') +
       '<button class="mello-add-row" data-action="mello-add" data-section="' + sec.key + '">+ Nouvelle tâche</button></div></div></section>';
   }).join("");
   const modes = '<div class="mello-modes"><button class="' + (melloMode === "liste" ? 'on' : '') + '" data-action="mello-mode" data-mode="liste"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Liste</button><button class="' + (melloMode === "cal" ? 'on' : '') + '" data-action="mello-mode" data-mode="cal"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendrier</button></div>';
@@ -6108,6 +6208,8 @@ function renderMello(){
 function applyMelloQuery(){
   const q = melloQuery.trim().toLowerCase();
   document.querySelectorAll(".mello-table tbody tr, .cal-chip[data-search], .cal-item[data-search]").forEach(tr => { tr.style.display = !q || tr.dataset.search.indexOf(q) !== -1 ? "" : "none"; });
+  /* une recherche parcourt aussi les anciennes */
+  const b = document.querySelector(".mello-more"); if (b) { b.hidden = !!q; b.closest(".mello-sec").classList.toggle("fold", !q && !melloDoneAll); }
 }
 function initMelloSearch(){
   const inp = document.getElementById("mello-search");
@@ -6119,7 +6221,7 @@ function initMelloSearch(){
 
 /* ---- Glisser-déposer des tâches : directement dans le tableau, par la poignée ---- */
 let melloDrag = null;
-function melloVisibleRows(tbody, except){ return Array.from(tbody.children).filter(r => r !== except && r.style.display !== "none"); }
+function melloVisibleRows(tbody, except){ return Array.from(tbody.children).filter(r => r !== except && r.style.display !== "none" && r.offsetHeight > 0); }
 function melloFlip(rows, move){
   if (melloReducedMotion()) { move(); return; }
   const before = rows.map(r => [r, r.getBoundingClientRect().top]);
@@ -6952,7 +7054,7 @@ function renderBoulotResume(){
   const kpi = (n, lbl, cls, act) => '<button class="b-kpi' + (cls ? ' ' + cls : '') + '"' + (act ? ' data-action="' + act + '"' : '') + '><span class="n">' + n + '</span><span class="l">' + lbl + '</span></button>';
   let html = '<div class="row-between"><h1 class="page-title" style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px">Résumé<button class="btn-ghost btn-sm settings-shortcut" data-action="go-reglages" title="Réglages"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></h1>' +
     '<div class="header-actions"><button class="btn btn-primary btn-sm primary" data-action="mello-add" data-section="urgent">+ Nouvelle tâche</button></div></div>';
-  html += '<div class="b-kpis">' +
+  html += eqResumeHTML(today) + '<div class="b-kpis">' +
     kpi(open.length, "tâche" + (open.length > 1 ? "s" : "") + " en cours", "", "b-go-missions") +
     kpi(urgent.length, "principale" + (urgent.length > 1 ? "s" : ""), urgent.length ? "warn" : "", "b-go-missions") +
     kpi(late.length, "en retard", late.length ? "bad" : "", "b-go-missions") +
@@ -7512,12 +7614,11 @@ function renderReglages(){
   return '<div class="s-page">' +
     '<div class="s-hero"><div class="s-avatar">' + mEsc(initial) + '</div><div class="s-hero-t"><div class="s-hero-n">' + escapeAttr(auth.prenom || "Cockpit") + '</div><div class="s-hero-d">Cockpit <span style="font-family:var(--mono)">v' + APP_VERSION + '</span>' + (si ? ' · ' + syncIndHTML("sync-state") : ' · synchro non configurée') + '</div></div>' +
       '<button class="btn btn-sm" data-action="lock-now" title="Verrouiller maintenant" aria-label="Verrouiller maintenant">' + '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px;margin-right:5px"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Verrouiller</button></div>' +
-    '<div class="s-pin"><nav class="s-nav">' + nav.map(n => '<button data-action="s-jump" data-id="' + n[0] + '">' + n[1] + '</button>').join("") + '</nav></div>' +
+    '<div class="s-pin"><nav class="s-nav"><span class="s-ind" aria-hidden="true"></span>' + nav.map(n => '<button data-action="s-jump" data-id="' + n[0] + '">' + n[1] + '</button>').join("") + '</nav></div>' +
 
     sGroup("general", "Général",
       sRow("theme", "#5E5CE6", "Thème", "Clair, sombre ou selon le système.", '<div class="segmented">' + themeSegments + '</div>', "wide") +
       sRow("accent", "#FF9F0A", "Couleur d'accent", "Boutons, menu et éléments actifs, sur cet appareil.", '<div class="accent-swatches">' + ACCENT_CHOICES.map(c => '<button class="accent-sw' + (getAccent() === c ? ' on' : '') + '" data-action="set-accent" data-color="' + c + '" title="' + (c ? c : 'Bleu (par défaut)') + '" style="background:' + (c || '#007AFF') + '"></button>').join("") + '</div>', "wide") +
-      sRow("glass", "#30B0C7", "Verre liquide", "Menu, onglets et fenêtres translucides, comme sur iOS 26.", '<label class="sw"><input type="checkbox" id="glass-toggle" aria-label="Verre liquide"' + (glassPref() ? ' checked' : '') + '><span class="sw-track"></span></label>') +
       sRow("sun", "#FF375F", "Écran « Aujourd'hui » à l'ouverture", "À la connexion, au plus toutes les 10 heures. Après deux jours d'absence, il résume ce qui a bougé. Se rouvre d'un clic sur le logo.", '<label class="sw"><input type="checkbox" id="today-toggle" aria-label="Écran Aujourd\'hui à l\'ouverture"' + (todayPref() ? ' checked' : '') + '><span class="sw-track"></span></label>') +
       sRow("folder", "#8E8E93", "Onglet Projet", hideEmploi ? "Masqué du menu, tes données restent intactes." : "Visible dans le menu, après Auto-entreprise.", '<button class="btn btn-sm" data-action="toggle-hide-emploi">' + (hideEmploi ? "Afficher" : "Masquer") + '</button>')
     ) +
@@ -7941,7 +8042,7 @@ document.body.addEventListener("click", (e) => {
   else if (action === "alert-dismiss") { const dd = loadJSON(ALERTS_DISMISS_KEY, {}) || {}; dd[el.dataset.id] = Date.now(); localStorage.setItem(ALERTS_DISMISS_KEY, JSON.stringify(dd)); const card = el.closest(".alert"); if (card) { card.classList.add("out"); setTimeout(render, 220); } else render(); }
   else if (action === "lock-now") lockApp();
   else if (action === "ntu-open") { const u = el.closest(".nt-up"); if (u) u.classList.add("open"); }
-  else if (action === "s-jump") { const t = document.getElementById("sg-" + el.dataset.id); if (t) t.scrollIntoView({ behavior: melloReducedMotion() ? "auto" : "smooth", block: "start" }); }
+  else if (action === "s-jump") { sSpyLock = Date.now() + 900; sMark(el.parentElement, el); const t = document.getElementById("sg-" + el.dataset.id); if (t) t.scrollIntoView({ behavior: melloReducedMotion() ? "auto" : "smooth", block: "start" }); }
   else if (action === "note-new") noteNew();
   else if (action === "note-open") noteOpen(id);
   else if (action === "note-back") { if (notesBin) notesBinSel = null; else notesSel = null; notesPaint(); }
@@ -8047,8 +8148,6 @@ document.body.addEventListener("change", (e) => {
   } else if (e.target.id === "today-toggle") {
     localStorage.setItem(TODAY_PREF_KEY, e.target.checked ? "1" : "0");
     toast(e.target.checked ? "L'écran « Aujourd'hui » s'affichera à l'ouverture." : "L'écran « Aujourd'hui » ne s'affichera plus à l'ouverture.", "success");
-  } else if (e.target.id === "glass-toggle") {
-    setGlassEnabled(e.target.checked);
   }
 });
 function attachViewHandlers(){
@@ -8086,21 +8185,15 @@ window.GlassKitLoader = (function () {
   return { sync: sync, state: function () { return state; } };
 })();
 
-const GLASS_KEY = "finance_glass";                       // préférence propre à l'appareil (non synchronisée)
-function glassPref(){ return localStorage.getItem(GLASS_KEY) !== "0"; }
+/* toujours actif (l'option a disparu en 7.1) ; seul le réglage système « Réduire la transparence » le coupe */
+localStorage.removeItem("finance_glass");
 function glassAllowed(){
-  if (!glassPref()) return false;
   try { if (window.matchMedia && window.matchMedia("(prefers-reduced-transparency: reduce)").matches) return false; } catch (e) {}
   return true;
 }
 /* forme « capsule » posée avant l'arrivée du kit : les boutons ne changent plus de contour au chargement */
 function glassShape(){ document.documentElement.classList.toggle("glass-on", glassAllowed()); }
 glassShape();
-function setGlassEnabled(on){
-  localStorage.setItem(GLASS_KEY, on ? "1" : "0");
-  glassShape();
-  GlassKitLoader.sync();
-}
 /* la bibliothèque ne lit que [data-theme=dark|light] : en mode « Automatique » on recopie le thème du système
    (uniquement quand le kit est actif, sinon l'attribut reste absent comme avant) */
 function mirrorGlassTheme(){
