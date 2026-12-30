@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v7.3.0
+  COCKPIT — v7.4.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -2111,6 +2111,43 @@
   .ph-z{display:flex;align-items:center;gap:12px;max-width:280px;margin:0 auto 4px;color:var(--muted)} .ph-z input{flex:1;min-width:0} .ph-m p{font-size:13px;color:var(--muted);margin:10px 0 0;text-align:center} .ph-m [hidden]{display:none !important}
   .ph-l{border:none;background:none;padding:0;font:inherit;font-weight:500;color:var(--brass);cursor:pointer} html #ph-ok:disabled{opacity:.4;cursor:default}
   .ph-e{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:232px;height:232px;margin:4px auto 16px;border-radius:50%;border:1.5px dashed var(--border);background:var(--c-bg);color:var(--ink-soft);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+  /* ===== 7.4 : Résumé visuel ===== */
+  .br{display:flex;flex-direction:column;gap:14px;margin-bottom:14px;--o:0ms}
+  .br-eqs{display:flex;flex-wrap:wrap;gap:4px 22px;margin:-6px 0 2px} .br-eq{display:flex;align-items:baseline;gap:9px;border:none;background:none;padding:4px 0;font:inherit;font-size:14px;color:var(--ink);text-align:left;cursor:pointer;line-height:1.4} .br-eq::before{content:"";flex-shrink:0;width:9px;height:9px;border-radius:50%;background:var(--ec)} .br-eq b.w{font-weight:600} .br-eq span{color:var(--ink-soft)} .br-eq span b{font-weight:500}
+  @media (hover:hover){ .br-eq:hover b.w{color:var(--brass)} }
+  .br-top{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px}
+  .br-c{border:.5px solid var(--border);border-radius:20px;background:var(--card);padding:20px 22px;min-width:0;box-sizing:border-box}
+  .br-wk{display:flex;align-items:center;gap:26px} .br-ring{position:relative;width:156px;height:156px;flex-shrink:0} .br-ring svg{width:100%;height:100%;display:block;transform:rotate(-90deg)} .br-ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;color:var(--ink-soft)} .br-ring .c b{font-size:42px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:3px}
+  .br-ring circle{fill:none;stroke-width:15}
+  .br-wt{flex:1;min-width:0} .br-wt h2{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.015em;margin:0 0 2px;color:var(--ink)} .br-wt p{margin:0 0 12px;font-size:13.5px;color:var(--ink-soft)}
+  .br-lg{display:grid;gap:1px} .br-lg button{display:flex;align-items:center;gap:10px;border:none;background:none;padding:4px 0;font:inherit;font-size:14px;color:var(--ink);text-align:left;cursor:pointer} .br-lg i{width:10px;height:10px;border-radius:50%;background:var(--k);flex-shrink:0} .br-lg b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums} .br-lg button.z{color:var(--muted)} .br-lg button.z i{opacity:.35} .br-lg button.z b{font-weight:400}
+  .br-of{display:flex;flex-direction:column;background:color-mix(in srgb,var(--oc) 13%,var(--card));border-color:color-mix(in srgb,var(--oc) 22%,transparent)}
+  .br-of .hd{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;cursor:pointer} .br-of h2{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.015em;margin:1px 0 0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden} .br-of .k{font-size:13.5px;color:var(--ink-soft)}
+  .br-of .cd{text-align:right;flex-shrink:0;font-size:12.5px;line-height:1.2;color:var(--ink-soft)} .br-of .cd b{display:block;font-size:42px;line-height:1;font-weight:700;letter-spacing:-.03em;color:color-mix(in srgb,var(--oc) 72%,var(--ink));font-variant-numeric:tabular-nums} .br-of .cd.last b{font-size:20px;letter-spacing:-.01em;line-height:1.25}
+  .br-cells{display:flex;gap:3px;margin:16px 0 7px} .br-cells i{flex:1;min-width:2px;height:20px;border-radius:5px;background:color-mix(in srgb,var(--oc) 24%,transparent)} .br-cells i.on{background:var(--oc)} .br-cells i.now{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--oc)}
+  .br-of .dt{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft)} .br-of .al{margin-top:14px} .br-nx{margin-top:auto;padding-top:16px;font-size:13.5px;color:var(--ink-soft)} .br-nx b{color:var(--ink);font-weight:600} .br-nx div + div{margin-top:3px}
+  .br-of .em{margin:auto 0;color:var(--ink-soft);font-size:14px;line-height:1.5}
+  .br-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;font-weight:600;margin-bottom:12px}
+  .br-fr{position:relative;display:grid;grid-template-columns:92px repeat(var(--n),minmax(0,1fr));row-gap:7px;align-items:center}
+  .br-day{grid-row:1/-1;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:1px;border:none;border-radius:12px;background:none;padding:7px 0 0;font:inherit;font-size:11.5px;color:var(--muted);cursor:pointer;transition:background-color .2s ease} .br-day b{font-size:16px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%}
+  .br-day.we{background:color-mix(in srgb,var(--ink) 2.5%,transparent)} .br-day.past b{color:var(--muted);font-weight:500} .br-day.today b{background:var(--brass);color:#fff} .br-day.on{background:color-mix(in srgb,var(--brass) 11%,transparent)} @media (hover:hover){ .br-day:not(.on):hover{background:color-mix(in srgb,var(--ink) 5%,transparent)} }
+  .br-hd{height:54px;grid-column:1;grid-row:1} .br-ln{grid-column:1;font-size:13px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:10px}
+  .br-fr > .it{position:relative;z-index:1;pointer-events:none;min-width:0}
+  .br-bar{height:24px;line-height:24px;margin:0 3px;padding:0 9px;border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--oc) 26%,var(--card));color:color-mix(in srgb,var(--oc) 45%,var(--ink))} .br-bar.l{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0} .br-bar.r{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+  .br-ds{display:flex;align-items:center;justify-content:center;gap:3px;height:22px;font-size:11px;color:var(--ink-soft)} .br-ds svg{width:19px;height:19px;color:var(--oc);display:block;flex-shrink:0;margin:0 -1px} .br-ds i{width:9px;height:9px;border-radius:50%;border:2px solid var(--k);box-sizing:content-box;width:6px;height:6px;flex-shrink:0} .br-ds i.f{background:var(--k)}
+  .br-pr{height:7px;margin:7px 4px;border-radius:4px;background:var(--ec)} .br-pr.k-ent{background:color-mix(in srgb,var(--ec) 45%,transparent)}
+  .br-pn{margin-top:14px;padding-top:14px;border-top:.5px solid var(--border)} .br-pn h3{font-size:14px;font-weight:600;margin:0 0 4px} .br-pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px} .br-pl > *{display:flex;align-items:flex-start;gap:10px;border:none;background:none;font:inherit;font-size:14px;line-height:1.4;color:var(--ink);text-align:left;padding:5px 0;min-width:0} .br-pl button{cursor:pointer} .br-pl .d{width:9px;height:9px;border-radius:50%;background:var(--oc,var(--ec));flex-shrink:0;margin-top:5.5px} .br-pl .o{background:none;box-shadow:inset 0 0 0 2px var(--k)} .br-pl .o.f{background:var(--k)} .br-pl .no{color:var(--muted)} @media (hover:hover){ .br-pl button:hover{color:var(--brass)} }
+  .br-ts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} .br-ts .b-line{padding:9px 0;font-size:14px;gap:11px} .br-ts .b-empty{font-size:14px;color:var(--ink-soft)}
+  .br-g{width:46px;height:6px;border-radius:3px;flex-shrink:0;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,transparent)} .br-g i{display:block;height:100%;border-radius:3px;background:var(--k)} .br-ts .b-when{min-width:66px;text-align:right}
+  .br-in .br-ring .s{animation:brRing .8s cubic-bezier(.3,.7,.2,1) backwards;animation-delay:calc(var(--d) + var(--o))} .br-in .br-cells i.on{animation:brPop .35s cubic-bezier(.3,1.3,.5,1) backwards;animation-delay:calc(var(--d) + var(--o))} .br-in .br-bar,.br-in .br-pr{animation:brGrow .6s cubic-bezier(.25,.8,.3,1) backwards;animation-delay:calc(180ms + var(--o));transform-origin:0 50%} .br-in .br-ds{animation:brPop .4s cubic-bezier(.3,1.3,.5,1) backwards;animation-delay:calc(var(--d) + var(--o))}
+  @keyframes brRing{from{stroke-dasharray:0 400;opacity:0}} @keyframes brPop{from{opacity:0;transform:scale(.4)}} @keyframes brGrow{from{opacity:0;transform:scaleX(.3)}}
+  @media (prefers-reduced-motion:reduce){ .br-in *{animation:none !important} }
+  @media (max-width:1000px){ .br-wk{gap:20px} .br-ring{width:136px;height:136px} .br-ring .c b{font-size:36px} }
+  @media (max-width:760px){
+    .br-top,.br-ts,.br-pl{grid-template-columns:minmax(0,1fr)} .br-c{padding:17px 16px;border-radius:18px} .br-fz{order:3} .br-ts{order:2}
+    .br-g{width:30px} .br-ts .b-when{min-width:58px} .br-wk{gap:18px} .br-ring{width:118px;height:118px} .br-ring .c{font-size:11.5px} .br-ring .c b{font-size:32px} .br-wt h2,.br-of h2{font-size:18px} .br-wt p{margin-bottom:7px}
+    .br-fr{grid-template-columns:repeat(var(--n),minmax(0,1fr))} .br-fr > .it,.br-day{--sh:1} .br-ln{grid-column:1/-1;font-size:12px;margin:3px 0 -5px;position:relative;z-index:1;pointer-events:none} .br-pl > *{padding:7px 0}
+  }
 </style>
 <script>
 (function(){
@@ -2186,7 +2223,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "7.3.0";
+const APP_VERSION = "7.4.0";
 
 async function checkForUpdate(manual){
   try{
@@ -2341,7 +2378,9 @@ const CHANGELOG = [
   { version: "7.2.0", date: "2026-12-30", notes: "Équipe : plusieurs alternants, chacun avec son prénom, son accord (femme, homme, neutre), son planning et ses tâches. Missions : quand tu fais avancer une tâche, sa pastille de statut se remplit sous tes yeux juste après la fermeture de la fiche. Jauge d'avancement : l'extrémité est bien ronde.",
     court: ["Tu peux suivre plusieurs alternants dans Équipe.", "Pour chacun : femme, homme ou neutre, et son propre planning.", "Quand une tâche avance, sa pastille se remplit dans la liste."] },
   { version: "7.3.0", date: "2026-12-30", notes: "Valider une tâche : le titre se barre, puis la pastille se remplit de vert et devient « Terminée ». Photo de profil dans les Réglages, à cadrer soi-même. La pastille d'avancement réagit plus vite, sans petit mot. Synchronisation : l'envoi ne dépend plus de la quantité de données.",
-    court: ["Tu peux ajouter ta photo de profil dans les Réglages.", "Valider une tâche barre son titre, puis passe sa pastille au vert.", "« Terminé » devient « Terminée »."] }
+    court: ["Tu peux ajouter ta photo de profil dans les Réglages.", "Valider une tâche barre son titre, puis passe sa pastille au vert.", "« Terminé » devient « Terminée »."] },
+  { version: "7.4.0", date: "2026-12-30", notes: "Résumé de Boulot redessiné : anneau de la semaine, offre en compte à rebours jour par jour, frise qui réunit offres, newsletters, tâches et présence (clique sur un jour pour son détail), tâches à traiter avec leur avancement.",
+    court: ["Le Résumé de Boulot est redessiné, plus visuel.", "Une frise réunit offres, newsletters, tâches et présence : clique sur un jour pour le détail."] }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -6216,6 +6255,7 @@ document.addEventListener("click", e => { const b = e.target.closest && e.target
 function eqAction(action, el){
   const id = el.dataset.id;
   if (action === "mello-more") melloMore(el);
+  else if (action === "br-day") brPick(el.dataset.date);
   else if (action === "eq-day") eqDayModal(el.dataset.date);
   else if (action === "eq-sel") { eqSel = el.dataset.k; el.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === el)); }
   else if (action === "eq-save") eqSave();
@@ -6264,13 +6304,6 @@ function eqHint(e, s){
   const row = e.closest(".fi-r"), old = row.querySelector(".eq-hint"); if (old) old.remove();
   const c = s.value === eqStatut() && eqStatut() ? eqClash(e.value) : null;
   if (c) row.insertAdjacentHTML("beforeend", '<p class="eq-hint full">' + eqName(true) + ' ' + eqIsAway(eqCfg()) + ' ce jour-là (' + c.l.toLowerCase() + ').' + (c.d ? ' Dernier jour de présence avant : ' + eqLong(c.d) + '.' : '') + '</p>');
-}
-/* ---- Résumé de Boulot : présence et semaine ---- */
-function eqResumeHTML(today){ const l = eqEach(() => eqResumeRow(today)).filter(Boolean); return l.length > 1 ? '<div class="b-eqs">' + l.join("") + '</div>' : l.join(""); }
-function eqResumeRow(today){
-  const n = eqNow(); if (!n) return "";
-  const C = eqCfg(), dow = ntIsoToDate(today).getDay(); let m = ntAdd(today, -((dow + 6) % 7)); if (dow === 0 || dow === 6) m = ntAdd(m, 7);
-  return '<button class="b-eq k-' + n.k + '" data-action="finance-tab" data-tab="equipe" data-who="' + C.id + '" title="Ouvrir Équipe"><span class="eq-av">' + eqInitial() + '</span><span class="x1">' + n.t + '<small>' + n.sub + '</small></span><span class="b-eqd">' + [0, 1, 2, 3, 4].map(i => { const x = ntAdd(m, i), s = eqDay(x, C); return '<span class="k-' + s.k + (x < today ? ' past' : '') + (x === today ? ' today' : '') + '" title="' + mEsc(eqLong(x) + " : " + s.l) + '">' + ntIsoToDate(x).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" }).replace(".", "") + '</span>'; }).join("") + '</span></button>';
 }
 /* ---- écran du jour ---- */
 function eqTodayHTML(){ return eqEach(eqTodayRow).join(""); }
@@ -7291,61 +7324,98 @@ function bOffersNow(){
   const next = offers.filter(o => o.s > today).sort((a, b) => a.s < b.s ? -1 : 1)[0] || null;
   return { cur, next };
 }
-function bTaskLine(t){
-  const late = melloIsLate(t);
-  return '<div class="b-line"><button class="mello-check" data-action="b-done" data-id="' + t.id + '" title="Marquer comme terminée"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>' +
-    '<span class="b-t" data-action="mello-edit" data-id="' + t.id + '">' + mEsc(t.titre) + '</span>' +
-    (t.echeance ? '<span class="b-when' + (late ? ' late' : '') + '">' + (late ? 'en retard · ' : '') + ntIsoToDate(t.echeance).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + '</span>' : '') + '</div>';
+/* ============ RÉSUMÉ DE BOULOT ============
+   Anneau de la semaine, offre en compte à rebours, frise (offres, envois, tâches, présence) et tâches à traiter. */
+let brDay = "", brT0 = 0;
+function brLong(iso){ const s = ntIsoToDate(iso).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }); return s.charAt(0).toUpperCase() + s.slice(1); }
+function brShort(iso){ return ntIsoToDate(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }); }
+function brRing(parts, mid){
+  const R = 62, L = 2 * Math.PI * R, tot = parts.reduce((a, p) => a + p.n, 0), on = parts.filter(p => p.n), gap = on.length > 1 ? 19 : 0; let at = 0;
+  return '<div class="br-ring"><svg viewBox="0 0 156 156" aria-hidden="true"><circle cx="78" cy="78" r="' + R + '" style="stroke:color-mix(in srgb,var(--ink) 7%,transparent)"/>' +
+    (() => { const min = 2, free = L - gap * on.length, lens = on.map(p => Math.max(min, free * p.n / tot)), k = free / lens.reduce((a, b) => a + b, 0);
+      return on.map((p, i) => { const l = on.length === 1 ? L : lens[i] * k, h = '<circle class="s" cx="78" cy="78" r="' + R + '" stroke-linecap="round" style="--d:' + i * 110 + 'ms;stroke:' + p.c + ';stroke-dasharray:' + l.toFixed(1) + ' ' + (L + 5).toFixed(1) + ';stroke-dashoffset:' + (-at).toFixed(1) + '"/>'; at += l + gap; return h; }).join(""); })() +
+    '</svg><div class="c">' + mid + '</div></div>';
 }
+function brLine(t, cfg, today){
+  const st = cfg.statuts.find(x => x.nom === t.statut) || {}, c = melloSafeColor(st.couleur) || "var(--muted)", av = avOf(t, cfg), late = t.echeance && t.echeance < today;
+  return '<div class="b-line"><button class="mello-check" data-action="b-done" data-id="' + t.id + '" title="Marquer comme terminée" aria-label="Marquer comme terminée"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>' +
+    '<span class="b-t" data-action="mello-edit" data-id="' + t.id + '">' + mEsc(t.titre) + '</span><span class="br-g" style="--k:' + c + '" title="' + mEsc(stLab(t.statut)) + ' · ' + av + ' %"><i style="width:' + av + '%"></i></span>' +
+    '<span class="b-when' + (late ? ' late' : '') + '">' + (!t.echeance ? 'sans date' : late ? 'retard ' + bDaysBetween(t.echeance, today) + ' j' : ntRel(t.echeance, today).replace(/^le /, "")) + '</span></div>';
+}
+function brOffer(today){
+  if (!notionCfg()) return '<div class="br-c br-of" style="--oc:#FF9F0A"><div class="em">Connecte ton calendrier Notion pour voir l\'offre en cours et les prochains envois.<br><button class="btn btn-sm btn-primary primary" style="margin-top:12px" data-action="notion-connect">Connecter Notion</button></div></div>';
+  setTimeout(() => notionRefresh(false), 0);
+  const o = bOffersNow(), x = o.cur[0], nx = o.next, open = ev => ' data-ntid="' + mEsc(ev.id) + '" data-action="notion-open" data-url="' + mEsc(ev.url || "") + '"';
+  if (!x && !nx) return '<div class="br-c br-of" style="--oc:#8E8E93"><div class="em">Aucune offre en cours ni programmée dans ton calendrier.</div></div>';
+  if (!x) { const n = bDaysBetween(today, nx.s); return '<div class="br-c br-of" style="--oc:' + ntColor(nx.ev) + '"><div class="hd"' + open(nx.ev) + '><div><div class="k">Prochaine offre</div><h2>' + mEsc(ntTitle(nx.ev)) + '</h2></div><div class="cd"><b>' + n + '</b>jour' + (n > 1 ? 's' : '') + ' avant</div></div><div class="br-nx"><div>Du ' + brShort(nx.s) + ' au ' + brShort(nx.e) + '. Rien en cours d\'ici là.</div></div></div>'; }
+  const tot = bDaysBetween(x.s, x.e) + 1, gone = bDaysBetween(x.s, today), left = tot - gone - 1;
+  return '<div class="br-c br-of b-offer-now" style="--oc:' + ntColor(x.ev) + '"><div class="hd"' + open(x.ev) + '><div><div class="k">Offre en cours</div><h2>' + mEsc(ntTitle(x.ev)) + '</h2></div><div class="cd' + (left ? '' : ' last') + '">' + (left ? '<b>' + left + '</b>jour' + (left > 1 ? 's restants' : ' restant') : '<b>Dernier jour</b>') + '</div></div>' +
+    '<div class="br-cells" role="img" aria-label="Jour ' + (gone + 1) + ' sur ' + tot + '">' + (tot <= 42 ? Array.from({ length: tot }, (_, i) => '<i class="' + (i <= gone ? 'on' : '') + (i === gone && tot > 1 ? ' now' : '') + '" style="--d:' + Math.min(600, i * 28) + 'ms"></i>').join("") : '<i class="on" style="--d:0ms;flex:' + (gone + 1) + '"></i><i style="flex:' + left + '"></i>') + '</div>' +
+    '<div class="dt"><span>' + brShort(x.s) + '</span><span>' + brShort(x.e) + '</span></div><div class="br-nx">' +
+    (o.cur.length > 1 ? '<div>En parallèle : ' + o.cur.slice(1, 3).map(y => '<b>' + mEsc(ntTitle(y.ev)) + '</b>, jusqu\'au ' + brShort(y.e)).join(" ; ") + (o.cur.length > 3 ? ' et ' + (o.cur.length - 3) + ' de plus' : '') + '</div>' : '') +
+    (nx ? '<div>Ensuite : <b>' + mEsc(ntTitle(nx.ev)) + '</b>, ' + ntRel(nx.s, today) + '</div>' : '') + '</div></div>';
+}
+function brFrise(d, today){
+  const phone = innerWidth <= 760, N = phone ? 7 : 14, c0 = phone ? 1 : 2, from = phone ? today : ntAdd(today, -((ntIsoToDate(today).getDay() + 6) % 7)), days = Array.from({ length: N }, (_, i) => ntAdd(from, i)), to = days[N - 1];
+  if (days.indexOf(brDay) === -1) brDay = today;
+  const mx = !phone && innerWidth < 1240 ? 2 : 3;   // ronds par jour, selon la largeur des colonnes
+  const cats = ntCatCfg(), evs = (notionCfg() && !isDemoActive() ? (notionCache() || {}).events || [] : []).map(ev => Object.assign({ ev, k: ntCatOf(ev, cats).key }, ntSpan(ev))).filter(x => x.k !== "autre" && x.e >= from && x.s <= to).sort((a, b) => a.s < b.s ? -1 : a.s > b.s ? 1 : a.e > b.e ? -1 : 1);
+  const at = iso => c0 + bDaysBetween(from, iso), dly = i => '--d:' + (260 + i * 22) + 'ms'; let row = 2, h = "";
+  const label = (t, span) => { h += '<div class="br-ln" style="grid-row:' + row + (span > 1 && !phone ? '/span ' + span + ';align-self:start;line-height:24px' : '') + '">' + t + '</div>'; if (phone) row++; };
+  // offres et décomptes : des barres, empilées quand elles se chevauchent
+  const bars = evs.filter(x => x.k !== "newsletter"), lanes = [];
+  bars.forEach(x => { let l = lanes.findIndex(e => e < x.s); if (l === -1) { l = lanes.length; lanes.push(""); } lanes[l] = x.e; x.l = l; });
+  if (lanes.length) { const L = Math.min(4, lanes.length); label("Offres", L); bars.filter(x => x.l < L).forEach(x => { const s = x.s < from ? from : x.s, e = x.e > to ? to : x.e; h += '<div class="it br-bar' + (x.s < from ? ' l' : '') + (x.e > to ? ' r' : '') + '" style="--oc:' + ntColor(x.ev) + ';grid-row:' + (row + x.l) + ';grid-column:' + at(s) + '/' + (at(e) + 1) + '">' + mEsc(ntTitle(x.ev)) + '</div>'; }); row += L; }
+  const nl = evs.filter(x => x.k === "newsletter");
+  if (nl.length) { label("Newsletters"); days.forEach((x, i) => { const l = nl.filter(y => y.s === x); if (l.length) h += '<div class="it br-ds" style="' + dly(i) + ';grid-row:' + row + ';grid-column:' + at(x) + '">' + l.slice(0, l.length > 2 || mx < 3 && l.length > 1 ? mx - 1 : 2).map(y => '<svg viewBox="0 0 24 24" style="--oc:' + ntColor(y.ev) + '"><rect x="2.5" y="5" width="19" height="14" rx="3.5" fill="currentColor"/><path d="M6 9l6 4.5L18 9" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>').join("") + (l.length > 2 || mx < 3 && l.length > 1 ? '+' + (l.length - mx + 1) : '') + '</div>'; }); row++; }
+  const T = days.map(x => brTasksOn(d, x));
+  if (T.some(l => l.length)) { label("Tâches"); T.forEach((l, i) => { if (l.length) h += '<div class="it br-ds" style="' + dly(i) + ';grid-row:' + row + ';grid-column:' + (c0 + i) + '">' + l.slice(0, l.length > mx ? mx - 1 : mx).map(t => '<i class="' + (t.section === "termine" ? 'f' : '') + '" style="--k:' + brK(t, today) + '"></i>').join("") + (l.length > mx ? '+' + (l.length - mx + 1) : '') + '</div>'; }); row++; }
+  eqEach(C => { const S = days.map(x => eqDay(x, eqCfg()).k); if (S.every(k => k === "none")) return; label(eqList().length > 1 || C.prenom ? eqName(true) : eqG(C, "Alternante", "Alternant", "Alternant·e"));
+    for (let i = 0; i < N;) { let j = i; while (j + 1 < N && S[j + 1] === S[i]) j++; if (S[i] !== "we" && S[i] !== "none") h += '<div class="it br-pr k-' + S[i] + '" style="grid-row:' + row + ';grid-column:' + (c0 + i) + '/' + (c0 + j + 1) + '"></div>'; i = j + 1; } row++; });
+  const cols = days.map((x, i) => { const D = ntIsoToDate(x), w = D.getDay(), n = T[i].length, v = evs.filter(y => y.s <= x && y.e >= x).length;
+    return '<button class="br-day' + (w === 0 || w === 6 ? ' we' : '') + (x < today ? ' past' : '') + (x === today ? ' today' : '') + (x === brDay ? ' on' : '') + '" data-action="br-day" data-date="' + x + '" aria-pressed="' + (x === brDay) + '" aria-label="' + brLong(x) + (n ? ', ' + n + ' tâche' + (n > 1 ? 's' : '') : '') + (v ? ', ' + v + ' au calendrier' : '') + '" style="grid-column:' + (c0 + i) + ';grid-row:1/' + (row + 1) + '">' + D.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "") + '<b>' + D.getDate() + '</b></button>'; }).join("");
+  return '<div class="br-c br-fz"><div class="br-ch"><span>' + (phone ? 'Les 7 prochains jours' : 'Ces deux semaines') + '</span><button class="b-link" data-action="b-go-offres">Calendrier →</button></div><div class="br-fr" style="--n:' + N + '">' + cols + '<div class="br-hd"></div>' + h + '<div style="grid-row:' + row + ';grid-column:1;height:3px"></div></div><div class="br-pn">' + brPanel(d, today) + '</div></div>';
+}
+function brTasksOn(d, x){ return d.tasks.filter(t => t.section === "termine" ? bTaskDoneDay(t) === x : t.echeance === x); }
+function brK(t, today){ return t.section === "termine" ? "var(--green)" : t.echeance < today ? "var(--brick)" : "var(--brass)"; }
+/* le jour choisi dans la frise */
+function brPanel(d, today){
+  const x = brDay, out = [];
+  ntActions(x, x).forEach(a => out.push('<button data-action="nt-open-day-go" data-date="' + a.day + '"><span class="d" style="--oc:' + a.color + '"></span><span>' + mEsc(a.text) + '</span></button>'));
+  if (notionCfg() && !isDemoActive()) { const cats = ntCatCfg(); ((notionCache() || {}).events || []).forEach(ev => { const s = ntSpan(ev), k = ntCatOf(ev, cats).key; if (k !== "autre" && k !== "newsletter" && s.s < x && s.e > x) out.push('<button data-action="nt-open-day-go" data-date="' + x + '"><span class="d" style="--oc:' + ntColor(ev) + '"></span><span>«\u00a0' + mEsc(ntTitle(ev)) + '\u00a0» en cours, jusqu\'au ' + brShort(s.e).replace(/ /g, "\u00a0") + '</span></button>'); }); }
+  const T = brTasksOn(d, x), nT = T.filter(t => t.section !== "termine").length;
+  if (x === today) { if (nT) out.push('<div><span class="d o" style="--k:var(--brass)"></span><span>' + nT + ' tâche' + (nT > 1 ? 's' : '') + ' à finir, dans «\u00a0À traiter\u00a0»</span></div>'); }
+  else T.forEach(t => out.push('<button data-action="mello-edit" data-id="' + t.id + '"><span class="d o' + (t.section === "termine" ? ' f' : '') + '" style="--k:' + brK(t, today) + '"></span><span>' + mEsc(t.titre) + (t.section === "termine" ? ' <span class="no">terminée</span>' : '') + '</span></button>'));
+  eqEach(C => { const s = eqDay(x, eqCfg()); if (eqAway(s) || s.k === "ferie") out.push('<button data-action="finance-tab" data-tab="equipe" data-who="' + C.id + '" class="k-' + s.k + '"><span class="d"></span><span>' + (s.k === "ferie" ? 'Jour férié' : eqName(true) + ' ' + eqIsAway(eqCfg()) + ' (' + s.l.toLowerCase() + ')') + '</span></button>'); });
+  const u = out.filter((h, i) => h.indexOf("Jour férié") === -1 || out.findIndex(y => y.indexOf("Jour férié") !== -1) === i);
+  return '<h3>' + (x === today ? "Aujourd'hui" : brLong(x)) + '</h3><div class="br-pl">' + (u.length ? u.slice(0, 10).join("") + (u.length > 10 ? '<div class="no">et ' + (u.length - 10) + ' de plus</div>' : '') : '<div class="no">Rien de prévu ' + (x === today ? "aujourd'hui" : "ce jour-là") + '.</div>') + '</div>';
+}
+function brPick(iso){
+  brDay = iso; document.querySelectorAll(".br-day").forEach(b => { const on = b.dataset.date === iso; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  const p = document.querySelector(".br-pn"); if (!p) return; p.innerHTML = brPanel(getMello(), melloDayStr(0));
+  if (!melloReducedMotion()) p.animate([{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "ease-out" });
+}
+let brW = innerWidth <= 760;
+window.addEventListener("resize", () => { const w = innerWidth <= 760; if (w !== brW) { brW = w; if (currentView === "boulot-resume" && document.querySelector("#view .br")) render(); } });
 function renderBoulotResume(){
-  const d = getMello(), today = melloDayStr(0), in7 = ntAdd(today, 7), weekAgo = ntAdd(today, -6);
-  const open = d.tasks.filter(t => t.section !== "termine");
-  const late = open.filter(t => t.echeance && t.echeance < today);
-  const todayT = open.filter(t => t.echeance === today);
-  const week = open.filter(t => t.echeance && t.echeance > today && t.echeance <= in7).sort((a, b) => a.echeance < b.echeance ? -1 : 1);
-  const doneWeek = d.tasks.filter(t => t.section === "termine" && bTaskDoneDay(t) && bTaskDoneDay(t) >= weekAgo);
-  const urgent = open.filter(t => t.section === "urgent");
-  const kpi = (n, lbl, cls, act) => '<button class="b-kpi' + (cls ? ' ' + cls : '') + '"' + (act ? ' data-action="' + act + '"' : '') + '><span class="n">' + n + '</span><span class="l">' + lbl + '</span></button>';
-  let html = '<div class="row-between"><h1 class="page-title" style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px">Résumé<button class="btn-ghost btn-sm settings-shortcut" data-action="go-reglages" title="Réglages"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></h1>' +
-    '<div class="header-actions"><button class="btn btn-primary btn-sm primary" data-action="mello-add" data-section="urgent">+ Nouvelle tâche</button></div></div>';
-  html += eqResumeHTML(today) + '<div class="b-kpis">' +
-    kpi(open.length, "tâche" + (open.length > 1 ? "s" : "") + " en cours", "", "b-go-missions") +
-    kpi(urgent.length, "principale" + (urgent.length > 1 ? "s" : ""), urgent.length ? "warn" : "", "b-go-missions") +
-    kpi(late.length, "en retard", late.length ? "bad" : "", "b-go-missions") +
-    kpi(doneWeek.length, "terminée" + (doneWeek.length > 1 ? "s" : "") + " en 7 jours", doneWeek.length ? "good" : "", "b-go-stats") + '</div>';
-
-  // Colonne gauche : tâches à traiter
-  const focus = late.concat(todayT);
-  let left = '<div class="b-card"><div class="b-h"><span>À traiter</span><button class="b-link" data-action="b-go-missions">Missions →</button></div>' +
-    (focus.length ? focus.map(bTaskLine).join("") : '<div class="b-empty">Rien en retard ni prévu aujourd\'hui. 👌</div>');
-  if (week.length) left += '<div class="b-sub">Cette semaine</div>' + week.slice(0, 6).map(bTaskLine).join("") + (week.length > 6 ? '<div class="b-more">+ ' + (week.length - 6) + ' autres</div>' : '');
-  const noDate = urgent.filter(t => !t.echeance);
-  if (noDate.length) left += '<div class="b-sub">Principales sans date</div>' + noDate.slice(0, 4).map(bTaskLine).join("") + (noDate.length > 4 ? '<div class="b-more">+ ' + (noDate.length - 4) + ' autres</div>' : '');
-  left += '</div>';
-
-  // Colonne droite : offres & newsletters
-  let right = '<div class="b-card"><div class="b-h"><span>Stratégie commerciale</span><button class="b-link" data-action="b-go-offres">Calendrier →</button></div>';
-  if (!notionCfg()) right += '<div class="b-empty">Connecte le calendrier Notion pour voir l\'offre en cours et les prochains envois.<br><button class="btn btn-sm btn-primary primary" style="margin-top:10px" data-action="notion-connect">Connecter Notion</button></div>';
-  else {
-    setTimeout(() => notionRefresh(false), 0);
-    const o = bOffersNow();
-    if (o.cur.length) right += o.cur.slice(0, 2).map(x => {
-      const total = bDaysBetween(x.s, x.e) + 1, done = bDaysBetween(x.s, today) + 1, left2 = bDaysBetween(today, x.e);
-      const oc = ntColor(x.ev);
-      return '<div class="b-offer" style="--oc:' + oc + '" data-ntid="' + mEsc(x.ev.id) + '" data-action="notion-open" data-url="' + mEsc(x.ev.url || "") + '"><div class="b-offer-top"><span class="b-pill">Offre en cours</span><span class="b-offer-t">' + mEsc(ntTitle(x.ev)) + '</span></div>' +
-        '<div class="b-bar"><i style="width:' + Math.round(done / total * 100) + '%"></i></div>' +
-        '<div class="b-offer-meta"><span>Depuis le ' + ntIsoToDate(x.s).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + '</span><span>' + (left2 === 0 ? '<b>se termine aujourd\'hui</b>' : 'fin dans <b>' + left2 + ' j</b> · ' + ntIsoToDate(x.e).toLocaleDateString("fr-FR", { day: "numeric", month: "short" })) + '</span></div></div>';
-    }).join("");
-    else right += '<div class="b-empty" style="padding:6px 0 10px">Aucune offre en cours aujourd\'hui.</div>';
-    if (o.next) right += '<div class="b-next"><span class="ntu-ic" style="color:' + ntCatInfo("offre").couleur + '">▸</span> Prochaine offre : <b>' + mEsc(ntTitle(o.next.ev)) + '</b> ' + ntRel(o.next.s, today) + '</div>';
-    const acts = ntActions(today, ntAdd(today, 3));
-    if (acts.length) right += '<div class="b-sub">À prévoir</div>' + acts.slice(0, 5).map(a => '<div class="b-line b-act" data-action="nt-open-day-go" data-date="' + a.day + '"><span class="ntu-ic" style="color:' + a.color + '">' + ({ prep: "◷", start: "▶", end: "■" })[a.kind] + '</span><span class="b-t">' + mEsc(a.text) + '</span></div>').join("") + (acts.length > 5 ? '<div class="b-more">+ ' + (acts.length - 5) + ' autres rappels</div>' : '');
-    const nls = ((notionCache() || {}).events || []).filter(ev => ntCatOf(ev).key === "newsletter" && ntSpan(ev).s >= today && ntSpan(ev).s <= ntAdd(today, 14)).sort((a, b) => a.start < b.start ? -1 : 1);
-    if (nls.length) right += '<div class="b-sub">Prochaines newsletters</div>' + nls.slice(0, 4).map(ev => '<div class="b-line b-act" data-action="notion-open" data-url="' + mEsc(ev.url || "") + '" data-ntid="' + mEsc(ev.id) + '"><span class="nt-dot" style="background:' + ntColor(ev) + '"></span><span class="b-t">' + mEsc(ntTitle(ev)) + '</span><span class="b-when">' + ntRel(ntSpan(ev).s, today) + '</span></div>').join("");
-  }
-  right += '</div>';
+  const d = getMello(), cfg = melloConfig(d), today = melloDayStr(0), mon = ntAdd(today, -((ntIsoToDate(today).getDay() + 6) % 7)), sun = ntAdd(mon, 6), in7 = ntAdd(today, 7), pl = (n, s) => n + " " + s + (n > 1 ? "s" : "");
+  if (!document.querySelector("#view .br")) { brT0 = Date.now(); brDay = today; }
+  const el = Date.now() - brT0, open = d.tasks.filter(t => t.section !== "termine"), byDate = (a, b) => a.echeance < b.echeance ? -1 : a.echeance > b.echeance ? 1 : 0;
+  const late = open.filter(t => t.echeance && t.echeance < today).sort(byDate), now = open.filter(t => t.echeance === today), soon = open.filter(t => t.echeance > today && t.echeance <= sun), done = d.tasks.filter(t => t.section === "termine" && bTaskDoneDay(t) >= mon && bTaskDoneDay(t) <= today);
+  const prin = open.filter(t => t.section === "urgent"), tot = done.length + late.length + now.length + soon.length, G = "var(--green)", B = "var(--brass)", X = "var(--brick)", S = "color-mix(in srgb,var(--ink) 30%,var(--card))";
+  const titre = late.length ? pl(late.length, "tâche") + " en retard" : now.length ? pl(now.length, "tâche") + " pour aujourd'hui" : tot && done.length === tot ? "Semaine bouclée" : "Tu es à jour";
+  const lg = (n, l, c, a) => '<button class="' + (n ? '' : 'z') + '" data-action="' + a + '"><i style="--k:' + c + '"></i>' + l + '<b>' + n + '</b></button>';
+  const eq = eqEach(C => { const n = eqNow(); return n ? '<button class="br-eq k-' + n.k + '" data-action="finance-tab" data-tab="equipe" data-who="' + C.id + '" title="Ouvrir Équipe"><span style="color:inherit"><b class="w">' + n.t + '.</b> <span>' + n.sub + '</span></span></button>' : ""; }).join("");
+  const next = open.filter(t => t.echeance > today && t.echeance <= in7).sort(byDate).concat(prin.filter(t => !t.echeance)), foc = late.concat(now);
+  const list = (l, n, vide) => l.length ? l.slice(0, n).map(t => brLine(t, cfg, today)).join("") + (l.length > n ? '<button class="b-link" style="padding-top:9px" data-action="b-go-missions">et ' + (l.length - n) + ' de plus</button>' : '') : '<div class="b-empty">' + vide + '</div>';
   ntIndex = {}; ((notionCache() || {}).events || []).forEach(ev => { ntIndex[ev.id] = ev; });
-  return html + '<div class="b-grid">' + left + right + '</div>';
+  return '<div class="row-between"><h1 class="page-title" style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px">Résumé<button class="btn-ghost btn-sm settings-shortcut" data-action="go-reglages" title="Réglages"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></h1>' +
+    '<div class="header-actions"><button class="btn btn-primary btn-sm primary" data-action="mello-add" data-section="urgent">+ Nouvelle tâche</button></div></div>' +
+    '<div class="br' + (el < 1500 ? ' br-in' : '') + '" style="--o:' + -el + 'ms">' + (eq ? '<div class="br-eqs">' + eq + '</div>' : '') +
+    '<div class="br-top"><div class="br-c br-wk">' + brRing([{ n: done.length, c: G }, { n: late.length, c: X }, { n: now.length, c: B }, { n: soon.length, c: S }], tot ? '<b>' + done.length + '</b>sur ' + tot + ' faite' + (tot > 1 ? 's' : '') : '<b>0</b>prévue') +
+      '<div class="br-wt"><h2>' + titre + '</h2><p>' + (open.length ? pl(open.length, "tâche") + ' en cours, dont ' + pl(prin.length, "principale") : "Aucune tâche en cours") + '</p><div class="br-lg">' + lg(done.length, "Terminées cette semaine", G, "b-go-stats") + lg(late.length, "En retard", X, "b-go-missions") + lg(now.length, "Aujourd'hui", B, "b-go-missions") + lg(soon.length, "D'ici dimanche", S, "b-go-missions") + '</div></div></div>' + brOffer(today) + '</div>' +
+    brFrise(d, today) +
+    '<div class="br-ts"><div class="br-c"><div class="br-ch"><span>À traiter</span><button class="b-link" data-action="b-go-missions">Missions →</button></div>' + list(foc, 7, "Rien en retard, rien de daté pour aujourd'hui.") + '</div><div class="br-c"><div class="br-ch"><span>Ensuite</span></div>' + list(next, 7, "Rien de prévu dans les 7 jours.") + '</div></div></div>';
 }
 
 /* ============ BOULOT › STATISTIQUES ============ */
