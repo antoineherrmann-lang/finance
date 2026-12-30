@@ -1,6 +1,6 @@
 <!--
   ============================================
-  COCKPIT — v6.19.1
+  COCKPIT — v7.0.0
   Fichier unique : ce numéro de version doit rester
   identique à la constante APP_VERSION plus bas dans
   le <script>. Mets à jour les deux à chaque nouvelle
@@ -1987,6 +1987,59 @@
     .sidebar .nav-item.has-alert::after{right:13px;top:12px}
     #mobile-nav-blur{height:112px}
   }
+  /* ===== 7.0 : Équipe ===== */
+  .ctab-side + .ctab-side{margin-left:0} .ctab-side{position:relative}
+  .eq-dot{width:8px;height:8px;border-radius:50%;background:var(--ec,var(--muted));flex-shrink:0}
+  .k-ent,.k-sep{--ec:#30B457} .k-cours{--ec:#9B51E0} .k-temps{--ec:#E0327C} .k-certif{--ec:#E5383B} .k-sep{--ec:#FF9500} .k-abs{--ec:#8E8E93} .k-ferie{--ec:#5B6B9E} .k-we,.k-none{--ec:var(--muted)}
+  .eq-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;border:.5px solid var(--border);border-radius:18px;background:color-mix(in srgb,var(--ec) 9%,var(--card));padding:20px 22px;margin:0 0 14px}
+  .eq-who{display:flex;align-items:center;gap:15px;min-width:0} .eq-av{width:54px;height:54px;border-radius:50%;background:var(--ec);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;flex-shrink:0}
+  .eq-st{font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.2} .eq-sub{font-size:13.5px;color:var(--ink-soft);margin-top:4px;line-height:1.45} .eq-sub b{color:var(--ink);font-weight:600}
+  .eq-wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px} .eq-wk + .eq-wk{margin-top:6px}
+  .eq-wd{border:none;font:inherit;cursor:pointer;border-radius:11px;padding:7px 4px 6px;text-align:center;background:color-mix(in srgb,var(--ec) 15%,var(--card));color:var(--ink);min-width:0;transition:transform .2s cubic-bezier(.3,1.4,.5,1)} .eq-wd:active{transform:scale(.95)}
+  .eq-wd b{display:block;font-size:12.5px;font-weight:600} .eq-wd span{display:block;font-size:11.5px;color:color-mix(in srgb,var(--ec) 72%,var(--ink));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .eq-wd.k-ent{background:color-mix(in srgb,var(--ink) 4%,var(--card))} .eq-wd.past{opacity:.5} .eq-wd.today{box-shadow:0 0 0 2px var(--ec)}
+  .eq-cols{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
+  .eq-add{position:relative;margin:2px 0 6px} .eq-add input{width:100%;height:var(--c-h);border:none;border-radius:999px;background:var(--c-bg);color:var(--ink);font:inherit;font-size:14px;padding:0 16px;box-sizing:border-box;outline:none} .eq-add input:focus{box-shadow:0 0 0 2px var(--brass)}
+  .eq-sug{position:absolute;z-index:12;left:0;right:0;top:calc(100% + 6px);border-radius:16px;padding:6px;background:var(--card);box-shadow:0 14px 40px rgba(0,0,0,.18),0 0 0 .5px var(--border)} .eq-sug:empty{display:none}
+  .eq-sug button{display:flex;align-items:center;gap:9px;width:100%;border:none;background:none;font:inherit;font-size:13.5px;color:var(--ink);text-align:left;padding:8px 10px;border-radius:10px;cursor:pointer} .eq-sug button:hover,.eq-sug button.on{background:var(--c-bg)} .eq-sug .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .eq-sug small{color:var(--muted);font-size:12px;white-space:nowrap}
+  .eq-t{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:4px 12px;padding:9px 0;border-top:.5px solid var(--border);transition:opacity .35s ease,transform .35s cubic-bezier(.4,0,.6,1)} .eq-t.out{opacity:0;transform:translateX(18px)}
+  .eq-tt{min-width:0;border:none;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer;padding:0} .eq-tt .a{display:block;font-size:14.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .eq-tt:hover .a{color:var(--brass)} .eq-tt .p{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .eq-t input[type=date]{border:none;background:none;font:inherit;font-size:13px;color:var(--ink-soft);width:126px;padding:4px 0;outline:none} .eq-t input.late{color:var(--brick);font-weight:600} .eq-t input.none{opacity:.45}
+  .eq-w{grid-column:2/-1;font-size:12.5px;color:#C46A00;display:flex;align-items:center;gap:8px;flex-wrap:wrap} :root[data-theme="dark"] .eq-w{color:#FFB340} .eq-w button{border:none;background:none;font:inherit;font-weight:600;color:var(--brass);cursor:pointer;padding:0}
+  .eq-empty{padding:22px 0 14px;text-align:center;color:var(--muted);font-size:14px}
+  .eq-run{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:.5px solid var(--border);font-size:13.5px} .eq-run:first-of-type{border-top:none} .eq-run .d{flex:1;min-width:0;font-weight:500} .eq-run .d small{display:block;font-weight:400;font-size:12px;color:var(--muted)} .eq-run .in{font-size:12px;color:var(--muted);white-space:nowrap}
+  .eq-cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:22px 26px;padding-top:6px}
+  .eq-m h4{margin:0 0 8px;font-size:14px;font-weight:600} .eq-m h4::first-letter{text-transform:uppercase} .eq-m.old{opacity:.5}
+  .eq-g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:3px} .eq-g i{font-style:normal;font-size:10.5px;color:var(--muted);text-align:center;padding-bottom:3px}
+  .eq-d{border:none;background:none;font:inherit;font-size:12px;color:var(--ink);height:27px;padding:0;cursor:pointer;position:relative;font-variant-numeric:tabular-nums;border-radius:0}
+  .eq-d.k-we,.eq-d.k-none{color:var(--muted);opacity:.55} .eq-d.k-none{cursor:default}
+  .eq-d:is(.k-cours,.k-temps,.k-certif,.k-abs){background:var(--ec);color:#fff;font-weight:600} .eq-d.k-sep{box-shadow:inset 0 0 0 1.5px var(--ec);border-radius:8px !important;font-weight:600} .eq-d.k-ferie{background:color-mix(in srgb,var(--ec) 20%,transparent);color:color-mix(in srgb,var(--ec) 75%,var(--ink));font-weight:600}
+  .eq-d.rs{border-top-left-radius:9px;border-bottom-left-radius:9px} .eq-d.re{border-top-right-radius:9px;border-bottom-right-radius:9px}
+  .eq-d.today::after{content:"";position:absolute;inset:-2px 1px;border-radius:10px;border:2px solid var(--ink);pointer-events:none}
+  @media (hover:hover){ .eq-d:not(.k-none):hover{filter:brightness(1.1)} .eq-d.k-ent:hover{background:var(--c-bg);border-radius:9px} }
+  .eq-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:18px;font-size:12.5px;color:var(--ink-soft)} .eq-leg span{display:inline-flex;align-items:center;gap:6px} .eq-leg i{width:12px;height:12px;border-radius:4px;background:var(--ec)} .eq-leg i.k-ferie{background:color-mix(in srgb,var(--ec) 25%,transparent)} .eq-leg i.k-sep{background:none;box-shadow:inset 0 0 0 1.5px var(--ec)}
+  .eq-note{font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+  .eq-form .rp-lv{margin:0 0 14px} .eq-hint{font-size:12.5px;line-height:1.45;color:#C46A00;margin:0} :root[data-theme="dark"] .eq-hint{color:#FFB340}
+  /* écran du jour */
+  .td-eq{display:flex;align-items:center;gap:13px;width:100%;box-sizing:border-box;margin:0 0 16px;padding:13px 18px;border-radius:20px;border:.5px solid var(--border);background:color-mix(in srgb,var(--ec) 10%,var(--card));font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+  .td-eq .eq-av{width:36px;height:36px;font-size:15px} .td-eq .x1{flex:1;min-width:0;font-size:15px;font-weight:600;line-height:1.3} .td-eq small{display:block;font-size:13px;font-weight:400;color:var(--ink-soft);margin-top:1px} .td-eq .go{color:var(--brass);font-size:12.5px;font-weight:600;white-space:nowrap}
+  .td-news{margin:16px 0 0;padding:15px 18px;border-radius:20px;border:.5px solid var(--border);background:var(--card);position:relative} .td-news .h{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600;padding-right:34px} .td-news .h small{font-size:12.5px;font-weight:400;color:var(--muted)}
+  .td-news ul{list-style:none;margin:9px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:7px 24px} .td-news li{display:flex;gap:9px;font-size:13.5px;line-height:1.4;color:var(--ink-soft)} .td-news li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass);flex-shrink:0;margin-top:6px}
+  .td-news .nx{position:absolute;top:9px;right:10px;width:30px;height:30px;border:none;border-radius:50%;background:none;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center} .td-news .nx:hover{background:var(--c-bg);color:var(--ink)}
+  #today-screen.td-in :is(.td-eq,.td-news){animation:tdRise .7s cubic-bezier(.2,.9,.25,1) .12s both} #today-screen.td-in .td-news{animation-delay:.42s}
+  .td-news.out{opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease}
+  @media (max-width:1000px){ .eq-cols{grid-template-columns:1fr} .eq-hero{grid-template-columns:1fr;gap:18px} }
+  @media (max-width:760px){
+    .ctab-side .eq-dot{position:absolute;top:9px;right:9px;width:9px;height:9px;box-shadow:0 0 0 2px color-mix(in srgb,var(--ink) 7%,var(--paper))}
+    .eq-hero{padding:16px 15px} .eq-st{font-size:19px} .eq-av{width:48px;height:48px} .eq-wk{gap:4px} .eq-wd span{font-size:10.5px}
+    .eq-add input{font-size:16px} .eq-t{grid-template-columns:auto minmax(0,1fr) auto;gap:5px 11px} .eq-t .mello-status{grid-column:3;grid-row:1} .eq-t .dt{grid-column:2/-1;grid-row:2} .eq-tt .a{white-space:normal} .eq-w{grid-row:3} .eq-t input[type=date]{font-size:14px}
+    .eq-cal{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px} .eq-d{height:26px;font-size:11.5px}
+    .td-eq{flex-wrap:nowrap;padding:12px 14px} .td-eq .go{display:none}
+    .eq-hd{flex-wrap:wrap}
+  }
+  .t-ic{display:none} @media (max-width:459px){ .t-ic{display:inline-flex;vertical-align:-4px} .t-ic + .t-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} html button.ctab{padding:0 8px} html button.ctab:has(.t-ic){padding:0 10px} html .finance-tabs{gap:7px} }
+  html.ipad button.ctab{padding:0 12px} html.ipad .finance-tabs{gap:8px} @media (max-width:900px){ html.ipad button.ctab{padding:0 10px;font-size:14px} } @media (max-width:800px){ html.ipad button.ctab{padding:0 8px;font-size:13.5px} html.ipad .ctab-side{padding:0 11px} } @media (max-width:369px){ html button.ctab{padding:0 6px !important} }
+  html .eq-form .rp-lv button::before{display:none !important}
 </style>
 <script>
 (function(){
@@ -2062,7 +2115,7 @@
 
 <script>
 /* ============ VERSION & MISE À JOUR (identique au système MADA) ============ */
-const APP_VERSION = "6.19.1";
+const APP_VERSION = "7.0.0";
 
 async function checkForUpdate(manual){
   try{
@@ -2207,7 +2260,9 @@ const CHANGELOG = [
   { version: "6.18.0", date: "2026-12-29", notes: "Statistiques : elles comptent l'avancement des tâches, en points, et plus seulement les tâches terminées. Chaque tâche a une taille et un curseur d'avancement, réglé par le statut. « En attente » compte ta part comme faite. Les week-ends, jours fériés et congés ne font plus de trous." },
   { version: "6.18.1", date: "2026-12-29", notes: "Missions : « Nouvelle tâche » passe à côté des filtres, « Personnaliser » devient une icône à gauche de Liste / Calendrier. Fiche de tâche réorganisée en trois blocs (Suivi, Dates et rappels, Contexte) ; « Taille » devient « Effort », avec des repères de durée." },
   { version: "6.19.0", date: "2026-12-29", notes: "Boutons et sélecteurs unifiés dans toute l'app : une seule forme (capsule), deux hauteurs, trois rôles, un seul style de sélecteur. Le verre liquide est réservé à ce qui flotte : menu, onglets au défilement, fenêtres." },
-  { version: "6.19.1", date: "2026-12-29", notes: "Mobile : le menu du bas ne se décale plus à l'ouverture et il est plus grand. Les onglets du haut restent en place quand tu changes de page." }
+  { version: "6.19.1", date: "2026-12-29", notes: "Mobile : le menu du bas ne se décale plus à l'ouverture et il est plus grand. Les onglets du haut restent en place quand tu changes de page." },
+  { version: "7.0.0", date: "2026-12-30", notes: "Nouvelle page Équipe, à côté de Statistiques : présence de ton alternante en un coup d'œil, planning de l'année, tâches en Dispatch à gérer sur place. L'écran du jour affiche sa présence et un résumé des nouveautés après chaque mise à jour.",
+    court: ["Nouvelle page Équipe, à gauche de Statistiques.", "Tu vois tout de suite si ton alternante est là ou absente.", "Les tâches en Dispatch sont réunies et se gèrent sur place.", "Son planning de l'année est intégré, et tu peux le corriger."] }
 ];
 
 /* ============ ÉTAT & STOCKAGE ============ */
@@ -3657,7 +3712,7 @@ document.addEventListener("keydown", (e) => {
 applySidebarState();
 
 const FINANCE_VIEWS = ["dashboard", "comptes", "mois"];
-const BOULOT_VIEWS = ["boulot-resume", "mello", "offres", "boulot-notes", "boulot-stats"];
+const BOULOT_VIEWS = ["boulot-resume", "mello", "offres", "boulot-notes", "equipe", "boulot-stats"];
 function setView(view){
   if (view !== "reglages") hidePassword();
   if (view === "finance") view = "dashboard";   // Finance s'ouvre toujours sur le Résumé
@@ -3804,7 +3859,7 @@ function todayHTML(){
   const sum = [n ? n + ' tâche' + (n > 1 ? 's' : '') + ' à traiter' : 'Aucune tâche datée aujourd\'hui'];
   if (late.length) sum.push(late.length + ' en retard');
   return '<div class="td-wrap"><div class="td-head"><div class="td-date">' + dateL + '</div><h1 class="td-hello">' + (todayBack ? 'Content de te revoir' : todayGreeting()) + (auth.prenom ? ' ' + mEsc(auth.prenom) : '') + '</h1>' + (todayBack ? backHTML() : '<div class="td-sum">' + sum.join(" · ") + '</div>') + '</div>' +
-    '<div class="td-grid">' + c1 + c2 + c3 + '</div>' +
+    eqTodayHTML() + '<div class="td-grid">' + c1 + c2 + c3 + '</div>' + newsHTML() +
     todayBottomHTML() + '</div>';
 }
 function todayBottomHTML(){
@@ -3891,6 +3946,7 @@ function todayClick(e){
   if (a === "close") closeTodayScreen();
   else if (a === "go") closeTodayScreen(() => setView(b.dataset.v));
   else if (a === "task") closeTodayScreen(() => { setView("mello"); setTimeout(() => openMelloForm(id), 60); });
+  else if (a === "news-x") { const s = loadJSON(NEWS_KEY, {}) || {}; s.off = 1; saveJSON(NEWS_KEY, s); const n = b.closest(".td-news"); n.classList.add("out"); setTimeout(() => n.remove(), 260); }
   else if (a === "hide") { localStorage.setItem(TODAY_HIDE_KEY, localStorage.getItem(TODAY_HIDE_KEY) === "1" ? "0" : "1"); todayRefresh(); }
   else if (a === "done") {
     const row = b.closest(".td-task"); if (row) row.classList.add("is-done");
@@ -4058,6 +4114,7 @@ function render(){
   else if (currentView === "offres") { view.innerHTML = renderOffres(); initOffresSearch(); }
   else if (currentView === "boulot-resume") view.innerHTML = renderBoulotResume();
   else if (currentView === "boulot-stats") view.innerHTML = renderBoulotStats();
+  else if (currentView === "equipe") view.innerHTML = renderEquipe();
   else if (currentView === "boulot-notes") {
     let keep = null, rng = null, tsel = null;
     if (!notesSkipKeep) { const a = document.activeElement; if (a && (a.id === "note-ed" || a.id === "note-title") && view.contains(a)) { keep = a; if (a.id === "note-ed") { const sl = getSelection(); rng = sl.rangeCount ? [sl.anchorNode, sl.anchorOffset] : null; } else tsel = [a.selectionStart, a.selectionEnd]; } }
@@ -4066,12 +4123,12 @@ function render(){
     if (keep) { const nw = document.getElementById(keep.id); if (nw && nw.dataset.id === keep.dataset.id) { nw.replaceWith(keep); keep._init = true; keep.focus({ preventScroll: true }); if (rng && rng[0] && keep.contains(rng[0])) { try { noteCaret(rng[0], rng[1]); } catch(e){} } if (tsel) keep.setSelectionRange(tsel[0], tsel[1]); } }
   }
   else if (currentView === "reglages") view.innerHTML = renderReglages();
-  const tabGroup = BOULOT_VIEWS.indexOf(currentView) !== -1 ? ["boulot", BOULOT_VIEWS, [["boulot-resume", "Résumé"], ["mello", "Missions"], ["offres", "<span class=\"lbl-full\">Stratégie commerciale</span><span class=\"lbl-short\">Stratégie</span>"], ["boulot-notes", "Notes"]]]
+  const tabGroup = BOULOT_VIEWS.indexOf(currentView) !== -1 ? ["boulot", BOULOT_VIEWS, [["boulot-resume", "<svg class=\"t-ic\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z\"/></svg><span class=\"t-tx\">Résumé</span>"], ["mello", "Missions"], ["offres", "<span class=\"lbl-full\">Stratégie commerciale</span><span class=\"lbl-short\">Stratégie</span>"], ["boulot-notes", "Notes"]]]
     : FINANCE_VIEWS.indexOf(currentView) !== -1 ? ["finance", FINANCE_VIEWS, [["dashboard", "Résumé"], ["comptes", "Comptes"], ["mois", "Mois"]]] : null;
   let tabSwitch = false;
   if (tabGroup) {
     view.insertAdjacentHTML("afterbegin", '<div class="finance-tabs"><div class="ctabs" role="tablist"><span class="ctab-ind" aria-hidden="true"></span>' + tabGroup[2].map(t => '<button class="ctab' + (currentView === t[0] ? ' selected' : '') + '" role="tab" aria-selected="' + (currentView === t[0]) + '" data-action="finance-tab" data-tab="' + t[0] + '">' + t[1] + '</button>').join("") + '</div>' +
-      (tabGroup[0] === "boulot" ? '<button class="ctab-side' + (currentView === "boulot-stats" ? ' on' : '') + '" data-action="finance-tab" data-tab="boulot-stats" title="Statistiques" aria-pressed="' + (currentView === "boulot-stats") + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lbl-full">Statistiques</span></button>' : '') + '</div>');
+      (tabGroup[0] === "boulot" ? eqTabHTML() + '<button class="ctab-side' + (currentView === "boulot-stats" ? ' on' : '') + '" data-action="finance-tab" data-tab="boulot-stats" title="Statistiques" aria-pressed="' + (currentView === "boulot-stats") + '"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lbl-full">Statistiques</span></button>' : '') + '</div>');
     tabSwitch = placeTabs(tabGroup[0], tabGroup[1].indexOf(currentView));
   } else lastTabState = null;
   if (currentView === "dashboard") { const al = renderAlertsHTML(); if (al) { const rb = view.querySelector(".row-between"); if (rb) rb.insertAdjacentHTML("afterend", al); else view.insertAdjacentHTML("afterbegin", al); } }
@@ -5147,7 +5204,7 @@ function openMelloForm(id, section, date, evId){
       '<span style="display:flex;gap:8px"><button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary primary" data-action="mello-save" data-id="' + (t ? t.id : "") + '">' + (t ? 'Enregistrer' : 'Ajouter') + '</button></span>' +
     '</div></div>'
   );
-  mtPaint(); avFormPaint();
+  mtPaint(); avFormPaint(); eqFormHint();
   setTimeout(() => { const i = document.getElementById("mt-titre"); if (i && !t) i.focus(); }, 60);
 }
 document.addEventListener("input", (e) => { if (e.target && e.target.id === "mt-echeance") e.target.classList.toggle("date-empty", !e.target.value); });
@@ -5453,6 +5510,7 @@ function melloReminderTick(){
     sent.matin = today; saveJSON(MELLO_RAPPELS_SENT_KEY, sent);
     const parts = [];
     if (a.late.length) parts.push(a.late.length + " en retard : " + melloNames(a.late));
+    const eqD = eqDay(today); if (eqAway(eqD)) parts.push((eqCfg().prenom || "Ton alternante") + " est absente aujourd'hui (" + eqD.l.toLowerCase() + ").");
     if (a.today.length) parts.push("Aujourd'hui : " + melloNames(a.today));
     rpGroups(rapNew, a.map).forEach(g => parts.push("Rappel : " + melloNames(g.tasks) + (g.ev ? " · " + rpEvWhen(g.ev) : "")));
     const inRap = new Set(rapNew.reduce((l, t) => l.concat(rpEvts(t, a.map).map(e => e.id)), []));   // déjà annoncé avec sa tâche
@@ -5473,6 +5531,7 @@ function melloReminderTick(){
     const ntT = ntActions(ntAdd(today, 1), ntAdd(today, 1)).filter(x => x.kind !== "prep");
     const soir = [];
     if (a.tomorrow.length) soir.push(melloNames(a.tomorrow));
+    const eqT = eqDay(ntAdd(today, 1)); if (eqAway(eqT) && !eqAway(eqDay(today))) { const c = eqTasks().length; soir.push((eqCfg().prenom || "Ton alternante") + " sera absente (" + eqT.l.toLowerCase() + ")" + (c ? ", " + c + " tâche" + (c > 1 ? "s" : "") + " confiée" + (c > 1 ? "s" : "") + " en cours" : "") + "."); }
     ntT.slice(0, 3).forEach(x => soir.push(x.text));
     if (soir.length && !focused) melloNotify("Boulot · pour demain", soir.join("\n"), "cockpit-soir");
   }
@@ -5729,6 +5788,201 @@ document.addEventListener("click", e => {
     a.onfinish = fin; a.oncancel = fin; setTimeout(fin, 520);
   });
 }, true);
+
+/* ============ ÉQUIPE : présence de l'alternante + tâches en Dispatch ============
+   Planning de l'école recopié du calendrier de formation 2026/2027 (vérifié jour par jour).
+   Tout jour ouvré qui n'est pas listé est un jour en entreprise. Les corrections faites dans l'app vont dans d.equipe.jours et passent devant. */
+const EQ_FROM = "2026-09-01", EQ_TO = "2027-08-31";
+const EQ_PLAN = [
+  ["2026-09-04", "2026-09-04", "temps", "Rentrée"], ["2026-09-14", "2026-09-18", "temps", "Semaine de rentrée"], ["2026-09-28", "2026-09-29", "cours", "Cours"],
+  ["2026-10-12", "2026-10-13", "cours", "Cours"], ["2026-10-26", "2026-10-30", "temps", "Workshop 1"],
+  ["2026-11-11", "2026-11-11", "ferie", "Férié"], ["2026-11-16", "2026-11-17", "cours", "Cours"], ["2026-11-30", "2026-12-01", "cours", "Cours"],
+  ["2026-12-14", "2026-12-14", "certif", "Certification"], ["2026-12-15", "2026-12-15", "cours", "Cours"], ["2026-12-25", "2026-12-25", "ferie", "Férié"],
+  ["2027-01-01", "2027-01-01", "ferie", "Férié"], ["2027-01-11", "2027-01-12", "cours", "Cours"], ["2027-01-25", "2027-01-26", "cours", "Cours"],
+  ["2027-02-08", "2027-02-12", "temps", "Workshop 2"], ["2027-02-22", "2027-02-23", "cours", "Cours"],
+  ["2027-03-08", "2027-03-09", "cours", "Cours"], ["2027-03-22", "2027-03-22", "certif", "Certification"], ["2027-03-23", "2027-03-24", "cours", "Cours"], ["2027-03-26", "2027-03-26", "ferie", "Férié"], ["2027-03-29", "2027-03-29", "ferie", "Férié"],
+  ["2027-04-05", "2027-04-09", "temps", "Workshop 3"], ["2027-04-19", "2027-04-20", "cours", "Cours"], ["2027-04-26", "2027-04-27", "cours", "Cours"],
+  ["2027-05-06", "2027-05-06", "ferie", "Férié"], ["2027-05-10", "2027-05-11", "cours", "Cours"], ["2027-05-17", "2027-05-17", "ferie", "Férié"], ["2027-05-24", "2027-05-28", "temps", "Workshop 4"],
+  ["2027-06-07", "2027-06-08", "cours", "Cours"], ["2027-06-21", "2027-06-21", "certif", "Certification"], ["2027-06-22", "2027-06-25", "sep", "Soutenance (1 h)"], ["2027-06-28", "2027-06-28", "certif", "Certification"], ["2027-06-29", "2027-07-02", "sep", "Soutenance (1 h)"],
+  ["2027-07-05", "2027-07-09", "temps", "Audacity Week"], ["2027-07-14", "2027-07-14", "ferie", "Férié"],
+  ["2027-08-09", "2027-08-09", "certif", "PMF"], ["2027-08-15", "2027-08-15", "ferie", "Férié"]
+];
+const EQ_STATES = { ent: "Présente", cours: "Cours", temps: "Temps fort", certif: "Certification", sep: "Soutenance (1 h)", abs: "Absente", ferie: "Férié" };
+function eqCfg(d){ return Object.assign({ prenom: "", jours: {} }, (d || getMello()).equipe || {}); }
+function eqName(cap){ const p = eqCfg().prenom; return p ? mEsc(p) : (cap ? "Ton alternante" : "ton alternante"); }
+function eqPlanDay(iso){
+  if (iso < EQ_FROM || iso > EQ_TO) return { k: "none", l: "" };
+  const p = EQ_PLAN.find(x => iso >= x[0] && iso <= x[1]); if (p) return { k: p[2], l: p[3] };
+  const w = ntIsoToDate(iso).getDay(); return w === 0 || w === 6 ? { k: "we", l: "Week-end" } : { k: "ent", l: "Présente" };
+}
+function eqDay(iso, C){ const o = (C || eqCfg()).jours[iso]; return o ? { k: o, l: EQ_STATES[o] || "", m: 1 } : eqPlanDay(iso); }
+function eqAway(s){ return s.k === "cours" || s.k === "temps" || s.k === "certif" || s.k === "abs"; }
+function eqHere(s){ return s.k === "ent" || s.k === "sep"; }
+/* Absences à venir, regroupées (un week-end ou un férié au milieu ne coupe pas la période) */
+function eqRuns(from, max){
+  const C = eqCfg(), out = []; let cur = null;
+  for (let x = from, n = 0; x <= EQ_TO && n < 420 && out.length < max; x = ntAdd(x, 1), n++) {
+    const s = eqDay(x, C);
+    if (eqAway(s)) { if (!cur) cur = { s: x, e: x, k: s.k, l: [] }; cur.e = x; if (cur.l.indexOf(s.l) === -1) cur.l.push(s.l); }
+    else if (cur && eqHere(s)) { out.push(cur); cur = null; }
+  }
+  if (cur && out.length < max) out.push(cur);
+  return out;
+}
+function eqNextHere(from){ const C = eqCfg(); for (let x = ntAdd(from, 1), n = 0; n < 60; x = ntAdd(x, 1), n++) { const s = eqDay(x, C); if (eqHere(s)) return x; if (s.k === "none") return null; } return null; }
+function eqPrevHere(from){ const C = eqCfg(), today = melloDayStr(0); for (let x = ntAdd(from, -1), n = 0; n < 20 && x >= today; x = ntAdd(x, -1), n++) if (eqHere(eqDay(x, C))) return x; return null; }
+function eqLong(iso){ return ntIsoToDate(iso).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }); }
+function eqRange(r){
+  if (r.s === r.e) return eqLong(r.s);
+  const a = ntIsoToDate(r.s), b = ntIsoToDate(r.e), same = a.getMonth() === b.getMonth();
+  return "du " + a.toLocaleDateString("fr-FR", same ? { weekday: "long", day: "numeric" } : { weekday: "long", day: "numeric", month: "long" }) + " au " + eqLong(r.e);
+}
+/* État du jour, en une phrase */
+function eqNow(){
+  const today = melloDayStr(0), s = eqDay(today); if (s.k === "none") return null;
+  const n = eqName(true), next = eqRuns(ntAdd(today, 1), 1)[0], back = eqNextHere(today);
+  let t, sub = "";
+  if (eqAway(s)) { t = n + " est absente aujourd'hui"; sub = "<b>" + s.l + "</b>" + (back ? " · de retour " + (back === ntAdd(today, 1) ? "demain" : eqLong(back)) : ""); }
+  else {
+    t = s.k === "ferie" ? "Jour férié" : s.k === "we" ? "C'est le week-end" : n + " est là aujourd'hui";
+    if (s.k === "sep") sub = "Soutenance d'1 h possible aujourd'hui · ";
+    if ((s.k === "we" || s.k === "ferie") && back && (!next || back < next.s)) sub = "De retour " + eqLong(back) + " · ";
+    sub += next ? "Prochaine absence : <b>" + eqRange(next) + "</b> (" + next.l.join(", ").toLowerCase() + ")" : "Plus d'absence prévue au planning.";
+  }
+  return { k: s.k, t, sub, away: eqAway(s) };
+}
+function eqInitial(){ const p = eqCfg().prenom; return p ? mEsc(p.trim().charAt(0).toUpperCase()) : '<svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg>'; }
+/* tâches confiées = statut « Dispatch » (reconnu par son nom, ou choisi à la main s'il a été renommé) */
+function eqStatut(){ const l = melloStatuts(), c = eqCfg().statut; return c && l.indexOf(c) !== -1 ? c : l.find(x => /dis?patch/i.test(x)) || ""; }
+function eqTasks(){ const st = eqStatut(); return !st ? [] : getMello().tasks.filter(t => t.section !== "termine" && t.statut === st).sort((a, b) => (a.echeance || "9999") < (b.echeance || "9999") ? -1 : (a.echeance || "9999") > (b.echeance || "9999") ? 1 : 0); }
+function eqTabHTML(){
+  const n = eqNow(), on = currentView === "equipe";
+  return '<button class="ctab-side' + (on ? ' on' : '') + '" data-action="finance-tab" data-tab="equipe" title="Équipe' + (n ? ' · ' + mEsc(n.t.replace(/&#39;/g, "'")) : '') + '" aria-label="Équipe" aria-pressed="' + on + '"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5c.7-3.7 3.3-5.5 6.5-5.5s5.8 1.8 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.5c1.7.8 2.7 2.5 3 5"/></svg><span class="lbl-full">Équipe</span>' + (n ? '<span class="eq-dot k-' + n.k + '"></span>' : '') + '</button>';
+}
+let eqMode = "avenir";
+function renderEquipe(){
+  const today = melloDayStr(0), C = eqCfg(), N = eqNow(), st = eqStatut(), T = eqTasks(), cfg = melloConfig(), dow = ntIsoToDate(today).getDay();
+  let mon = ntAdd(today, -((dow + 6) % 7)); if (dow === 0 || dow === 6) mon = ntAdd(mon, 7);
+  const wk = m => '<div class="eq-wk">' + [0, 1, 2, 3, 4].map(i => { const x = ntAdd(m, i), s = eqDay(x, C); return '<button class="eq-wd k-' + s.k + (x < today ? ' past' : '') + (x === today ? ' today' : '') + '" data-action="eq-day" data-date="' + x + '" title="' + mEsc(eqLong(x) + " : " + (s.l || "hors planning")) + '"><b>' + ntIsoToDate(x).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" }) + '</b><span>' + (s.l || "—") + '</span></button>'; }).join("") + '</div>';
+  let h = '<div class="row-between"><h1 class="page-title" style="margin:0">Équipe</h1><div class="header-actions"><button class="btn btn-sm" data-action="eq-person">Personnaliser</button><button class="btn btn-sm" data-action="eq-day" data-date="' + today + '">Noter une absence</button></div></div>';
+  h += '<div class="eq-hero k-' + (N ? N.k : 'none') + '"><div class="eq-who"><span class="eq-av">' + eqInitial() + '</span><div style="min-width:0"><div class="eq-st">' + (N ? N.t : 'Hors période de planning') + '</div><div class="eq-sub">' + (N ? N.sub : 'Le planning couvre septembre 2026 à août 2027.') + '</div></div></div><div>' + wk(mon) + wk(ntAdd(mon, 7)) + '</div></div>';
+  /* tâches confiées */
+  h += '<div class="eq-cols"><div class="b-card"><div class="b-h"><span>Tâches confiées</span><span class="b-note">' + (st ? T.length + ' en « ' + mEsc(st) + ' »' : '') + '</span></div>';
+  if (!st) h += '<div class="eq-empty">Aucun de tes statuts ne s\'appelle « Dispatch ».<br>Lequel correspond aux tâches confiées ?<br><select class="s-select" id="eq-statut" style="margin-top:12px"><option value="">Choisir un statut</option>' + melloStatuts().filter(x => x !== "Terminé").map(x => '<option>' + mEsc(x) + '</option>').join("") + '</select></div>';
+  else {
+    h += '<div class="eq-add"><input type="text" id="eq-new" placeholder="Confier une tâche : en écrire une, ou en retrouver une" autocomplete="off" maxlength="160"><div class="eq-sug"></div></div>';
+    h += T.length ? T.map(t => eqTaskRow(t, today, C, cfg)).join("") : '<div class="eq-empty">Rien de confié pour l\'instant.</div>';
+  }
+  h += '</div>';
+  const runs = eqRuns(today, 7);
+  h += '<div class="b-card"><div class="b-h"><span>Prochaines absences</span></div>' + (runs.length ? runs.map(r => { const a = ntIsoToDate(r.s), b = ntIsoToDate(r.e), f = (x, m) => x.toLocaleDateString("fr-FR", m ? { day: "numeric", month: "short" } : { day: "numeric" }); const n = ntDiff(today, r.s);
+    return '<div class="eq-run k-' + r.k + '"><span class="eq-dot"></span><span class="d">' + (r.s === r.e ? f(a, 1) : f(a, a.getMonth() !== b.getMonth()) + ' → ' + f(b, 1)) + '<small>' + r.l.join(", ") + '</small></span><span class="in">' + (n <= 0 ? 'en ce moment' : n === 1 ? 'demain' : 'dans ' + n + ' j') + '</span></div>'; }).join("") : '<div class="eq-empty">Aucune absence prévue.</div>') + '</div></div>';
+  /* calendrier */
+  const ms = []; for (let y = 2026, m = 8; y < 2027 || m <= 7; m === 11 ? (m = 0, y++) : m++) ms.push([y, m]);
+  const ym = today.slice(0, 7), key = x => x[0] + "-" + String(x[1] + 1).padStart(2, "0");
+  let show = eqMode === "annee" ? ms : ms.filter(x => key(x) >= ym).slice(0, 4); if (!show.length) show = ms;
+  h += '<div class="b-card"><div class="b-h eq-hd"><span>Planning de présence</span><div class="b-tog"><button class="' + (eqMode === "avenir" ? 'on' : '') + '" data-action="eq-mode" data-m="avenir">4 mois</button><button class="' + (eqMode === "annee" ? 'on' : '') + '" data-action="eq-mode" data-m="annee">Année</button></div></div><div class="eq-cal">' + show.map(x => eqMonth(x[0], x[1], today, C)).join("") + '</div>' +
+    '<div class="eq-leg"><span>Sans couleur : présente</span><span><i class="k-cours"></i>Cours</span><span><i class="k-temps"></i>Workshop, temps fort</span><span><i class="k-certif"></i>Certification</span><span><i class="k-sep"></i>Soutenance d\'1 h, à confirmer</span>' + (Object.values(C.jours).indexOf("abs") !== -1 ? '<span><i class="k-abs"></i>Absente</span>' : '') + '<span><i class="k-ferie"></i>Férié</span></div>' +
+    '<p class="eq-note">Clique sur un jour pour le corriger : l\'école peut modifier son planning.</p></div>';
+  return h;
+}
+function eqMonth(y, m, today, C){
+  const n = new Date(y, m + 1, 0).getDate(), lead = (new Date(y, m, 1).getDay() + 6) % 7, pre = y + "-" + String(m + 1).padStart(2, "0"), col = k => /^(cours|temps|certif|abs|ferie)$/.test(k);
+  let h = '<div class="eq-m' + (pre < today.slice(0, 7) ? ' old' : '') + '"><h4>' + new Date(y, m, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" }) + '</h4><div class="eq-g">' + "LMMJVSD".split("").map(x => '<i>' + x + '</i>').join("") + '<span></span>'.repeat(lead);
+  for (let d = 1; d <= n; d++) {
+    const x = pre + "-" + String(d).padStart(2, "0"), s = eqDay(x, C), w = (lead + d - 1) % 7;
+    const rs = col(s.k) && (d === 1 || w === 0 || eqDay(ntAdd(x, -1), C).k !== s.k), re = col(s.k) && (d === n || w === 6 || eqDay(ntAdd(x, 1), C).k !== s.k), t = mEsc(eqLong(x) + (s.l ? " : " + s.l : ""));
+    h += '<button class="eq-d k-' + s.k + (rs ? ' rs' : '') + (re ? ' re' : '') + (x === today ? ' today' : '') + '" data-action="eq-day" data-date="' + x + '" title="' + t + '" aria-label="' + t + '">' + d + '</button>';
+  }
+  return h + '</div></div>';
+}
+/* une échéance qui tombe un jour d'école : on propose le dernier jour de présence avant */
+function eqClash(iso, C){ if (!iso || iso < melloDayStr(0)) return null; const s = eqDay(iso, C); return eqAway(s) ? { l: s.l, d: eqPrevHere(iso) } : null; }
+function eqTaskRow(t, today, C, cfg){
+  const sc = (cfg.statuts.find(x => x.nom === t.statut) || {}).couleur || "", late = melloIsLate(t), pr = melloTaskProjets(t), cl = eqClash(t.echeance, C);
+  return '<div class="eq-t" data-id="' + t.id + '"><button class="mello-check" data-action="eq-done" data-id="' + t.id + '" title="Marquer comme terminée" aria-label="Marquer comme terminée"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>' +
+    '<button class="eq-tt" data-action="mello-edit" data-id="' + t.id + '"><span class="a">' + mEsc(t.titre) + '</span>' + (pr.length || t.commentaire ? '<span class="p">' + pr.map(p => mEsc("# " + p)).join("  ") + (pr.length && t.commentaire ? ' · ' : '') + mEsc((t.commentaire || "").slice(0, 90)) + '</span>' : '') + '</button>' +
+    '<span class="dt"><input type="date" class="eq-date' + (late ? ' late' : '') + (t.echeance ? '' : ' none') + '" data-id="' + t.id + '" value="' + mEsc(t.echeance || "") + '" aria-label="Échéance"></span>' +
+    '<select class="mello-status" style="' + melloTint(sc) + '" data-id="' + t.id + '" aria-label="Statut">' + melloStatuts().map(x => '<option' + (x === t.statut ? ' selected' : '') + '>' + mEsc(x) + '</option>').join("") + '</select>' +
+    (cl ? '<div class="eq-w">Elle est absente ce jour-là (' + cl.l.toLowerCase() + ').' + (cl.d ? '<button data-action="eq-move" data-id="' + t.id + '" data-date="' + cl.d + '">Avancer au ' + ntIsoToDate(cl.d).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }) + '</button>' : '') + '</div>' : '') + '</div>';
+}
+function eqOut(id, then){ const r = document.querySelector('.eq-t[data-id="' + id + '"]'); if (!r || melloReducedMotion()) return then(); r.classList.add("out"); setTimeout(then, 330); }
+function eqAssign(id){ updateMelloTask(id, { statut: eqStatut() }); toast("Tâche confiée.", "success"); }
+function eqCreate(txt){
+  const d = getMello(); d.tasks.unshift({ id: uid("mt"), titre: txt.slice(0, 160), section: "urgent", statut: eqStatut(), echeance: "", projets: [], commentaire: "", created: Date.now(), depuis: Date.now() });
+  setMello(d); syncAfterChange(); render(); const i = document.getElementById("eq-new"); if (i) i.focus({ preventScroll: true });
+}
+function eqSuggest(){
+  const i = document.getElementById("eq-new"), box = document.querySelector(".eq-sug"); if (!i || !box) return;
+  const q = ntNorm(i.value.trim()), st = eqStatut(); if (!q) { box.innerHTML = ""; return; }
+  const l = getMello().tasks.filter(t => t.section !== "termine" && t.statut !== st && ntNorm(t.titre).indexOf(q) !== -1).slice(0, 5);
+  box.innerHTML = '<button data-action="eq-create" class="on"><span class="n">Nouvelle tâche « ' + mEsc(i.value.trim()) + ' »</span><small>Entrée</small></button>' + l.map(t => '<button data-action="eq-assign" data-id="' + t.id + '"><span class="n">' + mEsc(t.titre) + '</span><small>' + mEsc(t.statut) + '</small></button>').join("");
+}
+let eqSel = "plan";
+function eqDayModal(iso){
+  const s = eqDay(iso), p = eqPlanDay(iso); if (p.k === "none" && !s.m) { toast("Ce jour est hors du planning.", "error"); return; }
+  eqSel = s.m ? s.k : "abs";
+  const o = [["ent", "Présente"], ["abs", "Absente"], ["cours", "École"], ["plan", "Planning"]];
+  openModal('<div class="eq-form"><h3>' + (iso === melloDayStr(0) ? 'Noter une présence ou une absence' : eqLong(iso).replace(/^./, c => c.toUpperCase())) + '</h3><p class="rp-plan" style="margin:0 0 14px">D\'après le planning : ' + (p.l || "hors planning").toLowerCase() + '.' + (s.m ? ' Corrigé en : ' + s.l.toLowerCase() + '.' : '') + '</p>' +
+    '<div class="field"><label>Ces jours-là</label><div class="rp-lv">' + o.map(x => '<button type="button" data-action="eq-sel" data-k="' + x[0] + '" class="' + (eqSel === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join("") + '</div></div>' +
+    '<div class="field-row"><div class="field"><label for="eq-a">Du</label><input type="date" id="eq-a" value="' + iso + '"></div><div class="field"><label for="eq-b">Au</label><input type="date" id="eq-b" value="' + iso + '"></div></div>' +
+    '<div class="modal-actions"><button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary primary" data-action="eq-save">Enregistrer</button></div></div>');
+}
+function eqSave(){
+  let a = document.getElementById("eq-a").value, b = document.getElementById("eq-b").value || a; if (!a) { toast("Choisis une date.", "error"); return; } if (b < a) [a, b] = [b, a];
+  const d = getMello(), C = eqCfg(d); C.jours = Object.assign({}, C.jours);
+  for (let x = a, n = 0; x <= b && n < 200; x = ntAdd(x, 1), n++) { const p = eqPlanDay(x); if (p.k === "none") continue; if (eqSel === "plan" || eqSel === p.k) delete C.jours[x]; else if (a === b || (p.k !== "we" && p.k !== "ferie")) C.jours[x] = eqSel; }
+  d.equipe = C; setMello(d); syncAfterChange(); closeModal(); render(); toast("Planning mis à jour.", "success");
+}
+function eqAction(action, el){
+  const id = el.dataset.id;
+  if (action === "eq-day") eqDayModal(el.dataset.date);
+  else if (action === "eq-sel") { eqSel = el.dataset.k; el.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === el)); }
+  else if (action === "eq-save") eqSave();
+  else if (action === "eq-mode") { eqMode = el.dataset.m; render(); }
+  else if (action === "eq-done") { el.classList.add("done", "pop"); setTimeout(() => eqOut(id, () => { toggleMelloDone(id); toast("Tâche terminée.", "success"); }), melloReducedMotion() ? 0 : 380); }
+  else if (action === "eq-move") updateMelloTask(id, { echeance: el.dataset.date });
+  else if (action === "eq-assign") eqAssign(id);
+  else if (action === "eq-create") { const v = document.getElementById("eq-new").value.trim(); if (v) eqCreate(v); }
+  else if (action === "eq-person") openModal('<h3>Personnaliser</h3><div class="field"><label for="eq-pre">Prénom de ton alternante</label><input type="text" id="eq-pre" maxlength="30" value="' + mEsc(eqCfg().prenom) + '" placeholder="Facultatif" autocomplete="off"></div><p class="rp-plan" style="margin:0 0 4px">Il reste dans tes données synchronisées, pas dans le fichier publié sur GitHub.</p><div class="modal-actions"><button class="btn" onclick="closeModal()">Annuler</button><button class="btn btn-primary primary" data-action="eq-person-save">Enregistrer</button></div>');
+  else if (action === "eq-person-save") { const d = getMello(); d.equipe = Object.assign(eqCfg(d), { prenom: document.getElementById("eq-pre").value.trim() }); setMello(d); syncAfterChange(); closeModal(); render(); }
+  else return false;
+  return true;
+}
+document.addEventListener("input", e => { if (e.target && e.target.id === "eq-new") eqSuggest(); });
+document.addEventListener("keydown", e => { if (!e.target || e.target.id !== "eq-new" || e.isComposing) return; if (e.key === "Enter") { e.preventDefault(); const v = e.target.value.trim(); if (v) eqCreate(v); } else if (e.key === "Escape") { e.target.value = ""; eqSuggest(); } });
+document.addEventListener("change", e => {
+  const t = e.target; if (!t) return;
+  if (t.id === "eq-statut" && t.value) { const d = getMello(); d.equipe = Object.assign(eqCfg(d), { statut: t.value }); setMello(d); syncAfterChange(); render(); }
+  else if (t.classList && t.classList.contains("eq-date")) updateMelloTask(t.dataset.id, { echeance: t.value });
+  else if (t.id === "mt-echeance" || t.id === "mt-statut") eqFormHint();
+});
+document.addEventListener("focusout", e => { if (e.target && e.target.id === "eq-new") setTimeout(() => { const b = document.querySelector(".eq-sug"); if (b && document.activeElement !== e.target) b.innerHTML = ""; }, 180); });
+/* dans la fiche d'une tâche confiée : prévenir si l'échéance tombe un jour d'absence */
+function eqFormHint(){
+  const e = document.getElementById("mt-echeance"), s = document.getElementById("mt-statut"); if (!e || !s) return;
+  const row = e.closest(".fi-r"), old = row.querySelector(".eq-hint"); if (old) old.remove();
+  const c = s.value === eqStatut() && eqStatut() ? eqClash(e.value) : null;
+  if (c) row.insertAdjacentHTML("beforeend", '<p class="eq-hint full">' + eqName(true) + ' est absente ce jour-là (' + c.l.toLowerCase() + ').' + (c.d ? ' Dernier jour de présence avant : ' + eqLong(c.d) + '.' : '') + '</p>');
+}
+/* ---- écran du jour ---- */
+function eqTodayHTML(){
+  const n = eqNow(); if (!n) return "";
+  const c = eqTasks().length;
+  return '<button class="td-eq k-' + n.k + '" data-td="go" data-v="equipe"><span class="eq-av">' + eqInitial() + '</span><span class="x1">' + n.t + '<small>' + n.sub + (c ? ' · ' + c + ' tâche' + (c > 1 ? 's' : '') + ' confiée' + (c > 1 ? 's' : '') : '') + '</small></span><span class="go">Équipe →</span></button>';
+}
+/* « Dernière mise à jour » : montré le jour où la nouvelle version est découverte, puis plus jamais. CHANGELOG[].court = phrases simplifiées */
+const NEWS_KEY = "finance_news_seen";
+function newsItems(){
+  let s = loadJSON(NEWS_KEY, null); const today = melloDayStr(0), idx = v => CHANGELOG.findIndex(c => c.version === v);
+  if (!s || s.to !== APP_VERSION) { s = { from: s && idx(s.to) !== -1 ? s.to : CHANGELOG[CHANGELOG.length - 2].version, to: APP_VERSION, day: today }; saveJSON(NEWS_KEY, s); }
+  if (s.day !== today || s.off) return [];
+  return CHANGELOG.slice(idx(s.from) + 1).reverse().reduce((l, c) => l.concat(c.court || [c.notes.split(/(?<=\.)\s/)[0]]), []).slice(0, 5);
+}
+function newsHTML(){
+  const l = newsItems(); if (!l.length) return "";
+  return '<div class="td-news"><div class="h">Dernière mise à jour <small>Cockpit ' + APP_VERSION + '</small></div><ul>' + l.map(x => '<li><span>' + mEsc(x) + '</span></li>').join("") + '</ul><button class="nx" data-td="news-x" title="Masquer" aria-label="Masquer les nouveautés"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+}
 
 function openMelloCustomize(){ openModal(melloCustomizeHtml()); }
 function refreshMelloCustomize(){ const m = document.querySelector("#modal-root .modal"); if (m) m.innerHTML = melloCustomizeHtml(); }
@@ -7732,6 +7986,7 @@ document.body.addEventListener("click", (e) => {
   else if (action === "attn-seen") attnDismiss(el);
   else if (action === "av-size") { mtT.taille = el.dataset.n; avFormPaint(); }
   else if (joAction(action, el)) { /* jours off */ }
+  else if (eqAction(action, el)) { /* équipe */ }
   else if (action === "ev-add-task") openMelloForm(null, "urgent", "", id);
   else if (action === "mello-customize") { melloIconOpen = null; openMelloCustomize(); }
   else if (action === "finance-tab") setView(el.dataset.tab);
@@ -7783,7 +8038,8 @@ document.body.addEventListener("change", (e) => {
   } else if (e.target.classList.contains("mello-fin")) {
     updateMelloTask(e.target.dataset.id, { termineLe: e.target.value });
   } else if (e.target.classList.contains("mello-status")) {
-    if (e.target.value === "Terminé") { const b = e.target.closest("tr").querySelector(".mello-check"); celebrateMelloDone(e.target.dataset.id, b); }
+    if (e.target.value === "Terminé") { const q = e.target.closest(".eq-t"); if (q) { eqAction("eq-done", q.querySelector(".mello-check")); return; }
+      const b = e.target.closest("tr").querySelector(".mello-check"); celebrateMelloDone(e.target.dataset.id, b); }
     else updateMelloTask(e.target.dataset.id, { statut: e.target.value });
   } else if (e.target.id === "autolock-sel") {
     localStorage.setItem(AUTOLOCK_KEY, e.target.value); lastActivity = Date.now();
